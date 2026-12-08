@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/pmjway-logo.jpg" alt="PMJWay Logo" width="160" />
+</p>
+
 # PMJWay: Campus Interactive Navigation & Directory System
 
 An Android Augmented Reality (AR) indoor/outdoor campus navigation and directory application built with **Unity 6**, **AR Foundation / Google ARCore**, **Unity NavMesh (A\*)**, and **Firebase Realtime Database** for **Politeknik Mersing (PMJ)**.
