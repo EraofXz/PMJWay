@@ -32,6 +32,8 @@ public class SimplePathPreview : MonoBehaviour
 
     [SerializeField] private string pathStatusMessage = "Not calculated yet";
 
+    private const float NavMeshSampleMaxDistance = 10f;
+
     private LineRenderer lineRenderer;
     private NavMeshPath navMeshPath;
 
@@ -87,10 +89,14 @@ public class SimplePathPreview : MonoBehaviour
             return;
         }
 
-        Vector3 startPos = liveUserTransform != null
+        Vector3 rawStartPos = liveUserTransform != null
             ? liveUserTransform.position
             : startAnchor.AnchorTransform.position;
-        Vector3 targetPos = destinationPoint.position;
+        Vector3 rawTargetPos = destinationPoint.position;
+
+        // Project onto the baked NavMesh from ground level so ARCore camera eye-height does not break pathing.
+        Vector3 startPos = SampleNavMeshPosition(rawStartPos);
+        Vector3 targetPos = SampleNavMeshPosition(rawTargetPos);
 
         // Ask Unity's NavMesh to calculate the shortest walkable path (uses A* internally).
         bool pathFound = NavMesh.CalculatePath(startPos, targetPos, NavMesh.AllAreas, navMeshPath);
@@ -126,5 +132,13 @@ public class SimplePathPreview : MonoBehaviour
         }
 
         remainingDistanceMeters = Mathf.Round(totalDistance * 10f) / 10f; // Round to 1 decimal place
+    }
+
+    private static Vector3 SampleNavMeshPosition(Vector3 worldPos)
+    {
+        Vector3 groundPoint = new Vector3(worldPos.x, 0f, worldPos.z);
+        return NavMesh.SamplePosition(groundPoint, out NavMeshHit hit, NavMeshSampleMaxDistance, NavMesh.AllAreas)
+            ? hit.position
+            : worldPos;
     }
 }

@@ -31,6 +31,8 @@ public class PathArrowSpawner : MonoBehaviour
     [Tooltip("If enabled, updates arrow positions automatically when points move.")]
     public bool updateContinuously = true;
 
+    private const float NavMeshSampleMaxDistance = 10f;
+
     private NavMeshPath navMeshPath;
     private readonly List<GameObject> arrowPool = new List<GameObject>();
 
@@ -63,10 +65,14 @@ public class PathArrowSpawner : MonoBehaviour
             return;
         }
 
-        Vector3 startPos = liveUserTransform != null
+        Vector3 rawStartPos = liveUserTransform != null
             ? liveUserTransform.position
             : startAnchor.AnchorTransform.position;
-        Vector3 targetPos = destinationPoint.position;
+        Vector3 rawTargetPos = destinationPoint.position;
+
+        // Project onto the baked NavMesh from ground level so ARCore camera eye-height does not break pathing.
+        Vector3 startPos = SampleNavMeshPosition(rawStartPos);
+        Vector3 targetPos = SampleNavMeshPosition(rawTargetPos);
 
         if (!NavMesh.CalculatePath(startPos, targetPos, NavMesh.AllAreas, navMeshPath) ||
             navMeshPath.corners.Length < 2)
@@ -136,5 +142,13 @@ public class PathArrowSpawner : MonoBehaviour
         {
             arrowPool[i].SetActive(false);
         }
+    }
+
+    private static Vector3 SampleNavMeshPosition(Vector3 worldPos)
+    {
+        Vector3 groundPoint = new Vector3(worldPos.x, 0f, worldPos.z);
+        return NavMesh.SamplePosition(groundPoint, out NavMeshHit hit, NavMeshSampleMaxDistance, NavMesh.AllAreas)
+            ? hit.position
+            : worldPos;
     }
 }

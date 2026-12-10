@@ -27,6 +27,22 @@ public class NavigationUIController : MonoBehaviour
     [Tooltip("Optional TextMeshPro text for turn-by-turn guidance and arrival message.")]
     public TMP_Text nextStepText;
 
+    [Header("Waze-Style Panels & HUD")]
+    [Tooltip("Panel shown before navigation starts so the user can pick Start & Destination.")]
+    public GameObject mainMenuPanel;
+
+    [Tooltip("Panel shown during active AR navigation.")]
+    public GameObject navigationHudPanel;
+
+    [Tooltip("Optional TextMeshPro text showing estimated walking time (e.g. '~1 min' or 'Tiba!').")]
+    public TMP_Text etaText;
+
+    [Tooltip("Optional TextMeshPro text showing the selected destination name on the HUD card.")]
+    public TMP_Text destinationTitleText;
+
+    [Tooltip("Average walking speed in meters per second used to estimate ETA.")]
+    public float walkingSpeedMetersPerSecond = 1.2f;
+
     [Header("Arrival Settings")]
     [Tooltip("Distance in meters to trigger 'Anda Telah Tiba!'.")]
     public float arrivalThresholdMeters = 2.5f;
@@ -38,16 +54,30 @@ public class NavigationUIController : MonoBehaviour
     [Tooltip("Drag all your destination Transform objects from the Hierarchy here.")]
     public List<Transform> destinations = new List<Transform>();
 
+    private bool isNavigating;
+    private string selectedDestinationName = string.Empty;
+
     private void Start()
     {
         SetupStartDropdown();
         SetupDestinationDropdown();
-        ApplySelection();
+
+        if (mainMenuPanel != null && navigationHudPanel != null)
+        {
+            // Waze-style 2-panel flow: start on the Main Menu so the user picks Start & Destination first.
+            StopNavigation();
+        }
+        else
+        {
+            // Backwards compatibility when panels are not assigned.
+            isNavigating = true;
+            ApplySelection();
+        }
     }
 
     private void Update()
     {
-        if (pathPreview == null) return;
+        if (!isNavigating || pathPreview == null) return;
 
         float remaining = pathPreview.RemainingDistanceMeters;
 
@@ -60,6 +90,31 @@ public class NavigationUIController : MonoBehaviour
         {
             nextStepText.text = BuildNextStepInstruction(remaining);
         }
+
+        if (etaText != null)
+        {
+            etaText.text = FormatEta(remaining);
+        }
+
+        if (destinationTitleText != null)
+        {
+            destinationTitleText.text = selectedDestinationName;
+        }
+    }
+
+    /// <summary>
+    /// Formats estimated walking time or arrival status for the Waze-style HUD.
+    /// </summary>
+    private string FormatEta(float remainingMeters)
+    {
+        if (remainingMeters <= arrivalThresholdMeters)
+        {
+            return "Tiba!";
+        }
+
+        float speed = Mathf.Max(0.1f, walkingSpeedMetersPerSecond);
+        int minutes = Mathf.Max(1, Mathf.CeilToInt(remainingMeters / speed / 60f));
+        return $"~{minutes} min";
     }
 
     private string BuildNextStepInstruction(float remaining)
@@ -140,8 +195,47 @@ public class NavigationUIController : MonoBehaviour
     }
 
     /// <summary>
+    /// Button hook to start navigation: applies the selected route, switches to the HUD panel,
+    /// and enables live HUD updates.
+    /// </summary>
+    public void StartNavigation()
+    {
+        ApplySelection();
+
+        if (mainMenuPanel != null)
+        {
+            mainMenuPanel.SetActive(false);
+        }
+
+        if (navigationHudPanel != null)
+        {
+            navigationHudPanel.SetActive(true);
+        }
+
+        isNavigating = true;
+    }
+
+    /// <summary>
+    /// Button hook to stop navigation: disables live HUD updates and returns to the Main Menu panel.
+    /// </summary>
+    public void StopNavigation()
+    {
+        isNavigating = false;
+
+        if (navigationHudPanel != null)
+        {
+            navigationHudPanel.SetActive(false);
+        }
+
+        if (mainMenuPanel != null)
+        {
+            mainMenuPanel.SetActive(true);
+        }
+    }
+
+    /// <summary>
     /// Updates both SimplePathPreview and PathArrowSpawner with the selected start and destination,
-    /// and moves liveUserTransform (if assigned) to the selected Start Anchor.
+    /// and aligns the user/AR origin to the selected Start Anchor.
     /// </summary>
     public void ApplySelection()
     {
@@ -153,6 +247,12 @@ public class NavigationUIController : MonoBehaviour
         StartPointAnchor selectedStart = startAnchors[Mathf.Clamp(startIdx, 0, startAnchors.Count - 1)];
         Transform selectedDest = destinations[Mathf.Clamp(destIdx, 0, destinations.Count - 1)];
 
+        selectedDestinationName = selectedDest != null ? selectedDest.name : string.Empty;
+        if (destinationTitleText != null)
+        {
+            destinationTitleText.text = selectedDestinationName;
+        }
+
         // Sync the user/AR coordinate system to the chosen start anchor (manual node synchronization)
         if (selectedStart != null)
         {
@@ -160,9 +260,22 @@ public class NavigationUIController : MonoBehaviour
 
             if (xrOriginTransform != null)
             {
-                // In ARCore mode, move XR Origin (not Main Camera directly) so AR tracking stays intact
-                xrOriginTransform.position = new Vector3(anchorPos.x, 0f, anchorPos.z);
+                // Rotate XR Origin first, then compensate for any horizontal offset between XR Origin
+                // and Main Camera so liveUserTransform lands at anchorPos without breaking ARCore tracking.
                 xrOriginTransform.rotation = selectedStart.AnchorTransform.rotation;
+
+                Vector3 horizontalOffset = Vector3.zero;
+                if (liveUserTransform != null)
+                {
+                    horizontalOffset = liveUserTransform.position - xrOriginTransform.position;
+                    horizontalOffset.y = 0f;
+                }
+
+                xrOriginTransform.position = new Vector3(
+                    anchorPos.x - horizontalOffset.x,
+                    0f,
+                    anchorPos.z - horizontalOffset.z
+                );
             }
             else if (liveUserTransform != null)
             {
