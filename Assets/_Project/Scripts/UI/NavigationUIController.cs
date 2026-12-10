@@ -1,10 +1,12 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Connects the PMJWay UI (Start Point dropdown, Destination dropdown, live Distance text,
-/// and Next-Step / Arrival instruction text) to SimplePathPreview and PathArrowSpawner.
+/// Connects the PMJWay UI (Start Point dropdown, Destination dropdown, search/category directory
+/// filters, live Distance text, and Next-Step / Arrival instruction text) to SimplePathPreview
+/// and PathArrowSpawner.
 /// </summary>
 public class NavigationUIController : MonoBehaviour
 {
@@ -26,6 +28,16 @@ public class NavigationUIController : MonoBehaviour
 
     [Tooltip("Optional TextMeshPro text for turn-by-turn guidance and arrival message.")]
     public TMP_Text nextStepText;
+
+    [Header("Campus Directory Search & Details (Optional)")]
+    [Tooltip("Optional FirebaseLocationLoader for category/metadata search and location details.")]
+    public FirebaseLocationLoader firebaseLocationLoader;
+
+    [Tooltip("Optional search input field in Main Menu to filter destinations by name, block, floor, or description.")]
+    public TMP_InputField searchInputField;
+
+    [Tooltip("Optional TextMeshPro text in Main Menu showing the selected destination's block, floor, status, and description.")]
+    public TMP_Text locationDetailsText;
 
     [Header("Waze-Style Panels & HUD")]
     [Tooltip("Panel shown before navigation starts so the user can pick Start & Destination.")]
@@ -54,24 +66,62 @@ public class NavigationUIController : MonoBehaviour
     [Tooltip("Drag all your destination Transform objects from the Hierarchy here.")]
     public List<Transform> destinations = new List<Transform>();
 
+    private const string AllCategory = "Semua";
+    private const string NoMatchesLabel = "Tiada lokasi ditemui";
+
+    private readonly List<Transform> filteredDestinations = new List<Transform>();
+    private string currentSearchKeyword = string.Empty;
+    private string currentCategoryFilter = AllCategory;
+
     private bool isNavigating;
     private string selectedDestinationName = string.Empty;
+
+    private void OnEnable()
+    {
+        if (firebaseLocationLoader != null)
+        {
+            firebaseLocationLoader.OnLocationsLoaded += HandleLocationsLoaded;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (firebaseLocationLoader != null)
+        {
+            firebaseLocationLoader.OnLocationsLoaded -= HandleLocationsLoaded;
+        }
+    }
 
     private void Start()
     {
         SetupStartDropdown();
+        SetupSearchInput();
         SetupDestinationDropdown();
 
         if (mainMenuPanel != null && navigationHudPanel != null)
         {
             // Waze-style 2-panel flow: start on the Main Menu so the user picks Start & Destination first.
             StopNavigation();
+            UpdateSelectedLocationDetails(GetCurrentlySelectedDestination());
         }
         else
         {
             // Backwards compatibility when panels are not assigned.
             isNavigating = true;
             ApplySelection();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (searchInputField != null)
+        {
+            searchInputField.onValueChanged.RemoveListener(HandleSearchInputChanged);
+        }
+
+        if (destinationDropdown != null)
+        {
+            destinationDropdown.onValueChanged.RemoveListener(HandleDestinationDropdownChanged);
         }
     }
 
@@ -180,18 +230,279 @@ public class NavigationUIController : MonoBehaviour
 
     private void SetupDestinationDropdown()
     {
-        if (destinationDropdown == null) return;
+        if (destinationDropdown != null)
+        {
+            destinationDropdown.onValueChanged.RemoveListener(HandleDestinationDropdownChanged);
+            destinationDropdown.onValueChanged.AddListener(HandleDestinationDropdownChanged);
+        }
 
-        destinationDropdown.ClearOptions();
-        List<string> labels = new List<string>();
+        RefreshFilteredDestinations(applyRouteIfNavigating: false);
+    }
+
+    private void SetupSearchInput()
+    {
+        if (searchInputField == null) return;
+
+        currentSearchKeyword = searchInputField.text ?? string.Empty;
+        searchInputField.onValueChanged.RemoveListener(HandleSearchInputChanged);
+        searchInputField.onValueChanged.AddListener(HandleSearchInputChanged);
+    }
+
+    private void HandleSearchInputChanged(string keyword)
+    {
+        currentSearchKeyword = keyword ?? string.Empty;
+        RefreshFilteredDestinations(applyRouteIfNavigating: isNavigating);
+    }
+
+    private void HandleDestinationDropdownChanged(int _)
+    {
+        if (isNavigating)
+        {
+            ApplySelection();
+        }
+        else
+        {
+            Transform selectedDest = GetCurrentlySelectedDestination();
+            selectedDestinationName = selectedDest != null ? selectedDest.name : string.Empty;
+            if (destinationTitleText != null)
+            {
+                destinationTitleText.text = selectedDestinationName;
+            }
+            UpdateSelectedLocationDetails(selectedDest);
+        }
+    }
+
+    private void HandleLocationsLoaded(List<LocationData> _)
+    {
+        RefreshFilteredDestinations(applyRouteIfNavigating: isNavigating);
+    }
+
+    /// <summary>
+    /// Unity Button hook to filter destinations by category (e.g. "Semua", "Makmal", "Kelas", "Surau", "Kafe", "Dewan").
+    /// </summary>
+    public void SetCategoryFilter(string category)
+    {
+        currentCategoryFilter = string.IsNullOrWhiteSpace(category) ? AllCategory : category.Trim();
+        RefreshFilteredDestinations(applyRouteIfNavigating: isNavigating);
+    }
+
+    /// <summary>
+    /// Unity Button hook to reset the search box and category filter back to "Semua".
+    /// </summary>
+    public void ClearFilters()
+    {
+        currentSearchKeyword = string.Empty;
+        currentCategoryFilter = AllCategory;
+
+        if (searchInputField != null)
+        {
+            searchInputField.SetTextWithoutNotify(string.Empty);
+        }
+
+        RefreshFilteredDestinations(applyRouteIfNavigating: isNavigating);
+    }
+
+    private void RefreshFilteredDestinations(bool applyRouteIfNavigating)
+    {
+        Transform previouslySelected = GetCurrentlySelectedDestination();
+
+        filteredDestinations.Clear();
+
+        string normalizedKeyword = string.IsNullOrWhiteSpace(currentSearchKeyword)
+            ? string.Empty
+            : currentSearchKeyword.Trim();
+
+        bool filterByCategory = !string.IsNullOrWhiteSpace(currentCategoryFilter) &&
+                                !string.Equals(currentCategoryFilter.Trim(), AllCategory, StringComparison.OrdinalIgnoreCase);
+        string normalizedCategory = filterByCategory ? currentCategoryFilter.Trim() : string.Empty;
 
         foreach (Transform dest in destinations)
         {
-            labels.Add(dest != null ? dest.name : "Unknown Destination");
+            if (dest == null) continue;
+
+            LocationData data = firebaseLocationLoader != null
+                ? firebaseLocationLoader.FindByName(dest.name)
+                : null;
+
+            if (filterByCategory && !MatchesCategory(dest, data, normalizedCategory))
+            {
+                continue;
+            }
+
+            if (normalizedKeyword.Length > 0 && !MatchesKeyword(dest, data, normalizedKeyword))
+            {
+                continue;
+            }
+
+            filteredDestinations.Add(dest);
         }
 
-        destinationDropdown.AddOptions(labels);
-        destinationDropdown.onValueChanged.AddListener(_ => ApplySelection());
+        int preservedIndex = previouslySelected != null
+            ? filteredDestinations.IndexOf(previouslySelected)
+            : -1;
+        int nextIndex = preservedIndex >= 0 ? preservedIndex : 0;
+
+        if (destinationDropdown != null)
+        {
+            destinationDropdown.ClearOptions();
+            List<string> labels = new List<string>();
+
+            if (filteredDestinations.Count == 0)
+            {
+                labels.Add(NoMatchesLabel);
+                destinationDropdown.AddOptions(labels);
+                destinationDropdown.SetValueWithoutNotify(0);
+                destinationDropdown.interactable = false;
+            }
+            else
+            {
+                foreach (Transform dest in filteredDestinations)
+                {
+                    labels.Add(dest != null ? dest.name : "Unknown Destination");
+                }
+
+                destinationDropdown.AddOptions(labels);
+                destinationDropdown.SetValueWithoutNotify(Mathf.Clamp(nextIndex, 0, filteredDestinations.Count - 1));
+                destinationDropdown.interactable = true;
+            }
+
+            destinationDropdown.RefreshShownValue();
+        }
+
+        if (applyRouteIfNavigating)
+        {
+            ApplySelection();
+        }
+        else
+        {
+            Transform selectedDest = GetCurrentlySelectedDestination();
+            selectedDestinationName = selectedDest != null ? selectedDest.name : string.Empty;
+            if (destinationTitleText != null)
+            {
+                destinationTitleText.text = selectedDestinationName;
+            }
+            UpdateSelectedLocationDetails(selectedDest);
+        }
+    }
+
+    private static bool MatchesCategory(Transform dest, LocationData data, string normalizedCategory)
+    {
+        if (data != null && !string.IsNullOrWhiteSpace(data.category))
+        {
+            return string.Equals(data.category.Trim(), normalizedCategory, StringComparison.OrdinalIgnoreCase);
+        }
+
+        return ContainsIgnoreCase(dest.name, normalizedCategory);
+    }
+
+    private static bool MatchesKeyword(Transform dest, LocationData data, string normalizedKeyword)
+    {
+        if (ContainsIgnoreCase(dest.name, normalizedKeyword))
+        {
+            return true;
+        }
+
+        if (data == null)
+        {
+            return false;
+        }
+
+        return ContainsIgnoreCase(data.locationName, normalizedKeyword) ||
+               ContainsIgnoreCase(data.block, normalizedKeyword) ||
+               ContainsIgnoreCase(data.floor, normalizedKeyword) ||
+               ContainsIgnoreCase(data.category, normalizedKeyword) ||
+               ContainsIgnoreCase(data.description, normalizedKeyword);
+    }
+
+    private static bool ContainsIgnoreCase(string source, string value)
+    {
+        return !string.IsNullOrEmpty(source) &&
+               source.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
+    private Transform GetCurrentlySelectedDestination()
+    {
+        if (filteredDestinations.Count == 0)
+        {
+            return null;
+        }
+
+        int destIdx = destinationDropdown != null ? destinationDropdown.value : 0;
+        return filteredDestinations[Mathf.Clamp(destIdx, 0, filteredDestinations.Count - 1)];
+    }
+
+    private void UpdateSelectedLocationDetails(Transform selectedDest)
+    {
+        TMP_Text targetText = locationDetailsText != null
+            ? locationDetailsText
+            : (firebaseLocationLoader != null ? firebaseLocationLoader.locationInfoText : null);
+
+        if (targetText == null) return;
+
+        if (selectedDest == null)
+        {
+            targetText.text = NoMatchesLabel;
+            return;
+        }
+
+        LocationData data = firebaseLocationLoader != null
+            ? firebaseLocationLoader.FindByName(selectedDest.name)
+            : null;
+
+        if (data == null)
+        {
+            targetText.text = selectedDest.name;
+            return;
+        }
+
+        string displayName = !string.IsNullOrWhiteSpace(data.locationName) ? data.locationName : selectedDest.name;
+        string blockFloor = BuildBlockFloorLabel(data.block, data.floor);
+        string firstLine = string.IsNullOrEmpty(blockFloor)
+            ? displayName
+            : $"{displayName} ({blockFloor})";
+
+        string statusPart = !string.IsNullOrWhiteSpace(data.status) ? $"Status: {data.status}" : string.Empty;
+        string descPart = !string.IsNullOrWhiteSpace(data.description) ? data.description.Trim() : string.Empty;
+
+        if (!string.IsNullOrEmpty(statusPart) && !string.IsNullOrEmpty(descPart))
+        {
+            targetText.text = $"{firstLine}\n{statusPart} | {descPart}";
+        }
+        else if (!string.IsNullOrEmpty(statusPart))
+        {
+            targetText.text = $"{firstLine}\n{statusPart}";
+        }
+        else if (!string.IsNullOrEmpty(descPart))
+        {
+            targetText.text = $"{firstLine}\n{descPart}";
+        }
+        else
+        {
+            targetText.text = firstLine;
+        }
+    }
+
+    private static string BuildBlockFloorLabel(string block, string floor)
+    {
+        bool hasBlock = !string.IsNullOrWhiteSpace(block);
+        bool hasFloor = !string.IsNullOrWhiteSpace(floor);
+
+        if (hasBlock && hasFloor)
+        {
+            return $"{block.Trim()}, {floor.Trim()}";
+        }
+
+        if (hasBlock)
+        {
+            return block.Trim();
+        }
+
+        if (hasFloor)
+        {
+            return floor.Trim();
+        }
+
+        return string.Empty;
     }
 
     /// <summary>
@@ -200,6 +511,12 @@ public class NavigationUIController : MonoBehaviour
     /// </summary>
     public void StartNavigation()
     {
+        if (filteredDestinations.Count == 0)
+        {
+            ApplySelection();
+            return;
+        }
+
         ApplySelection();
 
         if (mainMenuPanel != null)
@@ -239,19 +556,20 @@ public class NavigationUIController : MonoBehaviour
     /// </summary>
     public void ApplySelection()
     {
-        if (startAnchors.Count == 0 || destinations.Count == 0) return;
-
-        int startIdx = startPointDropdown != null ? startPointDropdown.value : 0;
-        int destIdx = destinationDropdown != null ? destinationDropdown.value : 0;
-
-        StartPointAnchor selectedStart = startAnchors[Mathf.Clamp(startIdx, 0, startAnchors.Count - 1)];
-        Transform selectedDest = destinations[Mathf.Clamp(destIdx, 0, destinations.Count - 1)];
-
+        Transform selectedDest = GetCurrentlySelectedDestination();
         selectedDestinationName = selectedDest != null ? selectedDest.name : string.Empty;
+
         if (destinationTitleText != null)
         {
             destinationTitleText.text = selectedDestinationName;
         }
+
+        UpdateSelectedLocationDetails(selectedDest);
+
+        if (startAnchors.Count == 0 || selectedDest == null) return;
+
+        int startIdx = startPointDropdown != null ? startPointDropdown.value : 0;
+        StartPointAnchor selectedStart = startAnchors[Mathf.Clamp(startIdx, 0, startAnchors.Count - 1)];
 
         // Sync the user/AR coordinate system to the chosen start anchor (manual node synchronization)
         if (selectedStart != null)

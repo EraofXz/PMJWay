@@ -1,11 +1,15 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
 
 /// <summary>
-/// Fetches location details from Firebase Realtime Database via REST API (.json)
-/// without requiring any heavy SDK setup first.
+/// Fetches one or multiple campus locations from Firebase Realtime Database via REST API (.json)
+/// without requiring external JSON packages or heavy SDK setup.
+/// Supports both a single flat LocationData JSON object and a multi-location map/dictionary.
 /// </summary>
 public class FirebaseLocationLoader : MonoBehaviour
 {
@@ -23,13 +27,22 @@ public class FirebaseLocationLoader : MonoBehaviour
     [Header("Latest Fetched Data (Read-Only)")]
     [SerializeField] private LocationData loadedLocation;
 
+    [Tooltip("All locations loaded from Firebase Realtime Database.")]
+    public List<LocationData> LoadedLocations = new List<LocationData>();
+
+    /// <summary>
+    /// Fired whenever FetchLocationRoutine finishes parsing location data from Firebase.
+    /// </summary>
+    public event Action<List<LocationData>> OnLocationsLoaded;
+
     private void Start()
     {
         StartCoroutine(FetchLocationRoutine());
     }
 
     /// <summary>
-    /// Downloads JSON from Firebase Realtime Database and parses it into LocationData.
+    /// Downloads JSON from Firebase Realtime Database and parses it into LoadedLocations.
+    /// Supports both single-object JSON and multi-location dictionary/array JSON.
     /// </summary>
     public IEnumerator FetchLocationRoutine()
     {
@@ -53,20 +66,401 @@ public class FirebaseLocationLoader : MonoBehaviour
             string json = request.downloadHandler.text;
             Debug.Log($"[PMJWay Firebase] Raw JSON: {json}");
 
-            if (string.IsNullOrEmpty(json) || json == "null")
+            if (string.IsNullOrWhiteSpace(json) || json.Trim() == "null")
             {
                 Debug.LogWarning("[PMJWay Firebase] Data kosong (null).");
+                LoadedLocations = new List<LocationData>();
+                loadedLocation = null;
+                OnLocationsLoaded?.Invoke(LoadedLocations);
                 yield break;
             }
 
-            loadedLocation = JsonUtility.FromJson<LocationData>(json);
+            LoadedLocations = ParseLocationsFromJson(json);
+            loadedLocation = LoadedLocations.Count > 0 ? LoadedLocations[0] : null;
+
+            Debug.Log($"[PMJWay Firebase] Loaded {LoadedLocations.Count} location(s).");
 
             if (loadedLocation != null && locationInfoText != null)
             {
-                locationInfoText.text =
-                    $"{loadedLocation.locationName} ({loadedLocation.block}, {loadedLocation.floor})\n" +
-                    $"Status: {loadedLocation.status} | {loadedLocation.description}";
+                if (LoadedLocations.Count == 1)
+                {
+                    locationInfoText.text =
+                        $"{loadedLocation.locationName} ({loadedLocation.block}, {loadedLocation.floor})\n" +
+                        $"Status: {loadedLocation.status} | {loadedLocation.description}";
+                }
+                else
+                {
+                    locationInfoText.text =
+                        $"{loadedLocation.locationName} ({loadedLocation.block}, {loadedLocation.floor})\n" +
+                        $"Status: {loadedLocation.status} | +{LoadedLocations.Count - 1} lokasi lain dimuatkan";
+                }
+            }
+
+            OnLocationsLoaded?.Invoke(LoadedLocations);
+        }
+    }
+
+    /// <summary>
+    /// Filters LoadedLocations by keyword (case-insensitive substring match on locationName,
+    /// block, floor, and description) and optional category (ignored when empty or "Semua").
+    /// </summary>
+    public List<LocationData> FilterLocations(string keyword, string category = "Semua")
+    {
+        List<LocationData> results = new List<LocationData>();
+        if (LoadedLocations == null || LoadedLocations.Count == 0)
+        {
+            return results;
+        }
+
+        string normalizedKeyword = string.IsNullOrWhiteSpace(keyword) ? string.Empty : keyword.Trim();
+        bool filterByCategory = !string.IsNullOrWhiteSpace(category) &&
+                                !string.Equals(category.Trim(), "Semua", StringComparison.OrdinalIgnoreCase);
+        string normalizedCategory = filterByCategory ? category.Trim() : string.Empty;
+
+        foreach (LocationData loc in LoadedLocations)
+        {
+            if (loc == null) continue;
+
+            if (filterByCategory)
+            {
+                if (string.IsNullOrWhiteSpace(loc.category) ||
+                    !string.Equals(loc.category.Trim(), normalizedCategory, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+            }
+
+            if (normalizedKeyword.Length > 0)
+            {
+                bool matches =
+                    ContainsIgnoreCase(loc.locationName, normalizedKeyword) ||
+                    ContainsIgnoreCase(loc.block, normalizedKeyword) ||
+                    ContainsIgnoreCase(loc.floor, normalizedKeyword) ||
+                    ContainsIgnoreCase(loc.description, normalizedKeyword);
+
+                if (!matches) continue;
+            }
+
+            results.Add(loc);
+        }
+
+        return results;
+    }
+
+    /// <summary>
+    /// Finds the first loaded location matching locationName or id (case-insensitive).
+    /// Returns null if no match is found.
+    /// </summary>
+    public LocationData FindByName(string locationName)
+    {
+        if (string.IsNullOrWhiteSpace(locationName) || LoadedLocations == null)
+        {
+            return null;
+        }
+
+        string target = locationName.Trim();
+
+        foreach (LocationData loc in LoadedLocations)
+        {
+            if (loc == null) continue;
+
+            if ((!string.IsNullOrWhiteSpace(loc.locationName) &&
+                 string.Equals(loc.locationName.Trim(), target, StringComparison.OrdinalIgnoreCase)) ||
+                (!string.IsNullOrWhiteSpace(loc.id) &&
+                 string.Equals(loc.id.Trim(), target, StringComparison.OrdinalIgnoreCase)))
+            {
+                return loc;
             }
         }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Parses Firebase Realtime Database REST JSON into a list of LocationData.
+    /// Supports single flat LocationData objects, key-to-object dictionaries, and JSON arrays.
+    /// </summary>
+    public static List<LocationData> ParseLocationsFromJson(string json)
+    {
+        List<LocationData> results = new List<LocationData>();
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return results;
+        }
+
+        string trimmed = json.Trim();
+        if (trimmed == "null")
+        {
+            return results;
+        }
+
+        if (trimmed[0] == '[')
+        {
+            List<string> elements = ExtractTopLevelArrayElements(trimmed);
+            for (int i = 0; i < elements.Count; i++)
+            {
+                string elem = elements[i];
+                if (string.IsNullOrWhiteSpace(elem) || elem[0] != '{') continue;
+
+                LocationData item = JsonUtility.FromJson<LocationData>(elem);
+                if (item != null)
+                {
+                    if (string.IsNullOrWhiteSpace(item.id))
+                    {
+                        item.id = i.ToString();
+                    }
+                    results.Add(item);
+                }
+            }
+            return results;
+        }
+
+        if (trimmed[0] != '{')
+        {
+            return results;
+        }
+
+        List<KeyValuePair<string, string>> entries = ExtractTopLevelObjectEntries(trimmed);
+        bool isMultiLocationMap = false;
+
+        foreach (KeyValuePair<string, string> entry in entries)
+        {
+            if (!string.IsNullOrEmpty(entry.Value) && entry.Value[0] == '{')
+            {
+                isMultiLocationMap = true;
+                break;
+            }
+        }
+
+        if (isMultiLocationMap)
+        {
+            foreach (KeyValuePair<string, string> entry in entries)
+            {
+                if (string.IsNullOrEmpty(entry.Value) || entry.Value[0] != '{') continue;
+
+                LocationData item = JsonUtility.FromJson<LocationData>(entry.Value);
+                if (item != null)
+                {
+                    if (string.IsNullOrWhiteSpace(item.id))
+                    {
+                        item.id = entry.Key;
+                    }
+                    results.Add(item);
+                }
+            }
+        }
+        else
+        {
+            LocationData single = JsonUtility.FromJson<LocationData>(trimmed);
+            if (single != null &&
+                (!string.IsNullOrWhiteSpace(single.locationName) || !string.IsNullOrWhiteSpace(single.id)))
+            {
+                results.Add(single);
+            }
+        }
+
+        return results;
+    }
+
+    private static bool ContainsIgnoreCase(string source, string value)
+    {
+        return !string.IsNullOrEmpty(source) &&
+               source.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
+    private static List<KeyValuePair<string, string>> ExtractTopLevelObjectEntries(string json)
+    {
+        List<KeyValuePair<string, string>> entries = new List<KeyValuePair<string, string>>();
+        int len = json.Length;
+        int i = 0;
+
+        SkipWhitespace(json, ref i);
+        if (i >= len || json[i] != '{') return entries;
+        i++; // skip '{'
+
+        while (i < len)
+        {
+            SkipWhitespace(json, ref i);
+            if (i >= len || json[i] == '}') break;
+
+            if (json[i] != '"') break;
+            string key = ReadJsonString(json, ref i);
+
+            SkipWhitespace(json, ref i);
+            if (i >= len || json[i] != ':') break;
+            i++; // skip ':'
+
+            SkipWhitespace(json, ref i);
+            if (i >= len) break;
+
+            string rawValue = ReadJsonValueSlice(json, ref i);
+            entries.Add(new KeyValuePair<string, string>(key, rawValue));
+
+            SkipWhitespace(json, ref i);
+            if (i < len && json[i] == ',')
+            {
+                i++;
+            }
+        }
+
+        return entries;
+    }
+
+    private static List<string> ExtractTopLevelArrayElements(string json)
+    {
+        List<string> elements = new List<string>();
+        int len = json.Length;
+        int i = 0;
+
+        SkipWhitespace(json, ref i);
+        if (i >= len || json[i] != '[') return elements;
+        i++; // skip '['
+
+        while (i < len)
+        {
+            SkipWhitespace(json, ref i);
+            if (i >= len || json[i] == ']') break;
+
+            string rawValue = ReadJsonValueSlice(json, ref i);
+            elements.Add(rawValue);
+
+            SkipWhitespace(json, ref i);
+            if (i < len && json[i] == ',')
+            {
+                i++;
+            }
+        }
+
+        return elements;
+    }
+
+    private static void SkipWhitespace(string s, ref int i)
+    {
+        while (i < s.Length && char.IsWhiteSpace(s[i]))
+        {
+            i++;
+        }
+    }
+
+    private static string ReadJsonString(string s, ref int i)
+    {
+        StringBuilder sb = new StringBuilder();
+        if (i >= s.Length || s[i] != '"') return string.Empty;
+        i++; // skip opening '"'
+
+        while (i < s.Length)
+        {
+            char c = s[i++];
+            if (c == '"')
+            {
+                return sb.ToString();
+            }
+
+            if (c == '\\' && i < s.Length)
+            {
+                char esc = s[i++];
+                switch (esc)
+                {
+                    case '"': sb.Append('"'); break;
+                    case '\\': sb.Append('\\'); break;
+                    case '/': sb.Append('/'); break;
+                    case 'b': sb.Append('\b'); break;
+                    case 'f': sb.Append('\f'); break;
+                    case 'n': sb.Append('\n'); break;
+                    case 'r': sb.Append('\r'); break;
+                    case 't': sb.Append('\t'); break;
+                    case 'u':
+                        if (i + 4 <= s.Length &&
+                            int.TryParse(s.Substring(i, 4), System.Globalization.NumberStyles.HexNumber, null, out int code))
+                        {
+                            sb.Append((char)code);
+                            i += 4;
+                        }
+                        break;
+                    default:
+                        sb.Append(esc);
+                        break;
+                }
+            }
+            else
+            {
+                sb.Append(c);
+            }
+        }
+
+        return sb.ToString();
+    }
+
+    private static string ReadJsonValueSlice(string s, ref int i)
+    {
+        int start = i;
+        if (i >= s.Length) return string.Empty;
+
+        char first = s[i];
+        if (first == '{' || first == '[')
+        {
+            int depth = 0;
+            bool inString = false;
+            bool escaped = false;
+
+            while (i < s.Length)
+            {
+                char c = s[i++];
+                if (inString)
+                {
+                    if (escaped)
+                    {
+                        escaped = false;
+                    }
+                    else if (c == '\\')
+                    {
+                        escaped = true;
+                    }
+                    else if (c == '"')
+                    {
+                        inString = false;
+                    }
+                }
+                else
+                {
+                    if (c == '"')
+                    {
+                        inString = true;
+                    }
+                    else if (c == '{' || c == '[')
+                    {
+                        depth++;
+                    }
+                    else if (c == '}' || c == ']')
+                    {
+                        depth--;
+                        if (depth == 0)
+                        {
+                            break;
+                        }
+                    }
+                }
+            }
+
+            return s.Substring(start, i - start).Trim();
+        }
+
+        if (first == '"')
+        {
+            ReadJsonString(s, ref i);
+            return s.Substring(start, i - start);
+        }
+
+        while (i < s.Length && s[i] != ',' && s[i] != '}' && s[i] != ']' && !char.IsWhiteSpace(s[i]))
+        {
+            i++;
+        }
+
+        if (i == start && i < s.Length)
+        {
+            i++;
+        }
+
+        return s.Substring(start, i - start).Trim();
     }
 }

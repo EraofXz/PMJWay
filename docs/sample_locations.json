@@ -1,0 +1,52 @@
+{
+  "makmal_fhy1": {
+    "id": "makmal_fhy1",
+    "locationName": "MakmalFHY1",
+    "block": "Blok FHY",
+    "floor": "Tingkat 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal komputer utama untuk latihan amali dan projek pelajar PMJ.",
+    "photoUrl": ""
+  },
+  "dewan_mutiara": {
+    "id": "dewan_mutiara",
+    "locationName": "Dewan Mutiara",
+    "block": "Blok Pentadbiran",
+    "floor": "Aras Bawah",
+    "category": "Dewan",
+    "status": "Dibuka",
+    "description": "Dewan utama Politeknik Mersing Johor untuk perhimpunan, seminar dan majlis rasmi.",
+    "photoUrl": ""
+  },
+  "makmal_jtmk_1": {
+    "id": "makmal_jtmk_1",
+    "locationName": "Makmal JTMK 1",
+    "block": "Blok JTMK",
+    "floor": "Tingkat 2",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal Jabatan Teknologi Maklumat & Komunikasi (DIT) bagi kelas pengaturcaraan dan rangkaian.",
+    "photoUrl": ""
+  },
+  "surau_al_irsyad": {
+    "id": "surau_al_irsyad",
+    "locationName": "Surau Al-Irsyad",
+    "block": "Kompleks Surau",
+    "floor": "Aras Bawah",
+    "category": "Surau",
+    "status": "Dibuka",
+    "description": "Surau utama kampus PMJ dengan kemudahan tempat wuduk dan ruang solat berasingan.",
+    "photoUrl": ""
+  },
+  "kantin_2": {
+    "id": "kantin_2",
+    "locationName": "Kantin 2",
+    "block": "Blok Kafe Pelajar",
+    "floor": "Aras Bawah",
+    "category": "Kafe",
+    "status": "Dibuka",
+    "description": "Kafeteria pelajar berhampiran blok akademik yang menyediakan makanan dan minuman harian.",
+    "photoUrl": ""
+  }
+}
