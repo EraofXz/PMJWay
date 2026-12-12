@@ -14,4 +14,9 @@ public class LocationData
     public string status;         // "Dibuka" or "Ditutup"
     public string description;    // e.g., "Makmal utama DIT."
     public string photoUrl;       // Optional URL or resource name for Location Details screen
+
+    // Optional AR world coordinates captured from the Admin Portal
+    public bool hasCoordinates;
+    public float posX;
+    public float posZ;
 }
