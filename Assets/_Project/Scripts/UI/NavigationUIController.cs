@@ -59,6 +59,10 @@ public class NavigationUIController : MonoBehaviour
     [Tooltip("Distance in meters to trigger 'Anda Telah Tiba!'.")]
     public float arrivalThresholdMeters = 2.5f;
 
+    [Header("Voice Guidance (Optional)")]
+    [Tooltip("Optional VoiceGuidanceManager. Auto-found in scene if left empty.")]
+    public VoiceGuidanceManager voiceGuidance;
+
     [Header("Campus Locations")]
     [Tooltip("Drag all your StartPointAnchor objects from the Hierarchy here.")]
     public List<StartPointAnchor> startAnchors = new List<StartPointAnchor>();
@@ -75,6 +79,8 @@ public class NavigationUIController : MonoBehaviour
 
     private bool isNavigating;
     private string selectedDestinationName = string.Empty;
+    private bool hasAnnouncedArrival;
+    private string lastVoiceTurnBucket = string.Empty;
 
     private void OnEnable()
     {
@@ -94,6 +100,11 @@ public class NavigationUIController : MonoBehaviour
 
     private void Start()
     {
+        if (voiceGuidance == null)
+        {
+            voiceGuidance = FindFirstObjectByType<VoiceGuidanceManager>();
+        }
+
         SetupStartDropdown();
         SetupSearchInput();
         SetupDestinationDropdown();
@@ -133,13 +144,19 @@ public class NavigationUIController : MonoBehaviour
 
         if (distanceText != null)
         {
-            distanceText.text = $"Baki: {remaining:0.0} m";
+            distanceText.text = SettingsManager.UseEnglish
+                ? $"Remaining: {remaining:0.0} m"
+                : $"Baki: {remaining:0.0} m";
         }
+
+        string instruction = BuildNextStepInstruction(remaining);
 
         if (nextStepText != null)
         {
-            nextStepText.text = BuildNextStepInstruction(remaining);
+            nextStepText.text = instruction;
         }
+
+        HandleVoiceAnnouncements(remaining, instruction);
 
         if (etaText != null)
         {
@@ -153,13 +170,22 @@ public class NavigationUIController : MonoBehaviour
     }
 
     /// <summary>
+    /// Re-synchronizes XR Origin / camera to the selected StartPointAnchor to reset indoor AR drift.
+    /// Hook this to an optional "Resync AR" button in the Navigation HUD.
+    /// </summary>
+    public void ResyncCurrentAnchor()
+    {
+        ApplySelection();
+    }
+
+    /// <summary>
     /// Formats estimated walking time or arrival status for the Waze-style HUD.
     /// </summary>
     private string FormatEta(float remainingMeters)
     {
         if (remainingMeters <= arrivalThresholdMeters)
         {
-            return "Tiba!";
+            return SettingsManager.UseEnglish ? "Arrived!" : "Tiba!";
         }
 
         float speed = Mathf.Max(0.1f, walkingSpeedMetersPerSecond);
@@ -169,15 +195,16 @@ public class NavigationUIController : MonoBehaviour
 
     private string BuildNextStepInstruction(float remaining)
     {
+        bool en = SettingsManager.UseEnglish;
         Vector3[] corners = pathPreview.GetPathCorners();
         if (corners == null || corners.Length < 2)
         {
-            return "Mencari laluan...";
+            return en ? "Calculating route..." : "Mencari laluan...";
         }
 
         if (remaining <= arrivalThresholdMeters)
         {
-            return "<b>Anda Telah Tiba!</b>";
+            return en ? "<b>You Have Arrived!</b>" : "<b>Anda Telah Tiba!</b>";
         }
 
         float firstSegmentDist = Vector3.Distance(corners[0], corners[1]);
@@ -185,7 +212,9 @@ public class NavigationUIController : MonoBehaviour
 
         if (corners.Length == 2)
         {
-            return $"Langkah Seterusnya: Terus {distLabel} ke destinasi.";
+            return en
+                ? $"Next Step: Go straight {distLabel} to destination."
+                : $"Langkah Seterusnya: Terus {distLabel} ke destinasi.";
         }
 
         // Determine turn direction between segment 0->1 and segment 1->2
@@ -198,18 +227,57 @@ public class NavigationUIController : MonoBehaviour
         string turnText;
         if (turnAngle > 25f)
         {
-            turnText = "belok kanan";
+            turnText = en ? "turn right" : "belok kanan";
         }
         else if (turnAngle < -25f)
         {
-            turnText = "belok kiri";
+            turnText = en ? "turn left" : "belok kiri";
         }
         else
         {
-            turnText = "teruskan berjalan";
+            turnText = en ? "keep walking straight" : "teruskan berjalan";
         }
 
-        return $"Langkah Seterusnya: Terus {distLabel}, kemudian {turnText}.";
+        return en
+            ? $"Next Step: Go straight {distLabel}, then {turnText}."
+            : $"Langkah Seterusnya: Terus {distLabel}, kemudian {turnText}.";
+    }
+
+    private void HandleVoiceAnnouncements(float remaining, string instruction)
+    {
+        if (voiceGuidance == null) return;
+
+        if (remaining <= arrivalThresholdMeters)
+        {
+            if (!hasAnnouncedArrival)
+            {
+                hasAnnouncedArrival = true;
+                string arrivedSpeech = SettingsManager.UseEnglish
+                    ? "You have arrived at your destination."
+                    : "Anda telah tiba di destinasi.";
+                voiceGuidance.Speak(arrivedSpeech, force: true);
+            }
+            return;
+        }
+
+        hasAnnouncedArrival = false;
+
+        // Classify current instruction into a turn bucket so TTS only speaks on meaningful turn changes
+        string turnBucket = "straight";
+        if (instruction.Contains("kiri") || instruction.Contains("left"))
+        {
+            turnBucket = "left";
+        }
+        else if (instruction.Contains("kanan") || instruction.Contains("right"))
+        {
+            turnBucket = "right";
+        }
+
+        if (turnBucket != lastVoiceTurnBucket)
+        {
+            lastVoiceTurnBucket = turnBucket;
+            voiceGuidance.Speak(instruction, force: false);
+        }
     }
 
     private void SetupStartDropdown()
@@ -530,6 +598,14 @@ public class NavigationUIController : MonoBehaviour
         }
 
         isNavigating = true;
+        hasAnnouncedArrival = false;
+        lastVoiceTurnBucket = string.Empty;
+
+        if (voiceGuidance != null && pathPreview != null)
+        {
+            string openingInstruction = BuildNextStepInstruction(pathPreview.RemainingDistanceMeters);
+            voiceGuidance.Speak(openingInstruction, force: true);
+        }
     }
 
     /// <summary>
@@ -538,6 +614,13 @@ public class NavigationUIController : MonoBehaviour
     public void StopNavigation()
     {
         isNavigating = false;
+        hasAnnouncedArrival = false;
+        lastVoiceTurnBucket = string.Empty;
+
+        if (voiceGuidance != null)
+        {
+            voiceGuidance.StopSpeaking();
+        }
 
         if (navigationHudPanel != null)
         {

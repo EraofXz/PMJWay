@@ -31,10 +31,16 @@ public class PathArrowSpawner : MonoBehaviour
     [Tooltip("If enabled, updates arrow positions automatically when points move.")]
     public bool updateContinuously = true;
 
+    [Tooltip("Minimum movement in meters before refreshing arrows (reduces ARCore micro-jitter when standing still).")]
+    public float minMoveDistanceToRefresh = 0.25f;
+
     private const float NavMeshSampleMaxDistance = 10f;
 
     private NavMeshPath navMeshPath;
     private readonly List<GameObject> arrowPool = new List<GameObject>();
+    private Vector3 lastSampledStartPos;
+    private Vector3 lastSampledTargetPos;
+    private bool hasBuiltOnce;
 
     private void Awake()
     {
@@ -43,25 +49,34 @@ public class PathArrowSpawner : MonoBehaviour
 
     private void Start()
     {
-        UpdateArrows();
+        UpdateArrows(force: true);
     }
 
     private void Update()
     {
         if (updateContinuously)
         {
-            UpdateArrows();
+            UpdateArrows(force: false);
         }
+    }
+
+    /// <summary>
+    /// Forces an immediate arrow refresh (used by UI when switching start/destination).
+    /// </summary>
+    public void UpdateArrows()
+    {
+        UpdateArrows(force: true);
     }
 
     /// <summary>
     /// Calculates the NavMesh path and places pooled 3D arrows pointing along each segment.
     /// </summary>
-    public void UpdateArrows()
+    public void UpdateArrows(bool force)
     {
         if (startAnchor == null || destinationPoint == null || arrowPrefab == null)
         {
             HideAllArrows();
+            hasBuiltOnce = false;
             return;
         }
 
@@ -69,6 +84,21 @@ public class PathArrowSpawner : MonoBehaviour
             ? liveUserTransform.position
             : startAnchor.AnchorTransform.position;
         Vector3 rawTargetPos = destinationPoint.position;
+
+        // Skip rebuilding if user/target barely moved (prevents ARCore micro-jitter flicker)
+        if (!force && hasBuiltOnce)
+        {
+            float startMove = Vector3.Distance(rawStartPos, lastSampledStartPos);
+            float targetMove = Vector3.Distance(rawTargetPos, lastSampledTargetPos);
+            if (startMove < minMoveDistanceToRefresh && targetMove < minMoveDistanceToRefresh)
+            {
+                return;
+            }
+        }
+
+        lastSampledStartPos = rawStartPos;
+        lastSampledTargetPos = rawTargetPos;
+        hasBuiltOnce = true;
 
         // Project onto the baked NavMesh from ground level so ARCore camera eye-height does not break pathing.
         Vector3 startPos = SampleNavMeshPosition(rawStartPos);
