@@ -59,9 +59,12 @@ public class NavigationUIController : MonoBehaviour
     [Tooltip("Distance in meters to trigger 'Anda Telah Tiba!'.")]
     public float arrivalThresholdMeters = 2.5f;
 
-    [Header("Voice Guidance (Optional)")]
+    [Header("Voice Guidance & Arrival (Optional)")]
     [Tooltip("Optional VoiceGuidanceManager. Auto-found in scene if left empty.")]
     public VoiceGuidanceManager voiceGuidance;
+
+    [Tooltip("Optional ArrivalFeedbackController to show the 5-star rating screen upon arrival.")]
+    public ArrivalFeedbackController arrivalFeedback;
 
     [Header("Campus Locations")]
     [Tooltip("Drag all your StartPointAnchor objects from the Hierarchy here.")]
@@ -103,6 +106,11 @@ public class NavigationUIController : MonoBehaviour
         if (voiceGuidance == null)
         {
             voiceGuidance = FindFirstObjectByType<VoiceGuidanceManager>();
+        }
+
+        if (arrivalFeedback == null)
+        {
+            arrivalFeedback = FindFirstObjectByType<ArrivalFeedbackController>();
         }
 
         SetupStartDropdown();
@@ -170,10 +178,41 @@ public class NavigationUIController : MonoBehaviour
     }
 
     /// <summary>
-    /// Re-synchronizes XR Origin / camera to the selected StartPointAnchor to reset indoor AR drift.
-    /// Hook this to an optional "Resync AR" button in the Navigation HUD.
+    /// Re-centers AR floor height and forces an immediate NavMesh + 3D arrow refresh
+    /// at the user's CURRENT walking position (preserves remaining distance instead of jumping back to Start Anchor).
+    /// Hooked to Btn_ResetAR in Panel_Navigation.
     /// </summary>
     public void ResyncCurrentAnchor()
+    {
+        if (xrOriginTransform != null && liveUserTransform != null)
+        {
+            // Keep current horizontal (X, Z) progress intact, and re-level Y to remove vertical AR drift
+            Vector3 currentOriginPos = xrOriginTransform.position;
+            float camLocalY = liveUserTransform.position.y - currentOriginPos.y;
+            xrOriginTransform.position = new Vector3(currentOriginPos.x, -camLocalY, currentOriginPos.z);
+        }
+
+        if (pathPreview != null)
+        {
+            pathPreview.CalculateAndDrawPath();
+        }
+
+        if (arrowSpawner != null)
+        {
+            arrowSpawner.UpdateArrows();
+        }
+
+        if (voiceGuidance != null && pathPreview != null)
+        {
+            string refreshedInstruction = BuildNextStepInstruction(pathPreview.RemainingDistanceMeters);
+            voiceGuidance.Speak(refreshedInstruction, force: true);
+        }
+    }
+
+    /// <summary>
+    /// Optional helper: teleports XR Origin all the way back to the original StartPointAnchor.
+    /// </summary>
+    public void ResetToStartAnchor()
     {
         ApplySelection();
     }
@@ -245,7 +284,7 @@ public class NavigationUIController : MonoBehaviour
 
     private void HandleVoiceAnnouncements(float remaining, string instruction)
     {
-        if (voiceGuidance == null) return;
+        if (voiceGuidance == null && arrivalFeedback == null) return;
 
         if (remaining <= arrivalThresholdMeters)
         {
@@ -255,7 +294,18 @@ public class NavigationUIController : MonoBehaviour
                 string arrivedSpeech = SettingsManager.UseEnglish
                     ? "You have arrived at your destination."
                     : "Anda telah tiba di destinasi.";
-                voiceGuidance.Speak(arrivedSpeech, force: true);
+                if (voiceGuidance != null)
+                {
+                    voiceGuidance.Speak(arrivedSpeech, force: true);
+                }
+
+                if (arrivalFeedback != null)
+                {
+                    string startLabel = (startPointDropdown != null && startPointDropdown.options.Count > 0)
+                        ? startPointDropdown.options[startPointDropdown.value].text
+                        : "Anchor_Start";
+                    arrivalFeedback.ShowArrival(selectedDestinationName, startLabel);
+                }
             }
             return;
         }
@@ -276,7 +326,10 @@ public class NavigationUIController : MonoBehaviour
         if (turnBucket != lastVoiceTurnBucket)
         {
             lastVoiceTurnBucket = turnBucket;
-            voiceGuidance.Speak(instruction, force: false);
+            if (voiceGuidance != null)
+            {
+                voiceGuidance.Speak(instruction, force: false);
+            }
         }
     }
 
@@ -620,6 +673,11 @@ public class NavigationUIController : MonoBehaviour
         if (voiceGuidance != null)
         {
             voiceGuidance.StopSpeaking();
+        }
+
+        if (arrivalFeedback != null)
+        {
+            arrivalFeedback.HideArrival();
         }
 
         if (navigationHudPanel != null)
