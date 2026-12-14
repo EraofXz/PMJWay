@@ -66,6 +66,13 @@ public class NavigationUIController : MonoBehaviour
     [Tooltip("Optional ArrivalFeedbackController to show the 5-star rating screen upon arrival.")]
     public ArrivalFeedbackController arrivalFeedback;
 
+    [Header("Outdoor GPS Calibration (Optional)")]
+    [Tooltip("Optional GpsOutdoorAnchor for outdoor GPS start and re-sync. Auto-found in scene if left empty.")]
+    public GpsOutdoorAnchor gpsOutdoorAnchor;
+
+    [Tooltip("Optional TextMeshPro label on Main Menu or HUD showing GPS status and accuracy.")]
+    public TMP_Text gpsStatusText;
+
     [Header("Campus Locations")]
     [Tooltip("Drag all your StartPointAnchor objects from the Hierarchy here.")]
     public List<StartPointAnchor> startAnchors = new List<StartPointAnchor>();
@@ -84,11 +91,19 @@ public class NavigationUIController : MonoBehaviour
     private string selectedDestinationName = string.Empty;
     private bool hasAnnouncedArrival;
     private string lastVoiceTurnBucket = string.Empty;
+    private bool startedFromOutdoorGps;
+    private Transform runtimeDestinationsParent;
 
     private void OnEnable()
     {
+        if (firebaseLocationLoader == null)
+        {
+            firebaseLocationLoader = FindFirstObjectByType<FirebaseLocationLoader>();
+        }
+
         if (firebaseLocationLoader != null)
         {
+            firebaseLocationLoader.OnLocationsLoaded -= HandleLocationsLoaded;
             firebaseLocationLoader.OnLocationsLoaded += HandleLocationsLoaded;
         }
     }
@@ -113,6 +128,26 @@ public class NavigationUIController : MonoBehaviour
             arrivalFeedback = FindFirstObjectByType<ArrivalFeedbackController>();
         }
 
+        if (gpsOutdoorAnchor == null)
+        {
+            gpsOutdoorAnchor = FindFirstObjectByType<GpsOutdoorAnchor>();
+        }
+
+        if (firebaseLocationLoader == null)
+        {
+            firebaseLocationLoader = FindFirstObjectByType<FirebaseLocationLoader>();
+            if (firebaseLocationLoader != null)
+            {
+                firebaseLocationLoader.OnLocationsLoaded -= HandleLocationsLoaded;
+                firebaseLocationLoader.OnLocationsLoaded += HandleLocationsLoaded;
+            }
+        }
+
+        if (firebaseLocationLoader != null && firebaseLocationLoader.LoadedLocations != null && firebaseLocationLoader.LoadedLocations.Count > 0)
+        {
+            SyncFirebaseLocationsIntoDestinations(firebaseLocationLoader.LoadedLocations);
+        }
+
         SetupStartDropdown();
         SetupSearchInput();
         SetupDestinationDropdown();
@@ -129,6 +164,8 @@ public class NavigationUIController : MonoBehaviour
             isNavigating = true;
             ApplySelection();
         }
+
+        RefreshGpsStatusLabel();
     }
 
     private void OnDestroy()
@@ -146,6 +183,8 @@ public class NavigationUIController : MonoBehaviour
 
     private void Update()
     {
+        RefreshGpsStatusLabel();
+
         if (!isNavigating || pathPreview == null) return;
 
         float remaining = pathPreview.RemainingDistanceMeters;
@@ -301,9 +340,11 @@ public class NavigationUIController : MonoBehaviour
 
                 if (arrivalFeedback != null)
                 {
-                    string startLabel = (startPointDropdown != null && startPointDropdown.options.Count > 0)
-                        ? startPointDropdown.options[startPointDropdown.value].text
-                        : "Anchor_Start";
+                    string startLabel = startedFromOutdoorGps
+                        ? "Outdoor_GPS"
+                        : ((startPointDropdown != null && startPointDropdown.options.Count > 0)
+                            ? startPointDropdown.options[startPointDropdown.value].text
+                            : "Anchor_Start");
                     arrivalFeedback.ShowArrival(selectedDestinationName, startLabel);
                 }
             }
@@ -393,9 +434,67 @@ public class NavigationUIController : MonoBehaviour
         }
     }
 
-    private void HandleLocationsLoaded(List<LocationData> _)
+    private void HandleLocationsLoaded(List<LocationData> loadedLocations)
     {
+        SyncFirebaseLocationsIntoDestinations(loadedLocations);
         RefreshFilteredDestinations(applyRouteIfNavigating: isNavigating);
+    }
+
+    /// <summary>
+    /// Ensures every location loaded from Firebase appears in the Destination dropdown automatically,
+    /// reusing any manual 3D scene marker if one already exists with the same name.
+    /// </summary>
+    private void SyncFirebaseLocationsIntoDestinations(List<LocationData> loadedLocations)
+    {
+        if (loadedLocations == null || loadedLocations.Count == 0) return;
+
+        if (runtimeDestinationsParent == null)
+        {
+            GameObject container = new GameObject("Runtime_FirebaseDestinations");
+            runtimeDestinationsParent = container.transform;
+        }
+
+        Vector3 fallbackPos = (destinations.Count > 0 && destinations[0] != null)
+            ? destinations[0].position
+            : Vector3.zero;
+
+        foreach (LocationData item in loadedLocations)
+        {
+            if (item == null || string.IsNullOrWhiteSpace(item.locationName)) continue;
+
+            string locName = item.locationName.Trim();
+            Transform existing = FindDestinationByName(locName);
+
+            if (existing != null)
+            {
+                if (item.hasCoordinates)
+                {
+                    existing.position = new Vector3(item.posX, existing.position.y, item.posZ);
+                }
+                continue;
+            }
+
+            GameObject runtimeMarker = new GameObject(locName);
+            runtimeMarker.transform.SetParent(runtimeDestinationsParent, false);
+            runtimeMarker.transform.position = item.hasCoordinates
+                ? new Vector3(item.posX, 0f, item.posZ)
+                : fallbackPos;
+
+            destinations.Add(runtimeMarker.transform);
+        }
+    }
+
+    private Transform FindDestinationByName(string locName)
+    {
+        for (int i = 0; i < destinations.Count; i++)
+        {
+            Transform t = destinations[i];
+            if (t != null && string.Equals(t.name.Trim(), locName, StringComparison.OrdinalIgnoreCase))
+            {
+                return t;
+            }
+        }
+        return null;
     }
 
     /// <summary>
@@ -457,6 +556,8 @@ public class NavigationUIController : MonoBehaviour
 
             filteredDestinations.Add(dest);
         }
+
+        filteredDestinations.Sort(CompareDestinationsNatural);
 
         int preservedIndex = previouslySelected != null
             ? filteredDestinations.IndexOf(previouslySelected)
@@ -539,6 +640,53 @@ public class NavigationUIController : MonoBehaviour
     {
         return !string.IsNullOrEmpty(source) &&
                source.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
+    /// <summary>
+    /// Natural A-Z sort that compares embedded numbers numerically so
+    /// 'Bilik Kuliah 2' comes before 'Bilik Kuliah 10'.
+    /// </summary>
+    private static int CompareDestinationsNatural(Transform a, Transform b)
+    {
+        if (ReferenceEquals(a, b)) return 0;
+        if (a == null) return 1;
+        if (b == null) return -1;
+
+        string sa = a.name ?? string.Empty;
+        string sb = b.name ?? string.Empty;
+
+        int ia = 0;
+        int ib = 0;
+
+        while (ia < sa.Length && ib < sb.Length)
+        {
+            char ca = sa[ia];
+            char cb = sb[ib];
+
+            if (char.IsDigit(ca) && char.IsDigit(cb))
+            {
+                int startA = ia;
+                while (ia < sa.Length && char.IsDigit(sa[ia])) ia++;
+                int startB = ib;
+                while (ib < sb.Length && char.IsDigit(sb[ib])) ib++;
+
+                if (long.TryParse(sa.Substring(startA, ia - startA), out long numA) &&
+                    long.TryParse(sb.Substring(startB, ib - startB), out long numB))
+                {
+                    if (numA != numB) return numA.CompareTo(numB);
+                }
+            }
+            else
+            {
+                char uA = char.ToUpperInvariant(ca);
+                char uB = char.ToUpperInvariant(cb);
+                if (uA != uB) return uA.CompareTo(uB);
+                ia++;
+                ib++;
+            }
+        }
+
+        return sa.Length.CompareTo(sb.Length);
     }
 
     private Transform GetCurrentlySelectedDestination()
@@ -639,7 +787,78 @@ public class NavigationUIController : MonoBehaviour
         }
 
         ApplySelection();
+        BeginActiveNavigation();
+    }
 
+    /// <summary>
+    /// Unity Button hook to align the user/AR origin using outdoor GPS + compass heading,
+    /// apply the selected destination, switch to Panel_Navigation, and begin navigation with Voice TTS.
+    /// If GPS is still locking or unavailable, starts GPS service and displays a localized status message.
+    /// </summary>
+    public void UseOutdoorGpsAndStart()
+    {
+        if (!EnsureGpsOutdoorAnchor())
+        {
+            SetGpsStatusText(GetGpsUnavailableMessage());
+            return;
+        }
+
+        if (!gpsOutdoorAnchor.TryGetUnityWorldPosition(out Vector3 gpsPos, out float heading))
+        {
+            gpsOutdoorAnchor.StartGpsService();
+            SetGpsStatusText(GetActiveGpsStatusMessage());
+            return;
+        }
+
+        Transform selectedDest = GetCurrentlySelectedDestination();
+        UpdateDestinationHeaderAndDetails(selectedDest);
+        SetGpsStatusText(GetActiveGpsStatusMessage());
+
+        if (selectedDest == null)
+        {
+            return;
+        }
+
+        AlignOriginToWorldPose(gpsPos, Quaternion.Euler(0f, heading, 0f));
+        startedFromOutdoorGps = true;
+
+        ApplyRouteTargets(GetFallbackStartAnchor(), selectedDest, GetRouteUserTransform());
+        BeginActiveNavigation();
+    }
+
+    /// <summary>
+    /// Unity Button hook to re-align the user/AR origin to the latest outdoor GPS position
+    /// and refresh NavMesh path, 3D arrows, and gpsStatusText.
+    /// </summary>
+    public void SyncPositionFromOutdoorGps()
+    {
+        if (!EnsureGpsOutdoorAnchor())
+        {
+            SetGpsStatusText(GetGpsUnavailableMessage());
+            return;
+        }
+
+        if (!gpsOutdoorAnchor.TryGetUnityWorldPosition(out Vector3 gpsPos, out float heading))
+        {
+            gpsOutdoorAnchor.StartGpsService();
+            SetGpsStatusText(GetActiveGpsStatusMessage());
+            return;
+        }
+
+        AlignOriginToWorldPose(gpsPos, Quaternion.Euler(0f, heading, 0f));
+
+        Transform selectedDest = GetCurrentlySelectedDestination();
+        if (selectedDest == null && pathPreview != null)
+        {
+            selectedDest = pathPreview.destinationPoint;
+        }
+
+        ApplyRouteTargets(GetFallbackStartAnchor(), selectedDest, GetRouteUserTransform());
+        SetGpsStatusText(GetActiveGpsStatusMessage());
+    }
+
+    private void BeginActiveNavigation()
+    {
         if (mainMenuPanel != null)
         {
             mainMenuPanel.SetActive(false);
@@ -669,6 +888,7 @@ public class NavigationUIController : MonoBehaviour
         isNavigating = false;
         hasAnnouncedArrival = false;
         lastVoiceTurnBucket = string.Empty;
+        startedFromOutdoorGps = false;
 
         if (voiceGuidance != null)
         {
@@ -698,6 +918,24 @@ public class NavigationUIController : MonoBehaviour
     public void ApplySelection()
     {
         Transform selectedDest = GetCurrentlySelectedDestination();
+        UpdateDestinationHeaderAndDetails(selectedDest);
+
+        if (startAnchors.Count == 0 || selectedDest == null) return;
+
+        StartPointAnchor selectedStart = GetSelectedStartAnchor();
+        startedFromOutdoorGps = false;
+
+        // Sync the user/AR coordinate system to the chosen start anchor (manual node synchronization)
+        if (selectedStart != null)
+        {
+            AlignOriginToWorldPose(selectedStart.AnchorTransform.position, selectedStart.AnchorTransform.rotation);
+        }
+
+        ApplyRouteTargets(selectedStart, selectedDest, liveUserTransform);
+    }
+
+    private void UpdateDestinationHeaderAndDetails(Transform selectedDest)
+    {
         selectedDestinationName = selectedDest != null ? selectedDest.name : string.Empty;
 
         if (destinationTitleText != null)
@@ -706,58 +944,132 @@ public class NavigationUIController : MonoBehaviour
         }
 
         UpdateSelectedLocationDetails(selectedDest);
+    }
 
-        if (startAnchors.Count == 0 || selectedDest == null) return;
-
-        int startIdx = startPointDropdown != null ? startPointDropdown.value : 0;
-        StartPointAnchor selectedStart = startAnchors[Mathf.Clamp(startIdx, 0, startAnchors.Count - 1)];
-
-        // Sync the user/AR coordinate system to the chosen start anchor (manual node synchronization)
-        if (selectedStart != null)
+    private StartPointAnchor GetSelectedStartAnchor()
+    {
+        if (startAnchors.Count == 0)
         {
-            Vector3 anchorPos = selectedStart.AnchorTransform.position;
-
-            if (xrOriginTransform != null)
-            {
-                // Rotate XR Origin first, then compensate for any horizontal offset between XR Origin
-                // and Main Camera so liveUserTransform lands at anchorPos without breaking ARCore tracking.
-                xrOriginTransform.rotation = selectedStart.AnchorTransform.rotation;
-
-                Vector3 horizontalOffset = Vector3.zero;
-                if (liveUserTransform != null)
-                {
-                    horizontalOffset = liveUserTransform.position - xrOriginTransform.position;
-                    horizontalOffset.y = 0f;
-                }
-
-                xrOriginTransform.position = new Vector3(
-                    anchorPos.x - horizontalOffset.x,
-                    0f,
-                    anchorPos.z - horizontalOffset.z
-                );
-            }
-            else if (liveUserTransform != null)
-            {
-                // In PC walking mode, move the walking camera directly
-                liveUserTransform.position = new Vector3(anchorPos.x, liveUserTransform.position.y, anchorPos.z);
-                liveUserTransform.rotation = selectedStart.AnchorTransform.rotation;
-            }
+            return null;
         }
 
+        int startIdx = startPointDropdown != null ? startPointDropdown.value : 0;
+        return startAnchors[Mathf.Clamp(startIdx, 0, startAnchors.Count - 1)];
+    }
+
+    private StartPointAnchor GetFallbackStartAnchor()
+    {
+        if (pathPreview != null && pathPreview.startAnchor != null)
+        {
+            return pathPreview.startAnchor;
+        }
+
+        if (arrowSpawner != null && arrowSpawner.startAnchor != null)
+        {
+            return arrowSpawner.startAnchor;
+        }
+
+        return GetSelectedStartAnchor();
+    }
+
+    private Transform GetRouteUserTransform()
+    {
+        return liveUserTransform != null ? liveUserTransform : xrOriginTransform;
+    }
+
+    private void AlignOriginToWorldPose(Vector3 worldPos, Quaternion worldRotation)
+    {
+        if (xrOriginTransform != null)
+        {
+            // Rotate XR Origin first, then compensate for any horizontal offset between XR Origin
+            // and Main Camera so liveUserTransform lands at worldPos without breaking ARCore tracking.
+            xrOriginTransform.rotation = worldRotation;
+
+            Vector3 horizontalOffset = Vector3.zero;
+            if (liveUserTransform != null)
+            {
+                horizontalOffset = liveUserTransform.position - xrOriginTransform.position;
+                horizontalOffset.y = 0f;
+            }
+
+            xrOriginTransform.position = new Vector3(
+                worldPos.x - horizontalOffset.x,
+                0f,
+                worldPos.z - horizontalOffset.z
+            );
+        }
+        else if (liveUserTransform != null)
+        {
+            // In PC walking mode, move the walking camera directly
+            liveUserTransform.position = new Vector3(worldPos.x, liveUserTransform.position.y, worldPos.z);
+            liveUserTransform.rotation = worldRotation;
+        }
+    }
+
+    private void ApplyRouteTargets(StartPointAnchor startAnchor, Transform selectedDest, Transform routeUserTransform)
+    {
         if (pathPreview != null)
         {
-            pathPreview.startAnchor = selectedStart;
+            pathPreview.startAnchor = startAnchor;
             pathPreview.destinationPoint = selectedDest;
-            pathPreview.liveUserTransform = liveUserTransform;
+            pathPreview.liveUserTransform = routeUserTransform;
             pathPreview.CalculateAndDrawPath();
         }
 
         if (arrowSpawner != null)
         {
-            arrowSpawner.startAnchor = selectedStart;
+            arrowSpawner.startAnchor = startAnchor;
             arrowSpawner.destinationPoint = selectedDest;
-            arrowSpawner.liveUserTransform = liveUserTransform;
+            arrowSpawner.liveUserTransform = routeUserTransform;
             arrowSpawner.UpdateArrows();
         }
+    }
+
+    private bool EnsureGpsOutdoorAnchor()
+    {
+        if (gpsOutdoorAnchor == null)
+        {
+            gpsOutdoorAnchor = FindFirstObjectByType<GpsOutdoorAnchor>();
+        }
+
+        return gpsOutdoorAnchor != null;
+    }
+
+    private void RefreshGpsStatusLabel()
+    {
+        if (gpsStatusText == null || gpsOutdoorAnchor == null) return;
+
+        string message = gpsOutdoorAnchor.StatusMessage;
+        if (!string.IsNullOrEmpty(message) && gpsStatusText.text != message)
+        {
+            gpsStatusText.text = message;
+        }
+    }
+
+    private void SetGpsStatusText(string message)
+    {
+        if (gpsStatusText != null)
+        {
+            gpsStatusText.text = message;
+        }
+    }
+
+    private string GetActiveGpsStatusMessage()
+    {
+        if (gpsOutdoorAnchor != null && !string.IsNullOrWhiteSpace(gpsOutdoorAnchor.StatusMessage))
+        {
+            return gpsOutdoorAnchor.StatusMessage;
+        }
+
+        return SettingsManager.UseEnglish
+            ? "Searching for GPS signal..."
+            : "Mencari isyarat GPS...";
+    }
+
+    private static string GetGpsUnavailableMessage()
+    {
+        return SettingsManager.UseEnglish
+            ? "Outdoor GPS is unavailable in this scene."
+            : "GPS luar tidak tersedia dalam paparan ini.";
     }
 }
