@@ -47,6 +47,12 @@ public class SettingsManager : MonoBehaviour
     public TMP_Text startNavigationButtonLabel;
     public TMP_Text stopNavigationButtonLabel;
     public TMP_Text arGuideLabel;
+    public TMP_Text closeSettingsButtonLabel;
+    public TMP_Text preferencesHeadingLabel;
+    public TMP_Text arTipHeadingLabel;
+    public TMP_Text systemHeadingLabel;
+    public TMP_Text viewTacButtonLabel;
+    public TMP_Text openAdminButtonLabel;
 
     private void Awake()
     {
@@ -216,6 +222,36 @@ public class SettingsManager : MonoBehaviour
             arGuideLabel.text = UseEnglish
                 ? "Tip: Point camera at a textured floor to lock AR tracking. Tap Reset AR if arrows drift."
                 : "Tip: Halakan kamera ke lantai bercorak untuk kunci AR. Tekan Reset AR jika anak panah tersasar.";
+        }
+
+        if (closeSettingsButtonLabel != null)
+        {
+            closeSettingsButtonLabel.text = UseEnglish ? "Close" : "Tutup";
+        }
+
+        if (preferencesHeadingLabel != null)
+        {
+            preferencesHeadingLabel.text = UseEnglish ? "Navigation & Language" : "Pilihan Navigasi & Bahasa";
+        }
+
+        if (arTipHeadingLabel != null)
+        {
+            arTipHeadingLabel.text = UseEnglish ? "AR Stability Guide" : "Panduan Kestabilan AR";
+        }
+
+        if (systemHeadingLabel != null)
+        {
+            systemHeadingLabel.text = UseEnglish ? "Privacy & Administration" : "Privasi & Pentadbiran";
+        }
+
+        if (viewTacButtonLabel != null)
+        {
+            viewTacButtonLabel.text = UseEnglish ? "Review Terms & Permissions (TAC)" : "Semak Terma & Kebenaran (TAC)";
+        }
+
+        if (openAdminButtonLabel != null)
+        {
+            openAdminButtonLabel.text = UseEnglish ? "Open PMJWay Admin Portal" : "Buka Portal Admin PMJWay";
         }
     }
 }

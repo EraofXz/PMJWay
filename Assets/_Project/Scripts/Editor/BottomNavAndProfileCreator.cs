@@ -1,0 +1,478 @@
+#if UNITY_EDITOR
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// One-click Unity Editor tool that creates:
+///   1. Panel_Profile ("Profil & Akaun" with Login/Register + Admin Portal card)
+///   2. Panel_BottomNavBar (Material 3 floating 3-tab bar: Home | Navigation | Profile)
+/// and wires BottomNavBarController & ProfilePanelController automatically.
+/// </summary>
+public static class BottomNavAndProfileCreator
+{
+    private static readonly Color BgNavy = new Color32(11, 25, 44, 255);        // #0B192C
+    private static readonly Color CardSurface = new Color32(19, 38, 66, 255);   // #132642
+    private static readonly Color RowSurface = new Color32(27, 50, 82, 255);    // #1B3252
+    private static readonly Color AccentCyan = new Color32(0, 229, 255, 255);   // #00E5FF
+    private static readonly Color AccentAmber = new Color32(245, 158, 11, 255); // #F59E0B
+    private static readonly Color AccentRed = new Color32(239, 68, 68, 255);    // #EF4444
+    private static readonly Color TextDark = new Color32(11, 25, 44, 255);
+    private static readonly Color TextMuted = new Color32(148, 163, 184, 255);
+
+    [MenuItem("PMJWay/UI/Add Bottom Nav & Profile")]
+    public static void AddBottomNavAndProfile()
+    {
+        if (EditorApplication.isPlaying)
+        {
+            EditorUtility.DisplayDialog(
+                "PMJWay Bottom Nav Builder",
+                "Sila hentikan Play Mode dahulu supaya perubahan kekal disimpan.",
+                "OK");
+            return;
+        }
+
+        Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+        if (canvas == null)
+        {
+            EditorUtility.DisplayDialog("PMJWay Bottom Nav Builder", "Tiada Canvas dijumpai dalam scene ini.", "OK");
+            return;
+        }
+
+        // Remove previous copies if rebuilding
+        Transform oldProfile = canvas.transform.Find("Panel_Profile");
+        if (oldProfile != null) Undo.DestroyObjectImmediate(oldProfile.gameObject);
+
+        Transform oldNav = canvas.transform.Find("Panel_BottomNavBar");
+        if (oldNav != null) Undo.DestroyObjectImmediate(oldNav.gameObject);
+
+        Sprite cardSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Rounded_28", 128, 28);
+        Sprite rowSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Rounded_20", 128, 20);
+        Sprite pillSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Pill_56", 128, 56);
+
+        // =========================================================================
+        // 1. PANEL_PROFILE (04 — Profile & Admin Portal)
+        // =========================================================================
+        GameObject profilePanel = CreateUiObject("Panel_Profile", canvas.transform);
+        Undo.RegisterCreatedObjectUndo(profilePanel, "Create Panel_Profile");
+        StretchFull(profilePanel.GetComponent<RectTransform>());
+        Image profileBg = profilePanel.AddComponent<Image>();
+        profileBg.color = BgNavy;
+
+        VerticalLayoutGroup profLayout = profilePanel.AddComponent<VerticalLayoutGroup>();
+        profLayout.padding = new RectOffset(56, 56, 76, 200); // Extra bottom padding for Bottom Nav Bar
+        profLayout.spacing = 28;
+        profLayout.childControlWidth = true;
+        profLayout.childControlHeight = true;
+        profLayout.childForceExpandWidth = true;
+        profLayout.childForceExpandHeight = false;
+
+        TMP_Text screenTitle = CreateTmpText("Text_ProfileTitle", profilePanel.transform, "Profil & Akaun", 44, FontStyles.Bold, Color.white, TextAlignmentOptions.Left);
+        AddLayoutHeight(screenTitle.gameObject, 60);
+
+        // Account Card
+        GameObject accCard = CreateUiObject("Card_Account", profilePanel.transform);
+        Image accBg = accCard.AddComponent<Image>();
+        accBg.sprite = cardSprite;
+        accBg.type = Image.Type.Sliced;
+        accBg.color = CardSurface;
+        VerticalLayoutGroup accLayout = accCard.AddComponent<VerticalLayoutGroup>();
+        accLayout.padding = new RectOffset(32, 32, 32, 32);
+        accLayout.spacing = 24;
+        accLayout.childControlWidth = true;
+        accLayout.childControlHeight = true;
+        accLayout.childForceExpandWidth = true;
+        accLayout.childForceExpandHeight = false;
+
+        // Avatar + Name Row
+        GameObject userRow = CreateUiObject("Row_User", accCard.transform);
+        AddLayoutHeight(userRow, 112);
+        HorizontalLayoutGroup userRowLayout = userRow.AddComponent<HorizontalLayoutGroup>();
+        userRowLayout.spacing = 24;
+        userRowLayout.childAlignment = TextAnchor.MiddleLeft;
+        userRowLayout.childControlWidth = true;
+        userRowLayout.childControlHeight = true;
+        userRowLayout.childForceExpandWidth = false;
+        userRowLayout.childForceExpandHeight = false;
+
+        GameObject avatarObj = CreateUiObject("Avatar_Circle", userRow.transform);
+        LayoutElement avLe = avatarObj.AddComponent<LayoutElement>();
+        avLe.minWidth = 104;
+        avLe.preferredWidth = 104;
+        avLe.minHeight = 104;
+        avLe.preferredHeight = 104;
+        Image avImg = avatarObj.AddComponent<Image>();
+        avImg.sprite = pillSprite;
+        avImg.type = Image.Type.Sliced;
+        avImg.color = new Color32(0, 229, 255, 45);
+        TMP_Text avTxt = CreateTmpText("Text_Avatar", avatarObj.transform, "PMJ", 26, FontStyles.Bold, AccentCyan, TextAlignmentOptions.Center);
+        StretchFull(avTxt.GetComponent<RectTransform>());
+
+        GameObject nameCol = CreateUiObject("NameCol", userRow.transform);
+        LayoutElement ncLe = nameCol.AddComponent<LayoutElement>();
+        ncLe.flexibleWidth = 1f;
+        ncLe.preferredHeight = 100;
+        VerticalLayoutGroup ncLayout = nameCol.AddComponent<VerticalLayoutGroup>();
+        ncLayout.spacing = 6;
+        ncLayout.childAlignment = TextAnchor.MiddleLeft;
+        ncLayout.childControlWidth = true;
+        ncLayout.childControlHeight = true;
+
+        TMP_Text userNameTxt = CreateTmpText("Text_UserName", nameCol.transform, "Pelajar / Pelawat PMJ", 32, FontStyles.Bold, Color.white, TextAlignmentOptions.Left);
+        AddLayoutHeight(userNameTxt.gameObject, 42);
+        TMP_Text userSubTxt = CreateTmpText("Text_UserSubtitle", nameCol.transform, "Log masuk untuk simpan profil & lokasi kegemaran", 22, FontStyles.Normal, TextMuted, TextAlignmentOptions.Left);
+        AddLayoutHeight(userSubTxt.gameObject, 48);
+
+        // Guest Buttons Row (Log Masuk | Daftar Akaun)
+        GameObject guestRow = CreateUiObject("Row_GuestButtons", accCard.transform);
+        AddLayoutHeight(guestRow, 86);
+        HorizontalLayoutGroup guestLayout = guestRow.AddComponent<HorizontalLayoutGroup>();
+        guestLayout.spacing = 20;
+        guestLayout.childControlWidth = true;
+        guestLayout.childControlHeight = true;
+        guestLayout.childForceExpandWidth = true;
+        guestLayout.childForceExpandHeight = false;
+
+        Button loginBtn = CreatePillButton(guestRow.transform, "Btn_OpenLogin", "Log Masuk", AccentAmber, TextDark, pillSprite, 86, out TMP_Text loginBtnTxt);
+        Button registerBtn = CreatePillButton(guestRow.transform, "Btn_OpenRegister", "Daftar Akaun", RowSurface, AccentCyan, pillSprite, 86, out TMP_Text registerBtnTxt);
+
+        // Logout Button (visible when signed in)
+        Button logoutBtn = CreatePillButton(accCard.transform, "Btn_Logout", "Log Keluar", AccentRed, Color.white, pillSprite, 84, out TMP_Text logoutBtnTxt);
+        logoutBtn.gameObject.SetActive(false);
+
+        // Inline Auth Form Card (hidden until Log Masuk / Daftar Akaun tapped)
+        GameObject authCard = CreateUiObject("Card_AuthForm", profilePanel.transform);
+        Image authBg = authCard.AddComponent<Image>();
+        authBg.sprite = cardSprite;
+        authBg.type = Image.Type.Sliced;
+        authBg.color = CardSurface;
+        VerticalLayoutGroup authLayout = authCard.AddComponent<VerticalLayoutGroup>();
+        authLayout.padding = new RectOffset(28, 28, 28, 28);
+        authLayout.spacing = 16;
+        authLayout.childControlWidth = true;
+        authLayout.childControlHeight = true;
+        authLayout.childForceExpandWidth = true;
+        authLayout.childForceExpandHeight = false;
+
+        TMP_Text authTitle = CreateTmpText("Text_AuthTitle", authCard.transform, "Log Masuk PMJWay", 30, FontStyles.Bold, AccentCyan, TextAlignmentOptions.Left);
+        AddLayoutHeight(authTitle.gameObject, 42);
+
+        TMP_InputField nameInput = CreateStyledInput(authCard.transform, "Input_Name", "Nama Penuh", rowSprite, false);
+        TMP_InputField emailInput = CreateStyledInput(authCard.transform, "Input_Email", "Emel (cth: pelajar@pmj.edu.my)", rowSprite, false);
+        TMP_InputField passInput = CreateStyledInput(authCard.transform, "Input_Password", "Kata Laluan (min 6 aksara)", rowSprite, true);
+
+        TMP_Text authStatus = CreateTmpText("Text_AuthStatus", authCard.transform, string.Empty, 22, FontStyles.Bold, AccentAmber, TextAlignmentOptions.Center);
+        AddLayoutHeight(authStatus.gameObject, 32);
+
+        GameObject authBtnRow = CreateUiObject("Row_AuthActions", authCard.transform);
+        AddLayoutHeight(authBtnRow, 84);
+        HorizontalLayoutGroup authBtnLayout = authBtnRow.AddComponent<HorizontalLayoutGroup>();
+        authBtnLayout.spacing = 16;
+        authBtnLayout.childControlWidth = true;
+        authBtnLayout.childControlHeight = true;
+        authBtnLayout.childForceExpandWidth = true;
+        authBtnLayout.childForceExpandHeight = false;
+
+        Button submitAuthBtn = CreatePillButton(authBtnRow.transform, "Btn_SubmitAuth", "LOG MASUK", AccentAmber, TextDark, pillSprite, 84, out TMP_Text submitAuthTxt);
+        Button cancelAuthBtn = CreatePillButton(authBtnRow.transform, "Btn_CancelAuth", "Batal", RowSurface, Color.white, pillSprite, 84, out TMP_Text cancelAuthTxt);
+        authCard.SetActive(false);
+
+        // Staff Admin Portal Card
+        GameObject adminCard = CreateUiObject("Card_AdminPortal", profilePanel.transform);
+        Image adminBg = adminCard.AddComponent<Image>();
+        adminBg.sprite = cardSprite;
+        adminBg.type = Image.Type.Sliced;
+        adminBg.color = CardSurface;
+        VerticalLayoutGroup adminLayout = adminCard.AddComponent<VerticalLayoutGroup>();
+        adminLayout.padding = new RectOffset(32, 32, 32, 32);
+        adminLayout.spacing = 16;
+        adminLayout.childControlWidth = true;
+        adminLayout.childControlHeight = true;
+        adminLayout.childForceExpandWidth = true;
+        adminLayout.childForceExpandHeight = false;
+
+        TMP_Text adminBadge = CreateTmpText("Text_AdminBadge", adminCard.transform, "Khas Untuk Staf & Pentadbir", 22, FontStyles.Bold, AccentAmber, TextAlignmentOptions.Left);
+        AddLayoutHeight(adminBadge.gameObject, 32);
+
+        TMP_Text adminTitle = CreateTmpText("Text_AdminTitle", adminCard.transform, "Portal Admin PMJWay", 34, FontStyles.Bold, Color.white, TextAlignmentOptions.Left);
+        AddLayoutHeight(adminTitle.gameObject, 44);
+
+        TMP_Text adminDesc = CreateTmpText(
+            "Text_AdminDesc",
+            adminCard.transform,
+            "Urus 104+ lokasi kampus, tukar status Dibuka/Ditutup, dan tangkap koordinat AR secara langsung.",
+            23,
+            FontStyles.Normal,
+            TextMuted,
+            TextAlignmentOptions.Left);
+        AddLayoutHeight(adminDesc.gameObject, 88);
+
+        Button openAdminBtn = CreatePillButton(adminCard.transform, "Btn_OpenAdminPortal", "BUKA PORTAL ADMIN", RowSurface, AccentAmber, pillSprite, 92, out TMP_Text openAdminTxt);
+
+        // Wire ProfilePanelController
+        ProfilePanelController profileCtrl = profilePanel.AddComponent<ProfilePanelController>();
+        SettingsManager settingsMgr = Object.FindAnyObjectByType<SettingsManager>();
+        profileCtrl.settingsManager = settingsMgr;
+        if (settingsMgr != null) profileCtrl.adminPortalPanel = settingsMgr.adminPortalPanel;
+        profileCtrl.screenTitleText = screenTitle;
+        profileCtrl.userNameText = userNameTxt;
+        profileCtrl.userSubtitleText = userSubTxt;
+        profileCtrl.guestButtonsRow = guestRow;
+        profileCtrl.openLoginButton = loginBtn;
+        profileCtrl.openLoginButtonText = loginBtnTxt;
+        profileCtrl.openRegisterButton = registerBtn;
+        profileCtrl.openRegisterButtonText = registerBtnTxt;
+        profileCtrl.logoutButton = logoutBtn;
+        profileCtrl.logoutButtonText = logoutBtnTxt;
+        profileCtrl.authFormCard = authCard;
+        profileCtrl.authFormTitleText = authTitle;
+        profileCtrl.nameInput = nameInput;
+        profileCtrl.emailInput = emailInput;
+        profileCtrl.passwordInput = passInput;
+        profileCtrl.submitAuthButton = submitAuthBtn;
+        profileCtrl.submitAuthButtonText = submitAuthTxt;
+        profileCtrl.cancelAuthButton = cancelAuthBtn;
+        profileCtrl.cancelAuthButtonText = cancelAuthTxt;
+        profileCtrl.authStatusText = authStatus;
+        profileCtrl.adminBadgeText = adminBadge;
+        profileCtrl.adminTitleText = adminTitle;
+        profileCtrl.adminDescText = adminDesc;
+        profileCtrl.openAdminPortalButton = openAdminBtn;
+        profileCtrl.openAdminPortalButtonText = openAdminTxt;
+
+        profilePanel.SetActive(false);
+
+        // =========================================================================
+        // 2. FLOATING MATERIAL 3 BOTTOM NAVIGATION BAR (Home | Navigation | Profile)
+        // =========================================================================
+        GameObject navBar = CreateUiObject("Panel_BottomNavBar", canvas.transform);
+        Undo.RegisterCreatedObjectUndo(navBar, "Create Panel_BottomNavBar");
+
+        RectTransform navRt = navBar.GetComponent<RectTransform>();
+        navRt.anchorMin = new Vector2(0f, 0f);
+        navRt.anchorMax = new Vector2(1f, 0f);
+        navRt.pivot = new Vector2(0.5f, 0f);
+        navRt.anchoredPosition = new Vector2(0f, 36f);
+        navRt.sizeDelta = new Vector2(-112f, 128f);
+
+        Image navBg = navBar.AddComponent<Image>();
+        navBg.sprite = pillSprite;
+        navBg.type = Image.Type.Sliced;
+        navBg.color = CardSurface;
+
+        HorizontalLayoutGroup navLayout = navBar.AddComponent<HorizontalLayoutGroup>();
+        navLayout.padding = new RectOffset(20, 20, 14, 14);
+        navLayout.spacing = 16;
+        navLayout.childAlignment = TextAnchor.MiddleCenter;
+        navLayout.childControlWidth = true;
+        navLayout.childControlHeight = true;
+        navLayout.childForceExpandWidth = true;
+        navLayout.childForceExpandHeight = true;
+
+        Button homeBtn = CreateNavTab(navBar.transform, "Tab_Home", "H", "Utama", pillSprite, out Image homeBg, out TMP_Text homeIcon, out TMP_Text homeLabel);
+        Button navBtn = CreateNavTab(navBar.transform, "Tab_Navigation", "AR", "Navigasi", pillSprite, out Image navTabBg, out TMP_Text navIcon, out TMP_Text navLabel);
+        Button profBtn = CreateNavTab(navBar.transform, "Tab_Profile", "P", "Profil", pillSprite, out Image profTabBg, out TMP_Text profIcon, out TMP_Text profLabel);
+
+        // Wire BottomNavBarController on Canvas (stays active even when navBarRoot hides!)
+        BottomNavBarController navCtrl = canvas.GetComponent<BottomNavBarController>();
+        if (navCtrl == null)
+        {
+            navCtrl = Undo.AddComponent<BottomNavBarController>(canvas.gameObject);
+        }
+
+        navCtrl.navBarRoot = navBar;
+        navCtrl.mainMenuPanel = canvas.transform.Find("Panel_MainMenu")?.gameObject;
+        navCtrl.profilePanel = profilePanel;
+        navCtrl.navigationUI = Object.FindAnyObjectByType<NavigationUIController>();
+        navCtrl.tacPanel = canvas.transform.Find("Panel_TAC")?.gameObject;
+        navCtrl.navigationHudPanel = canvas.transform.Find("Panel_Navigation")?.gameObject;
+        navCtrl.arrivalPanel = canvas.transform.Find("Panel_Arrival")?.gameObject;
+
+        Transform mainMenu = canvas.transform.Find("Panel_MainMenu");
+        if (mainMenu != null)
+        {
+            navCtrl.settingsPanel = mainMenu.Find("Panel_Settings")?.gameObject;
+            navCtrl.timetableModalPanel = mainMenu.Find("Panel_TimetableModal")?.gameObject;
+        }
+        if (settingsMgr != null)
+        {
+            navCtrl.adminPortalPanel = settingsMgr.adminPortalPanel;
+        }
+
+        navCtrl.homeTabButton = homeBtn;
+        navCtrl.homeTabBg = homeBg;
+        navCtrl.homeTabIcon = homeIcon;
+        navCtrl.homeTabLabel = homeLabel;
+
+        navCtrl.navigationTabButton = navBtn;
+        navCtrl.navigationTabBg = navTabBg;
+        navCtrl.navigationTabIcon = navIcon;
+        navCtrl.navigationTabLabel = navLabel;
+
+        navCtrl.profileTabButton = profBtn;
+        navCtrl.profileTabBg = profTabBg;
+        navCtrl.profileTabIcon = profIcon;
+        navCtrl.profileTabLabel = profLabel;
+
+        // Keep Panel_TAC at the very top of Canvas sibling order so onboarding covers everything
+        Transform tac = canvas.transform.Find("Panel_TAC");
+        if (tac != null) tac.SetAsLastSibling();
+
+        Selection.activeGameObject = navBar;
+        EditorUtility.SetDirty(canvas.gameObject);
+
+        Debug.Log("[PMJWay] Bottom Navigation Bar (Home | Navigation | Profile) and Panel_Profile created & wired.");
+    }
+
+    private static Button CreateNavTab(
+        Transform parent,
+        string name,
+        string iconGlyph,
+        string label,
+        Sprite pillSprite,
+        out Image bgImg,
+        out TMP_Text iconOut,
+        out TMP_Text labelOut)
+    {
+        GameObject tab = CreateUiObject(name, parent);
+        bgImg = tab.AddComponent<Image>();
+        bgImg.sprite = pillSprite;
+        bgImg.type = Image.Type.Sliced;
+        bgImg.color = Color.clear;
+
+        Button btn = tab.AddComponent<Button>();
+        btn.targetGraphic = bgImg;
+
+        VerticalLayoutGroup layout = tab.AddComponent<VerticalLayoutGroup>();
+        layout.padding = new RectOffset(8, 8, 10, 10);
+        layout.spacing = 4;
+        layout.childAlignment = TextAnchor.MiddleCenter;
+        layout.childControlWidth = true;
+        layout.childControlHeight = true;
+        layout.childForceExpandWidth = true;
+        layout.childForceExpandHeight = false;
+
+        iconOut = CreateTmpText("Text_Icon", tab.transform, iconGlyph, 28, FontStyles.Bold, TextMuted, TextAlignmentOptions.Center);
+        AddLayoutHeight(iconOut.gameObject, 38);
+
+        labelOut = CreateTmpText("Text_Label", tab.transform, label, 21, FontStyles.Bold, TextMuted, TextAlignmentOptions.Center);
+        AddLayoutHeight(labelOut.gameObject, 30);
+
+        return btn;
+    }
+
+    private static Button CreatePillButton(
+        Transform parent,
+        string name,
+        string label,
+        Color bgColor,
+        Color textColor,
+        Sprite pillSprite,
+        float height)
+    {
+        return CreatePillButton(parent, name, label, bgColor, textColor, pillSprite, height, out _);
+    }
+
+    private static Button CreatePillButton(
+        Transform parent,
+        string name,
+        string label,
+        Color bgColor,
+        Color textColor,
+        Sprite pillSprite,
+        float height,
+        out TMP_Text textOut)
+    {
+        GameObject obj = CreateUiObject(name, parent);
+        AddLayoutHeight(obj, height);
+        Image bg = obj.AddComponent<Image>();
+        bg.sprite = pillSprite;
+        bg.type = Image.Type.Sliced;
+        bg.color = bgColor;
+        Button btn = obj.AddComponent<Button>();
+        btn.targetGraphic = bg;
+        textOut = CreateTmpText("Text", obj.transform, label, 25, FontStyles.Bold, textColor, TextAlignmentOptions.Center);
+        StretchFull(textOut.GetComponent<RectTransform>());
+        return btn;
+    }
+
+    private static TMP_InputField CreateStyledInput(Transform parent, string name, string placeholderText, Sprite bgSprite, bool isPassword)
+    {
+        GameObject obj = CreateUiObject(name, parent);
+        AddLayoutHeight(obj, 76);
+        Image bg = obj.AddComponent<Image>();
+        bg.sprite = bgSprite;
+        bg.type = Image.Type.Sliced;
+        bg.color = RowSurface;
+
+        GameObject area = CreateUiObject("Text Area", obj.transform);
+        RectTransform areaRt = area.GetComponent<RectTransform>();
+        areaRt.anchorMin = Vector2.zero;
+        areaRt.anchorMax = Vector2.one;
+        areaRt.offsetMin = new Vector2(22f, 8f);
+        areaRt.offsetMax = new Vector2(-22f, -8f);
+        area.AddComponent<RectMask2D>();
+
+        TMP_Text ph = CreateTmpText("Placeholder", area.transform, placeholderText, 23, FontStyles.Normal, TextMuted, TextAlignmentOptions.MidlineLeft);
+        StretchFull(ph.GetComponent<RectTransform>());
+
+        TMP_Text txt = CreateTmpText("Text", area.transform, string.Empty, 23, FontStyles.Normal, Color.white, TextAlignmentOptions.MidlineLeft);
+        StretchFull(txt.GetComponent<RectTransform>());
+
+        TMP_InputField field = obj.AddComponent<TMP_InputField>();
+        field.textViewport = areaRt;
+        field.textComponent = txt;
+        field.placeholder = ph;
+        field.caretColor = AccentCyan;
+        if (isPassword)
+        {
+            field.contentType = TMP_InputField.ContentType.Password;
+        }
+        return field;
+    }
+
+    private static GameObject CreateUiObject(string name, Transform parent)
+    {
+        GameObject go = new GameObject(name, typeof(RectTransform));
+        go.transform.SetParent(parent, false);
+        return go;
+    }
+
+    private static TMP_Text CreateTmpText(
+        string name,
+        Transform parent,
+        string content,
+        float fontSize,
+        FontStyles style,
+        Color color,
+        TextAlignmentOptions alignment)
+    {
+        GameObject go = CreateUiObject(name, parent);
+        TextMeshProUGUI tmp = go.AddComponent<TextMeshProUGUI>();
+        tmp.text = content;
+        tmp.fontSize = fontSize;
+        tmp.fontStyle = style;
+        tmp.color = color;
+        tmp.alignment = alignment;
+        tmp.textWrappingMode = TextWrappingModes.Normal;
+        return tmp;
+    }
+
+    private static void StretchFull(RectTransform rt)
+    {
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+    }
+
+    private static void AddLayoutHeight(GameObject go, float height)
+    {
+        LayoutElement le = go.GetComponent<LayoutElement>();
+        if (le == null) le = go.AddComponent<LayoutElement>();
+        le.minHeight = height;
+        le.preferredHeight = height;
+    }
+}
+#endif

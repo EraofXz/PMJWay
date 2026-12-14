@@ -571,7 +571,7 @@ public class NavigationUIController : MonoBehaviour
 
             if (filteredDestinations.Count == 0)
             {
-                labels.Add(NoMatchesLabel);
+                labels.Add(SettingsManager.UseEnglish ? "No locations found" : NoMatchesLabel);
                 destinationDropdown.AddOptions(labels);
                 destinationDropdown.SetValueWithoutNotify(0);
                 destinationDropdown.interactable = false;
@@ -607,6 +607,84 @@ public class NavigationUIController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Returns the currently filtered destinations (sorted naturally A-Z).
+    /// </summary>
+    public IReadOnlyList<Transform> GetFilteredDestinations()
+    {
+        return filteredDestinations;
+    }
+
+    /// <summary>
+    /// Looks up Firebase metadata for a destination name (used by Search suggestions UI).
+    /// </summary>
+    public LocationData GetLocationDetailsByName(string destinationName)
+    {
+        if (firebaseLocationLoader == null || string.IsNullOrWhiteSpace(destinationName))
+        {
+            return null;
+        }
+
+        return firebaseLocationLoader.FindByName(destinationName);
+    }
+
+    /// <summary>
+    /// Selects a destination by name (clears filters if needed so the target is selectable)
+    /// and updates the Destination dropdown + location details card.
+    /// </summary>
+    public bool SelectDestinationByName(string destinationName)
+    {
+        if (string.IsNullOrWhiteSpace(destinationName))
+        {
+            return false;
+        }
+
+        int idx = FindFilteredDestinationIndex(destinationName);
+        if (idx < 0)
+        {
+            // Restore full list if current filter excluded it.
+            currentSearchKeyword = string.Empty;
+            currentCategoryFilter = AllCategory;
+            RefreshFilteredDestinations(applyRouteIfNavigating: false);
+            idx = FindFilteredDestinationIndex(destinationName);
+        }
+
+        if (idx < 0)
+        {
+            return false;
+        }
+
+        if (destinationDropdown != null)
+        {
+            destinationDropdown.SetValueWithoutNotify(idx);
+            destinationDropdown.RefreshShownValue();
+        }
+
+        Transform chosen = filteredDestinations[idx];
+        UpdateSelectedLocationDetails(chosen);
+
+        if (isNavigating)
+        {
+            ApplySelection();
+        }
+
+        return true;
+    }
+
+    private int FindFilteredDestinationIndex(string destinationName)
+    {
+        for (int i = 0; i < filteredDestinations.Count; i++)
+        {
+            Transform dest = filteredDestinations[i];
+            if (dest != null && string.Equals(dest.name, destinationName, StringComparison.OrdinalIgnoreCase))
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
     private static bool MatchesCategory(Transform dest, LocationData data, string normalizedCategory)
     {
         if (data != null && !string.IsNullOrWhiteSpace(data.category))
@@ -619,7 +697,9 @@ public class NavigationUIController : MonoBehaviour
 
     private static bool MatchesKeyword(Transform dest, LocationData data, string normalizedKeyword)
     {
-        if (ContainsIgnoreCase(dest.name, normalizedKeyword))
+        string expandedKeyword = ExpandCampusAbbreviation(normalizedKeyword);
+
+        if (MatchesTextOrAbbreviation(dest.name, normalizedKeyword, expandedKeyword))
         {
             return true;
         }
@@ -629,11 +709,161 @@ public class NavigationUIController : MonoBehaviour
             return false;
         }
 
-        return ContainsIgnoreCase(data.locationName, normalizedKeyword) ||
-               ContainsIgnoreCase(data.block, normalizedKeyword) ||
-               ContainsIgnoreCase(data.floor, normalizedKeyword) ||
-               ContainsIgnoreCase(data.category, normalizedKeyword) ||
-               ContainsIgnoreCase(data.description, normalizedKeyword);
+        return MatchesTextOrAbbreviation(data.locationName, normalizedKeyword, expandedKeyword) ||
+               MatchesTextOrAbbreviation(data.id, normalizedKeyword, expandedKeyword) ||
+               MatchesTextOrAbbreviation(data.block, normalizedKeyword, expandedKeyword) ||
+               MatchesTextOrAbbreviation(data.floor, normalizedKeyword, expandedKeyword) ||
+               MatchesTextOrAbbreviation(data.category, normalizedKeyword, expandedKeyword) ||
+               MatchesTextOrAbbreviation(data.description, normalizedKeyword, expandedKeyword);
+    }
+
+    private static bool MatchesTextOrAbbreviation(string source, string rawKeyword, string expandedKeyword)
+    {
+        if (string.IsNullOrEmpty(source))
+        {
+            return false;
+        }
+
+        if (ContainsIgnoreCase(source, rawKeyword))
+        {
+            return true;
+        }
+
+        if (!string.IsNullOrEmpty(expandedKeyword) &&
+            !string.Equals(expandedKeyword, rawKeyword, StringComparison.OrdinalIgnoreCase) &&
+            ContainsIgnoreCase(source, expandedKeyword))
+        {
+            return true;
+        }
+
+        // Generic initialism + trailing number match (e.g. "BK4" -> "Bilik Kuliah 4", "DM" -> "Dewan Mutiara")
+        string compactQuery = StripSpacesAndSeparators(rawKeyword);
+        if (compactQuery.Length >= 2)
+        {
+            string sourceInitials = BuildInitialsWithNumbers(source);
+            if (ContainsIgnoreCase(sourceInitials, compactQuery))
+            {
+                return true;
+            }
+
+            string compactSource = StripSpacesAndSeparators(source);
+            if (ContainsIgnoreCase(compactSource, compactQuery))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Expands common Politeknik Mersing campus abbreviations (e.g. BK4 -> Bilik Kuliah 4,
+    /// DK1 -> Dewan Kuliah 1, DM -> Dewan Mutiara, MK -> Makmal, PP -> Perpustakaan).
+    /// </summary>
+    private static string ExpandCampusAbbreviation(string rawKeyword)
+    {
+        if (string.IsNullOrWhiteSpace(rawKeyword))
+        {
+            return string.Empty;
+        }
+
+        string trimmed = rawKeyword.Trim();
+        int split = 0;
+        while (split < trimmed.Length && char.IsLetter(trimmed[split]))
+        {
+            split++;
+        }
+
+        if (split == 0)
+        {
+            return trimmed;
+        }
+
+        string prefix = trimmed.Substring(0, split).ToUpperInvariant();
+        string suffix = trimmed.Substring(split).Trim();
+
+        string expandedPrefix = prefix switch
+        {
+            "BK" => "Bilik Kuliah",
+            "BKP" => "Bilik Kuliah",
+            "DK" => "Dewan Kuliah",
+            "DM" => "Dewan Mutiara",
+            "MK" => "Makmal",
+            "ML" => "Makmal",
+            "BT" => "Bilik Tutorial",
+            "BS" => "Bilik Seminar",
+            "BP" => "Bilik Pensyarah",
+            "PP" => "Perpustakaan",
+            "LIB" => "Perpustakaan",
+            "SR" => "Surau",
+            "KF" => "Kafe",
+            "HEP" => "Hal Ehwal Pelajar",
+            _ => null
+        };
+
+        if (expandedPrefix == null)
+        {
+            return trimmed;
+        }
+
+        return string.IsNullOrEmpty(suffix) ? expandedPrefix : $"{expandedPrefix} {suffix}";
+    }
+
+    private static string BuildInitialsWithNumbers(string source)
+    {
+        if (string.IsNullOrEmpty(source))
+        {
+            return string.Empty;
+        }
+
+        System.Text.StringBuilder sb = new System.Text.StringBuilder(16);
+        int i = 0;
+        while (i < source.Length)
+        {
+            char c = source[i];
+            if (char.IsLetter(c))
+            {
+                sb.Append(char.ToUpperInvariant(c));
+                while (i < source.Length && char.IsLetter(source[i]))
+                {
+                    i++;
+                }
+            }
+            else if (char.IsDigit(c))
+            {
+                while (i < source.Length && char.IsDigit(source[i]))
+                {
+                    sb.Append(source[i]);
+                    i++;
+                }
+            }
+            else
+            {
+                i++;
+            }
+        }
+
+        return sb.ToString();
+    }
+
+    private static string StripSpacesAndSeparators(string input)
+    {
+        if (string.IsNullOrEmpty(input))
+        {
+            return string.Empty;
+        }
+
+        System.Text.StringBuilder sb = new System.Text.StringBuilder(input.Length);
+        for (int i = 0; i < input.Length; i++)
+        {
+            char c = input[i];
+            if (char.IsLetterOrDigit(c))
+            {
+                sb.Append(c);
+            }
+        }
+
+        return sb.ToString();
     }
 
     private static bool ContainsIgnoreCase(string source, string value)
