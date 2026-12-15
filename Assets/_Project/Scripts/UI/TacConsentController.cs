@@ -41,6 +41,7 @@ public class TacConsentController : MonoBehaviour
     public Button acceptButton;
 
     [Header("Translatable Labels (Optional)")]
+    public TMP_Text eyebrowText;
     public TMP_Text titleText;
     public TMP_Text subtitleText;
     public TMP_Text cameraTitleText;
@@ -276,6 +277,11 @@ public class TacConsentController : MonoBehaviour
     public void RefreshLocalizedText()
     {
         bool en = SettingsManager.UseEnglish;
+
+        if (eyebrowText != null)
+        {
+            eyebrowText.text = en ? "FIRST-TIME SETUP" : "PERSEDIAAN PERTAMA";
+        }
 
         if (titleText != null)
         {

@@ -14,7 +14,7 @@ using UnityEngine.Android;
 /// </summary>
 public class VoiceSearchController : MonoBehaviour
 {
-    private static readonly Color IdleMicBg = new Color32(0, 229, 255, 45);      // Cyan tint
+    private static readonly Color IdleMicBg = new Color32(0, 229, 255, 255);     // Solid Cyan (Khairul Material 3 style)
     private static readonly Color ListeningMicBg = new Color32(239, 68, 68, 220); // Red active
     private static readonly Color FeedbackCyan = new Color32(0, 229, 255, 255);
     private static readonly Color FeedbackGreen = new Color32(34, 197, 94, 255);

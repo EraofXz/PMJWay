@@ -41,16 +41,19 @@ public class BottomNavBarController : MonoBehaviour
     public Button homeTabButton;
     public Image homeTabBg;
     public TMP_Text homeTabIcon;
+    public Image homeTabIconImage;
     public TMP_Text homeTabLabel;
 
     public Button navigationTabButton;
     public Image navigationTabBg;
     public TMP_Text navigationTabIcon;
+    public Image navigationTabIconImage;
     public TMP_Text navigationTabLabel;
 
     public Button profileTabButton;
     public Image profileTabBg;
     public TMP_Text profileTabIcon;
+    public Image profileTabIconImage;
     public TMP_Text profileTabLabel;
 
     private NavTab currentTab = NavTab.Home;
@@ -181,15 +184,16 @@ public class BottomNavBarController : MonoBehaviour
     {
         currentTab = active;
 
-        SetTabStyle(homeTabBg, homeTabIcon, homeTabLabel, active == NavTab.Home);
-        SetTabStyle(navigationTabBg, navigationTabIcon, navigationTabLabel, active == NavTab.Navigation);
-        SetTabStyle(profileTabBg, profileTabIcon, profileTabLabel, active == NavTab.Profile);
+        SetTabStyle(homeTabBg, homeTabIcon, homeTabIconImage, homeTabLabel, active == NavTab.Home);
+        SetTabStyle(navigationTabBg, navigationTabIcon, navigationTabIconImage, navigationTabLabel, active == NavTab.Navigation);
+        SetTabStyle(profileTabBg, profileTabIcon, profileTabIconImage, profileTabLabel, active == NavTab.Profile);
     }
 
-    private static void SetTabStyle(Image bg, TMP_Text icon, TMP_Text label, bool isActive)
+    private static void SetTabStyle(Image bg, TMP_Text icon, Image iconImg, TMP_Text label, bool isActive)
     {
         if (bg != null) bg.color = isActive ? ActivePillBg : InactivePillBg;
         if (icon != null) icon.color = isActive ? ActiveLabelColor : InactiveLabelColor;
+        if (iconImg != null) iconImg.color = isActive ? ActiveLabelColor : InactiveLabelColor;
         if (label != null) label.color = isActive ? ActiveLabelColor : InactiveLabelColor;
     }
 

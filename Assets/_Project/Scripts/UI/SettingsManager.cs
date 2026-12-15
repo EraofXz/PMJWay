@@ -53,6 +53,11 @@ public class SettingsManager : MonoBehaviour
     public TMP_Text systemHeadingLabel;
     public TMP_Text viewTacButtonLabel;
     public TMP_Text openAdminButtonLabel;
+    public TMP_Text heroEyebrowLabel;
+    public TMP_Text heroHeadlineLabel;
+    public TMP_Text heroSubtitleLabel;
+    public TMP_Text startLocationFieldLabel;
+    public TMP_Text destinationFieldLabel;
 
     private void Awake()
     {
@@ -121,6 +126,7 @@ public class SettingsManager : MonoBehaviour
         if (adminPortalPanel != null)
         {
             adminPortalPanel.SetActive(true);
+            adminPortalPanel.transform.SetAsLastSibling();
         }
     }
 
@@ -252,6 +258,31 @@ public class SettingsManager : MonoBehaviour
         if (openAdminButtonLabel != null)
         {
             openAdminButtonLabel.text = UseEnglish ? "Open PMJWay Admin Portal" : "Buka Portal Admin PMJWay";
+        }
+
+        if (heroEyebrowLabel != null)
+        {
+            heroEyebrowLabel.text = UseEnglish ? "WELCOME" : "SELAMAT DATANG";
+        }
+
+        if (heroHeadlineLabel != null)
+        {
+            heroHeadlineLabel.text = UseEnglish ? "Where would you like to go?" : "Nak pergi ke mana?";
+        }
+
+        if (heroSubtitleLabel != null)
+        {
+            heroSubtitleLabel.text = UseEnglish ? "Find your campus destination below." : "Cari destinasi kampus anda di bawah.";
+        }
+
+        if (startLocationFieldLabel != null)
+        {
+            startLocationFieldLabel.text = UseEnglish ? "START LOCATION" : "LOKASI MULA";
+        }
+
+        if (destinationFieldLabel != null)
+        {
+            destinationFieldLabel.text = UseEnglish ? "WHERE TO?" : "NAK KE MANA?";
         }
     }
 }

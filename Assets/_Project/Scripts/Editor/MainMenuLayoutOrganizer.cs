@@ -57,6 +57,23 @@ public static class MainMenuLayoutOrganizer
 
         Sprite pillSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Pill_56", 128, 56);
 
+        // 0. Ensure full-screen panels use a solid edge-to-edge background (no rounded corner gaps)
+        Image mainBg = mainMenu.GetComponent<Image>();
+        if (mainBg != null)
+        {
+            Undo.RecordObject(mainBg, "Set solid background on Panel_MainMenu");
+            mainBg.sprite = null;
+            mainBg.type = Image.Type.Simple;
+        }
+        Transform arrivalPanel = canvas.transform.Find("Panel_Arrival");
+        if (arrivalPanel != null && arrivalPanel.GetComponent<Image>() != null)
+        {
+            Image arrBg = arrivalPanel.GetComponent<Image>();
+            Undo.RecordObject(arrBg, "Set solid background on Panel_Arrival");
+            arrBg.sprite = null;
+            arrBg.type = Image.Type.Simple;
+        }
+
         // 1. TopBar_Header at y = -50
         Transform topBar = mainMenu.Find("TopBar_Header");
         if (topBar != null)

@@ -56,23 +56,78 @@ public static class TacPanelCreator
         rootLayout.childForceExpandWidth = true;
         rootLayout.childForceExpandHeight = false;
 
-        // 1. Brand Header (clearly visible with generous top padding)
-        TMP_Text brandText = CreateTmpText(
-            "Text_Brand",
-            panelRoot.transform,
-            "PMJ<color=#00E5FF>Way</color>",
-            64,
-            FontStyles.Bold,
-            Color.white,
-            TextAlignmentOptions.Center);
-        AddLayoutHeight(brandText.gameObject, 82);
+        Sprite cardSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Rounded_28", 128, 28);
+        Sprite rowSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Rounded_20", 128, 20);
+        Sprite badgeSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Rounded_16", 96, 16);
+        Sprite pillSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Pill_56", 128, 56);
+        Sprite borderCardSprite = RoundedUiSpriteUtility.GetOrCreateRoundedBorderSprite("UI_Border_28", 128, 28, 3f);
+        Sprite cameraIcon = RoundedUiSpriteUtility.GetOrCreateIconSprite("Camera");
+        Sprite pinIcon = RoundedUiSpriteUtility.GetOrCreateIconSprite("Pin");
+        Sprite appIconSprite = LoadAppIconSprite("Assets/_Project/UI/PMJWay_AppIcon.jpg");
 
-        // 2. Title & Clear Purpose Subtitle
+        // 1. Centered Brand Row (PMJWay_AppIcon.jpg + PMJWay / POLITEKNIK MERSING)
+        GameObject brandRow = CreateUiObject("Row_BrandHeader", panelRoot.transform);
+        AddLayoutHeight(brandRow, 96);
+        HorizontalLayoutGroup brandRowLayout = brandRow.AddComponent<HorizontalLayoutGroup>();
+        brandRowLayout.spacing = 20;
+        brandRowLayout.childAlignment = TextAnchor.MiddleCenter;
+        brandRowLayout.childControlWidth = true;
+        brandRowLayout.childControlHeight = true;
+        brandRowLayout.childForceExpandWidth = false;
+        brandRowLayout.childForceExpandHeight = false;
+
+        GameObject iconMaskObj = CreateUiObject("Badge_AppIcon", brandRow.transform);
+        LayoutElement imLe = iconMaskObj.AddComponent<LayoutElement>();
+        imLe.minWidth = 84;
+        imLe.preferredWidth = 84;
+        imLe.minHeight = 84;
+        imLe.preferredHeight = 84;
+        Image imBg = iconMaskObj.AddComponent<Image>();
+        imBg.sprite = rowSprite;
+        imBg.type = Image.Type.Sliced;
+        imBg.color = Color.white;
+        Mask mask = iconMaskObj.AddComponent<Mask>();
+        mask.showMaskGraphic = false;
+
+        GameObject appIconImgObj = CreateUiObject("Img_AppIcon", iconMaskObj.transform);
+        StretchFull(appIconImgObj.GetComponent<RectTransform>());
+        Image appIconImg = appIconImgObj.AddComponent<Image>();
+        appIconImg.sprite = appIconSprite != null ? appIconSprite : pinIcon;
+        appIconImg.color = appIconSprite != null ? Color.white : AccentCyan;
+        appIconImg.preserveAspect = true;
+        appIconImg.raycastTarget = false;
+
+        GameObject brandTextCol = CreateUiObject("BrandTextCol", brandRow.transform);
+        LayoutElement btLe = brandTextCol.AddComponent<LayoutElement>();
+        btLe.minWidth = 310;
+        btLe.preferredWidth = 310;
+        btLe.minHeight = 88;
+        btLe.preferredHeight = 88;
+        VerticalLayoutGroup btLayout = brandTextCol.AddComponent<VerticalLayoutGroup>();
+        btLayout.spacing = 2;
+        btLayout.childAlignment = TextAnchor.MiddleLeft;
+        btLayout.childControlWidth = true;
+        btLayout.childControlHeight = true;
+        btLayout.childForceExpandWidth = true;
+        btLayout.childForceExpandHeight = false;
+
+        TMP_Text brandText = CreateTmpText("Text_Brand", brandTextCol.transform, "PMJ<color=#00E5FF>Way</color>", 52, FontStyles.Bold, Color.white, TextAlignmentOptions.Left);
+        AddLayoutHeight(brandText.gameObject, 58);
+
+        TMP_Text brandSub = CreateTmpText("Text_BrandSub", brandTextCol.transform, "POLITEKNIK MERSING", 20, FontStyles.Normal, TextMuted, TextAlignmentOptions.Left);
+        brandSub.characterSpacing = 3f;
+        AddLayoutHeight(brandSub.gameObject, 28);
+
+        // 2. Eyebrow, Title & Clear Purpose Subtitle
+        TMP_Text eyebrowText = CreateTmpText("Text_TacEyebrow", panelRoot.transform, "PERSEDIAAN PERTAMA", 22, FontStyles.Bold, AccentCyan, TextAlignmentOptions.Center);
+        eyebrowText.characterSpacing = 4f;
+        AddLayoutHeight(eyebrowText.gameObject, 32);
+
         TMP_Text titleText = CreateTmpText(
             "Text_TacTitle",
             panelRoot.transform,
             "Terma & Kebenaran Akses",
-            42,
+            44,
             FontStyles.Bold,
             Color.white,
             TextAlignmentOptions.Center);
@@ -82,23 +137,27 @@ public static class TacPanelCreator
             "Text_TacSubtitle",
             panelRoot.transform,
             "Sebelum mula menggunakan PMJWay, sila semak dan benarkan akses berikut untuk pengalaman navigasi AR.",
-            28,
+            26,
             FontStyles.Normal,
             TextMuted,
             TextAlignmentOptions.Center);
-        AddLayoutHeight(subtitleText.gameObject, 105);
+        AddLayoutHeight(subtitleText.gameObject, 96);
 
-        Sprite cardSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Rounded_28", 128, 28);
-        Sprite rowSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Rounded_20", 128, 20);
-        Sprite badgeSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Rounded_16", 96, 16);
-        Sprite pillSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Pill_56", 128, 56);
-
-        // 3. Permissions Card Container (childControlHeight = true computes height cleanly without overlap)
+        // 3. Permissions Card Container with crisp Cyan 9-sliced border
         GameObject card = CreateUiObject("Card_Permissions", panelRoot.transform);
         Image cardImg = card.AddComponent<Image>();
         cardImg.sprite = cardSprite;
         cardImg.type = Image.Type.Sliced;
         cardImg.color = CardSurface;
+
+        GameObject borderObj = CreateUiObject("Border_Overlay", card.transform);
+        StretchFull(borderObj.GetComponent<RectTransform>());
+        borderObj.AddComponent<LayoutElement>().ignoreLayout = true;
+        Image borderImg = borderObj.AddComponent<Image>();
+        borderImg.sprite = borderCardSprite;
+        borderImg.type = Image.Type.Sliced;
+        borderImg.color = new Color32(0, 229, 255, 95);
+        borderImg.raycastTarget = false;
         VerticalLayoutGroup cardLayout = card.AddComponent<VerticalLayoutGroup>();
         cardLayout.padding = new RectOffset(32, 32, 32, 32);
         cardLayout.spacing = 24;
@@ -107,29 +166,31 @@ public static class TacPanelCreator
         cardLayout.childForceExpandWidth = true;
         cardLayout.childForceExpandHeight = false;
 
-        // Row 1: Camera Access
+        // Row 1: Camera Access (with crisp Camera icon + Cyan dot)
         CreatePermissionRow(
             card.transform,
             "Row_CameraPermission",
-            "AR",
+            cameraIcon,
             AccentCyan,
             "Akses Kamera (ARCore)",
             "Memaparkan anak panah 3D AR secara langsung di laluan kampus. Tiada rakaman disimpan.",
             rowSprite,
             badgeSprite,
+            pillSprite,
             out TMP_Text cameraTitle,
             out TMP_Text cameraDesc);
 
-        // Row 2: Location Access
+        // Row 2: Location Access (with crisp Location Pin icon + Amber dot)
         CreatePermissionRow(
             card.transform,
             "Row_LocationPermission",
-            "GPS",
+            pinIcon,
             AccentAmber,
             "Akses Lokasi (GPS Luar)",
             "Mengesan kedudukan automatik di kawasan terbuka Politeknik Mersing. Hanya aktif semasa digunakan.",
             rowSprite,
             badgeSprite,
+            pillSprite,
             out TMP_Text locationTitle,
             out TMP_Text locationDesc);
 
@@ -237,6 +298,7 @@ public static class TacPanelCreator
 
         controller.agreeToggle = toggle;
         controller.acceptButton = acceptBtn;
+        controller.eyebrowText = eyebrowText;
         controller.titleText = titleText;
         controller.subtitleText = subtitleText;
         controller.cameraTitleText = cameraTitle;
@@ -248,6 +310,16 @@ public static class TacPanelCreator
         controller.statusText = statusText;
 
         panelRoot.transform.SetAsLastSibling();
+
+        // Keep BottomNavBarController.tacPanel synced so Bottom Nav stays hidden during TAC
+        BottomNavBarController navCtrl = canvas.GetComponent<BottomNavBarController>();
+        if (navCtrl != null)
+        {
+            Undo.RecordObject(navCtrl, "Sync BottomNavBarController.tacPanel");
+            navCtrl.tacPanel = panelRoot;
+            EditorUtility.SetDirty(navCtrl);
+        }
+
         Selection.activeGameObject = panelRoot;
         EditorUtility.SetDirty(panelRoot);
 
@@ -257,12 +329,13 @@ public static class TacPanelCreator
     private static void CreatePermissionRow(
         Transform parent,
         string rowName,
-        string badgeLabel,
-        Color badgeColor,
+        Sprite iconSprite,
+        Color accentColor,
         string title,
         string description,
         Sprite rowSprite,
         Sprite badgeSprite,
+        Sprite pillSprite,
         out TMP_Text titleOut,
         out TMP_Text descOut)
     {
@@ -273,29 +346,37 @@ public static class TacPanelCreator
         rowImg.color = RowSurface;
 
         HorizontalLayoutGroup rowLayout = row.AddComponent<HorizontalLayoutGroup>();
-        rowLayout.padding = new RectOffset(24, 24, 24, 24);
-        rowLayout.spacing = 24;
+        rowLayout.padding = new RectOffset(24, 24, 22, 22);
+        rowLayout.spacing = 22;
         rowLayout.childAlignment = TextAnchor.MiddleLeft;
         rowLayout.childControlWidth = true;
         rowLayout.childControlHeight = true;
         rowLayout.childForceExpandWidth = false;
         rowLayout.childForceExpandHeight = false;
-        AddLayoutHeight(row, 216);
+        AddLayoutHeight(row, 212);
 
-        // Large icon badge
+        // Large icon badge with real vector icon
         GameObject badge = CreateUiObject("Icon_Badge", row.transform);
         LayoutElement badgeLe = badge.AddComponent<LayoutElement>();
-        badgeLe.minWidth = 96;
-        badgeLe.preferredWidth = 96;
-        badgeLe.minHeight = 96;
-        badgeLe.preferredHeight = 96;
+        badgeLe.minWidth = 92;
+        badgeLe.preferredWidth = 92;
+        badgeLe.minHeight = 92;
+        badgeLe.preferredHeight = 92;
         Image badgeImg = badge.AddComponent<Image>();
         badgeImg.sprite = badgeSprite;
         badgeImg.type = Image.Type.Sliced;
-        badgeImg.color = new Color(badgeColor.r, badgeColor.g, badgeColor.b, 0.2f);
+        badgeImg.color = new Color(accentColor.r, accentColor.g, accentColor.b, 0.2f);
 
-        TMP_Text badgeTxt = CreateTmpText("Text_Badge", badge.transform, badgeLabel, 28, FontStyles.Bold, badgeColor, TextAlignmentOptions.Center);
-        StretchFull(badgeTxt.GetComponent<RectTransform>());
+        GameObject iconObj = CreateUiObject("Img_Icon", badge.transform);
+        RectTransform iconRt = iconObj.GetComponent<RectTransform>();
+        iconRt.anchorMin = new Vector2(0.5f, 0.5f);
+        iconRt.anchorMax = new Vector2(0.5f, 0.5f);
+        iconRt.sizeDelta = new Vector2(52f, 52f);
+        Image iconImg = iconObj.AddComponent<Image>();
+        iconImg.sprite = iconSprite;
+        iconImg.color = accentColor;
+        iconImg.preserveAspect = true;
+        iconImg.raycastTarget = false;
 
         // Text column
         GameObject textCol = CreateUiObject("TextColumn", row.transform);
@@ -310,11 +391,39 @@ public static class TacPanelCreator
         colLayout.childForceExpandWidth = true;
         colLayout.childForceExpandHeight = false;
 
-        titleOut = CreateTmpText("Text_Title", textCol.transform, title, 32, FontStyles.Bold, Color.white, TextAlignmentOptions.Left);
-        AddLayoutHeight(titleOut.gameObject, 44);
+        titleOut = CreateTmpText("Text_Title", textCol.transform, title, 30, FontStyles.Bold, Color.white, TextAlignmentOptions.Left);
+        AddLayoutHeight(titleOut.gameObject, 42);
 
-        descOut = CreateTmpText("Text_Desc", textCol.transform, description, 25, FontStyles.Normal, TextMuted, TextAlignmentOptions.Left);
-        AddLayoutHeight(descOut.gameObject, 112);
+        descOut = CreateTmpText("Text_Desc", textCol.transform, description, 23, FontStyles.Normal, TextMuted, TextAlignmentOptions.Left);
+        AddLayoutHeight(descOut.gameObject, 110);
+
+        // Glowing accent dot on the right (matching Khairul's TAC design)
+        GameObject dotObj = CreateUiObject("Dot_Indicator", row.transform);
+        LayoutElement dotLe = dotObj.AddComponent<LayoutElement>();
+        dotLe.minWidth = 22;
+        dotLe.preferredWidth = 22;
+        dotLe.minHeight = 22;
+        dotLe.preferredHeight = 22;
+        Image dotImg = dotObj.AddComponent<Image>();
+        dotImg.sprite = pillSprite;
+        dotImg.type = Image.Type.Sliced;
+        dotImg.color = accentColor;
+    }
+
+    private static Sprite LoadAppIconSprite(string assetPath)
+    {
+        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+        if (sprite != null) return sprite;
+
+        TextureImporter importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+        if (importer != null)
+        {
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+        }
+        return null;
     }
 
     private static GameObject CreateUiObject(string name, Transform parent)

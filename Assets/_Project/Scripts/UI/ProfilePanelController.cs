@@ -50,6 +50,13 @@ public class ProfilePanelController : MonoBehaviour
     public Button openAdminPortalButton;
     public TMP_Text openAdminPortalButtonText;
 
+    [Header("Help & Guide Card (Optional)")]
+    public Button helpToggleButton;
+    public TMP_Text helpTitleText;
+    public TMP_Text helpSubtitleText;
+    public GameObject helpBodyContainer;
+    public TMP_Text helpBodyText;
+
     private bool isRegisterMode;
 
     private void Awake()
@@ -108,6 +115,17 @@ public class ProfilePanelController : MonoBehaviour
         {
             openAdminPortalButton.onClick.RemoveListener(OpenAdminPortal);
             openAdminPortalButton.onClick.AddListener(OpenAdminPortal);
+        }
+
+        if (helpToggleButton != null)
+        {
+            helpToggleButton.onClick.RemoveListener(ToggleHelpBody);
+            helpToggleButton.onClick.AddListener(ToggleHelpBody);
+        }
+
+        if (helpBodyContainer != null)
+        {
+            helpBodyContainer.SetActive(false);
         }
 
         if (authFormCard != null)
@@ -199,6 +217,14 @@ public class ProfilePanelController : MonoBehaviour
         {
             adminPortalPanel.SetActive(true);
             adminPortalPanel.transform.SetAsLastSibling();
+        }
+    }
+
+    public void ToggleHelpBody()
+    {
+        if (helpBodyContainer != null)
+        {
+            helpBodyContainer.SetActive(!helpBodyContainer.activeSelf);
         }
     }
 
@@ -313,6 +339,23 @@ public class ProfilePanelController : MonoBehaviour
         if (openAdminPortalButtonText != null)
         {
             openAdminPortalButtonText.text = en ? "OPEN ADMIN PORTAL" : "BUKA PORTAL ADMIN";
+        }
+
+        if (helpTitleText != null)
+        {
+            helpTitleText.text = en ? "Need Help?" : "Perlukan Bantuan?";
+        }
+
+        if (helpSubtitleText != null)
+        {
+            helpSubtitleText.text = en ? "Quick guide for AR, GPS & search" : "Panduan ringkas AR, GPS & carian";
+        }
+
+        if (helpBodyText != null)
+        {
+            helpBodyText.text = en
+                ? "• ARCore: Point your camera at a textured floor to lock 3D arrows.\n• Outdoor GPS: Tap the GPS button beside Start Point when outdoors.\n• Fast Search: Use shortcodes like BK4, DK1, DM, or tap MIC for voice search."
+                : "• ARCore: Halakan kamera ke lantai bercorak untuk kunci anak panah 3D.\n• GPS Luar: Tekan butang GPS di sebelah Titik Mula bila di luar bangunan.\n• Carian Pantas: Guna singkatan seperti BK4, DK1, DM, atau tekan MIC untuk suara.";
         }
     }
 
