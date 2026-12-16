@@ -22,6 +22,15 @@ public static class TacPanelCreator
     [MenuItem("PMJWay/UI/Create TAC Panel")]
     public static void CreateTacPanel()
     {
+        if (EditorApplication.isPlaying)
+        {
+            EditorUtility.DisplayDialog(
+                "PMJWay TAC Builder",
+                "Sila hentikan Play Mode dahulu sebelum klik Create TAC Panel supaya perubahan kekal disimpan.",
+                "OK");
+            return;
+        }
+
         Canvas canvas = Object.FindFirstObjectByType<Canvas>();
         if (canvas == null)
         {
@@ -68,6 +77,7 @@ public static class TacPanelCreator
         // 1. Centered Brand Row (PMJWay_AppIcon.jpg + PMJWay / POLITEKNIK MERSING)
         GameObject brandRow = CreateUiObject("Row_BrandHeader", panelRoot.transform);
         AddLayoutHeight(brandRow, 96);
+        brandRow.GetComponent<LayoutElement>().flexibleHeight = 0f;
         HorizontalLayoutGroup brandRowLayout = brandRow.AddComponent<HorizontalLayoutGroup>();
         brandRowLayout.spacing = 20;
         brandRowLayout.childAlignment = TextAnchor.MiddleCenter;
@@ -103,6 +113,7 @@ public static class TacPanelCreator
         btLe.preferredWidth = 310;
         btLe.minHeight = 88;
         btLe.preferredHeight = 88;
+        btLe.flexibleHeight = 0f;
         VerticalLayoutGroup btLayout = brandTextCol.AddComponent<VerticalLayoutGroup>();
         btLayout.spacing = 2;
         btLayout.childAlignment = TextAnchor.MiddleLeft;

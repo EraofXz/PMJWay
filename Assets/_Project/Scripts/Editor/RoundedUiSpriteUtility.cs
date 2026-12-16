@@ -362,6 +362,27 @@ public static class RoundedUiSpriteUtility
                 float lens = Mathf.Abs(Mathf.Sqrt(x * x + (y + 0.08f) * (y + 0.08f)) - 0.21f) - 0.06f;
                 return Mathf.Min(Mathf.Min(body, topBump), lens);
             }
+            case "Star":
+            {
+                // 5-pointed star SDF centered at (0, 0)
+                float angle = Mathf.Atan2(y, x) - Mathf.PI * 0.5f;
+                float sector = Mathf.PI * 2f / 5f;
+                float a = ((angle % sector) + sector) % sector;
+                if (a > sector * 0.5f) a = sector - a;
+                float r = Mathf.Sqrt(x * x + y * y);
+                float px = r * Mathf.Cos(a);
+                float py = r * Mathf.Sin(a);
+                // Line from outer tip (0.72, 0) to inner valley (0.31*cos(36°), 0.31*sin(36°))
+                float vx = 0.31f * Mathf.Cos(sector * 0.5f);
+                float vy = 0.31f * Mathf.Sin(sector * 0.5f);
+                float ex = vx - 0.72f;
+                float ey = vy;
+                float len = Mathf.Sqrt(ex * ex + ey * ey);
+                // Signed distance to star edge (negative inside)
+                float nxEdge = ey / len;
+                float nyEdge = -ex / len;
+                return (px - 0.72f) * nxEdge + py * nyEdge;
+            }
             case "Pin":
             default:
             {

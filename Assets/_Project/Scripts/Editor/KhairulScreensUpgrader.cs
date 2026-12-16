@@ -50,6 +50,7 @@ public static class KhairulScreensUpgrader
         Sprite borderPillSprite = RoundedUiSpriteUtility.GetOrCreateRoundedBorderSprite("UI_Border_Pill_56", 128, 56, 3f);
 
         Sprite pinIcon = RoundedUiSpriteUtility.GetOrCreateIconSprite("Pin");
+        Sprite starIcon = RoundedUiSpriteUtility.GetOrCreateIconSprite("Star");
         Sprite profileIcon = RoundedUiSpriteUtility.GetOrCreateIconSprite("Profile");
         Sprite micIcon = RoundedUiSpriteUtility.GetOrCreateIconSprite("Mic");
         Sprite gpsIcon = RoundedUiSpriteUtility.GetOrCreateIconSprite("Gps");
@@ -57,7 +58,7 @@ public static class KhairulScreensUpgrader
         Sprite appIcon = LoadAppIconSprite("Assets/_Project/UI/PMJWay_AppIcon.jpg");
 
         // 1. Upgrade 03 — Arrival & 5-Star Rating
-        UpgradeArrivalScreen(canvas, cardSprite, pillSprite, borderCardSprite, borderPillSprite, pinIcon);
+        UpgradeArrivalScreen(canvas, cardSprite, pillSprite, borderCardSprite, borderPillSprite, pinIcon, starIcon);
 
         // 2. Polish 04 — Profile & Admin Portal (Khairul header, subtitle, crisp icons & borders)
         PolishProfileScreen(canvas, rowSprite, borderPillSprite, appIcon, pinIcon, profileIcon);
@@ -85,7 +86,8 @@ public static class KhairulScreensUpgrader
         Sprite pillSprite,
         Sprite borderCardSprite,
         Sprite borderPillSprite,
-        Sprite pinIcon)
+        Sprite pinIcon,
+        Sprite starIcon)
     {
         Transform arrivalTf = canvas.transform.Find("Panel_Arrival");
         if (arrivalTf == null)
@@ -239,8 +241,7 @@ public static class KhairulScreensUpgrader
             sBtn.targetGraphic = sImg;
             UnityEventTools.AddIntPersistentListener(sBtn.onClick, feedbackCtrl.SelectRating, ratingValue);
 
-            TMP_Text sTxt = CreateTmpText("Text_Num", starObj.transform, ratingValue.ToString(), 34, FontStyles.Bold, TextDark, TextAlignmentOptions.Center);
-            StretchFull(sTxt.GetComponent<RectTransform>());
+            ReplaceIconChild(starObj.transform, "Img_Star", starIcon, TextDark, 56f);
         }
 
         // Submit Feedback CTA (Amber Pill)

@@ -294,6 +294,7 @@ public static class FinalUiPolishCreator
         themeMgr.rowSurfaces.Clear();
         themeMgr.primaryTexts.Clear();
         themeMgr.mutedTexts.Clear();
+        themeMgr.accentTexts.Clear();
         themeMgr.brandLogoTexts.Clear();
 
         string[] themedRoots =
@@ -356,6 +357,10 @@ public static class FinalUiPolishCreator
             else if (IsColorClose(txt.color, TextMuted))
             {
                 themeMgr.mutedTexts.Add(txt);
+            }
+            else if (IsColorClose(txt.color, AccentCyan))
+            {
+                themeMgr.accentTexts.Add(txt);
             }
         }
 

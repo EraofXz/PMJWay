@@ -29,6 +29,8 @@ public class ThemeManager : MonoBehaviour
     private static readonly Color LightRow = new Color32(226, 232, 240, 255);     // #E2E8F0
     private static readonly Color LightTextPrimary = new Color32(11, 25, 44, 255);// #0B192C
     private static readonly Color LightTextMuted = new Color32(71, 85, 105, 255); // #475569
+    private static readonly Color DarkAccentCyan = new Color32(0, 229, 255, 255); // #00E5FF
+    private static readonly Color LightAccentTeal = new Color32(2, 132, 199, 255);// #0284C7 (high contrast on light bg)
 
     [Header("Settings UI Controls (Optional)")]
     public TMP_Text themeStatusLabel;
@@ -40,6 +42,7 @@ public class ThemeManager : MonoBehaviour
     public List<Image> rowSurfaces = new List<Image>();
     public List<TMP_Text> primaryTexts = new List<TMP_Text>();
     public List<TMP_Text> mutedTexts = new List<TMP_Text>();
+    public List<TMP_Text> accentTexts = new List<TMP_Text>();
     public List<TMP_Text> brandLogoTexts = new List<TMP_Text>();
 
     private void Awake()
@@ -94,6 +97,7 @@ public class ThemeManager : MonoBehaviour
         SetImageColors(rowSurfaces, row);
         SetTextColors(primaryTexts, txtPrimary);
         SetTextColors(mutedTexts, txtMuted);
+        SetTextColors(accentTexts, light ? LightAccentTeal : DarkAccentCyan);
 
         string brandRich = light
             ? "<color=#0B192C>PMJ</color><color=#0284C7>Way</color>"
