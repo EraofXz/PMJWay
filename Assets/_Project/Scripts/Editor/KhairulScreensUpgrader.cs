@@ -327,12 +327,64 @@ public static class KhairulScreensUpgrader
         // Add subtitle right below Text_ProfileTitle
         Transform existingSub = profilePanel.Find("Text_ProfileSub");
         if (existingSub != null) Undo.DestroyObjectImmediate(existingSub.gameObject);
-        TMP_Text profSub = CreateTmpText("Text_ProfileSub", profilePanel, "Urus maklumat akaun dan akses anda.", 24, FontStyles.Normal, TextMuted, TextAlignmentOptions.Left);
-        AddLayoutHeight(profSub.gameObject, 34);
+        TMP_Text profSub = CreateTmpText("Text_ProfileSub", profilePanel, "Urus maklumat akaun dan akses anda.", 28, FontStyles.Normal, TextMuted, TextAlignmentOptions.Left);
+        AddLayoutHeight(profSub.gameObject, 40);
         Transform titleTf = profilePanel.Find("Text_ProfileTitle");
         if (titleTf != null)
         {
             profSub.transform.SetSiblingIndex(titleTf.GetSiblingIndex() + 1);
+        }
+
+        // Fix NameCol vertical gap inside Card_Account (childForceExpandHeight = false!)
+        Transform rowUser = profilePanel.Find("Card_Account/Row_User");
+        if (rowUser != null)
+        {
+            AddLayoutHeight(rowUser.gameObject, 124);
+            Transform nameCol = rowUser.Find("NameCol");
+            if (nameCol != null)
+            {
+                AddLayoutHeight(nameCol.gameObject, 112);
+                VerticalLayoutGroup ncLayout = nameCol.GetComponent<VerticalLayoutGroup>();
+                if (ncLayout != null)
+                {
+                    ncLayout.spacing = 6;
+                    ncLayout.childAlignment = TextAnchor.MiddleLeft;
+                    ncLayout.childControlWidth = true;
+                    ncLayout.childControlHeight = true;
+                    ncLayout.childForceExpandWidth = true;
+                    ncLayout.childForceExpandHeight = false;
+                }
+            }
+        }
+
+        // Fix TextCol vertical gap inside Card_Help (childForceExpandHeight = false!)
+        Transform helpBtn = profilePanel.Find("Card_Help/Btn_ToggleHelp");
+        if (helpBtn != null)
+        {
+            AddLayoutHeight(helpBtn.gameObject, 96);
+            Transform textCol = helpBtn.Find("TextCol");
+            if (textCol != null)
+            {
+                AddLayoutHeight(textCol.gameObject, 88);
+                VerticalLayoutGroup tcLayout = textCol.GetComponent<VerticalLayoutGroup>();
+                if (tcLayout != null)
+                {
+                    tcLayout.spacing = 6;
+                    tcLayout.childAlignment = TextAnchor.MiddleLeft;
+                    tcLayout.childControlWidth = true;
+                    tcLayout.childControlHeight = true;
+                    tcLayout.childForceExpandWidth = true;
+                    tcLayout.childForceExpandHeight = false;
+                }
+            }
+        }
+
+        ProfilePanelController profCtrl = profilePanel.GetComponent<ProfilePanelController>();
+        if (profCtrl != null)
+        {
+            Undo.RecordObject(profCtrl, "Wire screenSubtitleText");
+            profCtrl.screenSubtitleText = profSub;
+            EditorUtility.SetDirty(profCtrl);
         }
 
         // Replace "PMJ" text inside Avatar_Circle with crisp Profile vector icon
@@ -380,18 +432,69 @@ public static class KhairulScreensUpgrader
         // Add crisp Eyebrow ("TETAPAN APLIKASI") above Row_Header
         Transform existingEye = settingsPanel.Find("Text_SettingsEyebrow");
         if (existingEye != null) Undo.DestroyObjectImmediate(existingEye.gameObject);
-        TMP_Text eye = CreateTmpText("Text_SettingsEyebrow", settingsPanel, "TETAPAN APLIKASI", 21, FontStyles.Bold, AccentCyan, TextAlignmentOptions.Left);
+        TMP_Text eye = CreateTmpText("Text_SettingsEyebrow", settingsPanel, "TETAPAN APLIKASI", 24, FontStyles.Bold, AccentCyan, TextAlignmentOptions.Left);
         eye.characterSpacing = 3.5f;
-        AddLayoutHeight(eye.gameObject, 28);
+        AddLayoutHeight(eye.gameObject, 32);
         eye.transform.SetSiblingIndex(1);
 
-        // Add crisp vector icon badges on the left of Voice, Language, and Theme rows
+        SettingsManager settingsMgr = Object.FindAnyObjectByType<SettingsManager>();
+        if (settingsMgr != null)
+        {
+            Undo.RecordObject(settingsMgr, "Wire settingsEyebrowLabel");
+            settingsMgr.settingsEyebrowLabel = eye;
+            EditorUtility.SetDirty(settingsMgr);
+        }
+
+        // Unify all 3 Preference rows (Voice, Language, Theme): same icons, font size (30px), and pill widths (200px)
         Transform prefCard = settingsPanel.Find("Card_Preferences");
         if (prefCard != null)
         {
             PrependRowIcon(prefCard.Find("Row_Voice"), "Badge_VoiceIcon", micIcon, AccentCyan, badgeSprite);
             PrependRowIcon(prefCard.Find("Row_Language"), "Badge_LangIcon", gpsIcon, AccentCyan, badgeSprite);
             PrependRowIcon(prefCard.Find("Row_Theme"), "Badge_ThemeIcon", gearIcon, AccentAmber, badgeSprite);
+
+            NormalizeSettingsRowText(prefCard.Find("Row_Voice/Text_VoiceStatus"), 31f);
+            NormalizeSettingsRowText(prefCard.Find("Row_Language/Text_LanguageStatus"), 31f);
+            NormalizeSettingsRowText(prefCard.Find("Row_Theme/Text_ThemeStatus"), 31f);
+
+            WidenSettingsPillButton(prefCard.Find("Row_Language/Btn_ToggleLanguage"), 200f, 68f, 27f);
+            WidenSettingsPillButton(prefCard.Find("Row_Theme/Btn_ToggleTheme"), 200f, 68f, 27f);
+        }
+    }
+
+    private static void NormalizeSettingsRowText(Transform tf, float size)
+    {
+        if (tf == null) return;
+        TMP_Text txt = tf.GetComponent<TMP_Text>();
+        if (txt == null) return;
+        Undo.RecordObject(txt, $"Normalize {tf.name}");
+        txt.fontSize = size;
+        txt.enableAutoSizing = true;
+        txt.fontSizeMin = 22f;
+        txt.fontSizeMax = size;
+        EditorUtility.SetDirty(txt);
+    }
+
+    private static void WidenSettingsPillButton(Transform btnTf, float width, float height, float fontSize)
+    {
+        if (btnTf == null) return;
+        LayoutElement le = btnTf.GetComponent<LayoutElement>();
+        if (le != null)
+        {
+            Undo.RecordObject(le, $"Widen {btnTf.name}");
+            le.minWidth = width;
+            le.preferredWidth = width;
+            le.minHeight = height;
+            le.preferredHeight = height;
+        }
+        TMP_Text txt = btnTf.GetComponentInChildren<TMP_Text>();
+        if (txt != null)
+        {
+            Undo.RecordObject(txt, $"Resize text in {btnTf.name}");
+            txt.fontSize = fontSize;
+            txt.enableAutoSizing = true;
+            txt.fontSizeMin = 20f;
+            txt.fontSizeMax = fontSize;
         }
     }
 

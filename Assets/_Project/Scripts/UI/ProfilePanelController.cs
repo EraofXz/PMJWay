@@ -21,6 +21,7 @@ public class ProfilePanelController : MonoBehaviour
 
     [Header("Profile Header & Account Card")]
     public TMP_Text screenTitleText;
+    public TMP_Text screenSubtitleText;
     public TMP_Text userNameText;
     public TMP_Text userSubtitleText;
     public GameObject guestButtonsRow;
@@ -282,6 +283,13 @@ public class ProfilePanelController : MonoBehaviour
         if (screenTitleText != null)
         {
             screenTitleText.text = en ? "Profile & Account" : "Profil & Akaun";
+        }
+
+        if (screenSubtitleText != null)
+        {
+            screenSubtitleText.text = en
+                ? "Manage your account and access."
+                : "Urus maklumat akaun dan akses anda.";
         }
 
         if (signedIn)

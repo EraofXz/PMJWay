@@ -43,6 +43,7 @@ public class SettingsManager : MonoBehaviour
     public TMP_Text versionText;
 
     [Header("Translatable Labels (Optional)")]
+    public TMP_Text settingsEyebrowLabel;
     public TMP_Text settingsTitleLabel;
     public TMP_Text startNavigationButtonLabel;
     public TMP_Text stopNavigationButtonLabel;
@@ -206,6 +207,11 @@ public class SettingsManager : MonoBehaviour
             languageStatusLabel.text = UseEnglish
                 ? "Language: English"
                 : "Bahasa: Bahasa Melayu";
+        }
+
+        if (settingsEyebrowLabel != null)
+        {
+            settingsEyebrowLabel.text = UseEnglish ? "APP SETTINGS" : "TETAPAN APLIKASI";
         }
 
         if (settingsTitleLabel != null)
