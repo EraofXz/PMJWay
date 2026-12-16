@@ -158,6 +158,12 @@ public class TimetableController : MonoBehaviour
             timetableModalPanel.transform.SetAsLastSibling();
         }
 
+        BottomNavBarController bottomNav = FindAnyObjectByType<BottomNavBarController>();
+        if (bottomNav != null && bottomNav.navBarRoot != null)
+        {
+            bottomNav.navBarRoot.transform.SetAsLastSibling();
+        }
+
         if (formStatusText != null)
         {
             formStatusText.text = string.Empty;
@@ -177,6 +183,13 @@ public class TimetableController : MonoBehaviour
         if (timetableModalPanel != null)
         {
             timetableModalPanel.SetActive(false);
+        }
+
+        BottomNavBarController bottomNav = FindAnyObjectByType<BottomNavBarController>();
+        if (bottomNav != null && bottomNav.mainMenuPanel != null &&
+            (bottomNav.profilePanel == null || !bottomNav.profilePanel.activeSelf))
+        {
+            bottomNav.mainMenuPanel.SetActive(true);
         }
 
         RefreshSummaryCard();

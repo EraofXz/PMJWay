@@ -17,7 +17,7 @@ public class BottomNavBarController : MonoBehaviour
     public enum NavTab
     {
         Home = 0,
-        Navigation = 1,
+        Timetable = 1,
         Profile = 2
     }
 
@@ -27,6 +27,7 @@ public class BottomNavBarController : MonoBehaviour
     [Header("Panels Managed")]
     public GameObject mainMenuPanel;
     public GameObject profilePanel;
+    public TimetableController timetableController;
     public NavigationUIController navigationUI;
 
     [Header("Full-Screen Overlays (Auto-Hide Bar When Active)")]
@@ -64,6 +65,16 @@ public class BottomNavBarController : MonoBehaviour
         {
             navigationUI = FindAnyObjectByType<NavigationUIController>();
         }
+
+        if (timetableController == null)
+        {
+            timetableController = FindAnyObjectByType<TimetableController>(FindObjectsInactive.Include);
+        }
+
+        if (timetableModalPanel == null && timetableController != null)
+        {
+            timetableModalPanel = timetableController.timetableModalPanel;
+        }
     }
 
     private void OnEnable()
@@ -87,8 +98,8 @@ public class BottomNavBarController : MonoBehaviour
 
         if (navigationTabButton != null)
         {
-            navigationTabButton.onClick.RemoveListener(SelectNavigationTab);
-            navigationTabButton.onClick.AddListener(SelectNavigationTab);
+            navigationTabButton.onClick.RemoveListener(SelectTimetableTab);
+            navigationTabButton.onClick.AddListener(SelectTimetableTab);
         }
 
         if (profileTabButton != null)
@@ -115,19 +126,24 @@ public class BottomNavBarController : MonoBehaviour
             IsActive(navigationHudPanel) ||
             IsActive(arrivalPanel) ||
             IsActive(settingsPanel) ||
-            IsActive(timetableModalPanel) ||
             IsActive(adminPortalPanel);
 
-        bool shouldShow = !hideForOverlay && (IsActive(mainMenuPanel) || IsActive(profilePanel));
+        bool onTimetable = IsActive(timetableModalPanel);
+        bool onProfile = IsActive(profilePanel);
+        bool onHome = IsActive(mainMenuPanel) && !onTimetable;
+
+        bool shouldShow = !hideForOverlay && (onHome || onTimetable || onProfile);
         if (navBarRoot.activeSelf != shouldShow)
         {
             navBarRoot.SetActive(shouldShow);
         }
 
-        // Keep highlight synced if Main Menu was restored after exiting AR Navigation.
         if (shouldShow)
         {
-            NavTab expected = IsActive(profilePanel) ? NavTab.Profile : NavTab.Home;
+            NavTab expected = onTimetable
+                ? NavTab.Timetable
+                : (onProfile ? NavTab.Profile : NavTab.Home);
+
             if (currentTab != expected)
             {
                 ApplyTabVisuals(expected);
@@ -138,35 +154,56 @@ public class BottomNavBarController : MonoBehaviour
     public void SelectHomeTab()
     {
         if (profilePanel != null) profilePanel.SetActive(false);
+        if (timetableController != null && IsActive(timetableModalPanel))
+        {
+            timetableController.CloseModal();
+        }
+        else if (timetableModalPanel != null)
+        {
+            timetableModalPanel.SetActive(false);
+        }
+
         if (mainMenuPanel != null) mainMenuPanel.SetActive(true);
+        if (navBarRoot != null) navBarRoot.transform.SetAsLastSibling();
         ApplyTabVisuals(NavTab.Home);
+    }
+
+    public void SelectTimetableTab()
+    {
+        if (profilePanel != null) profilePanel.SetActive(false);
+
+        if (timetableController == null)
+        {
+            timetableController = FindAnyObjectByType<TimetableController>(FindObjectsInactive.Include);
+        }
+
+        if (timetableController != null)
+        {
+            timetableController.OpenModal();
+            if (timetableModalPanel == null) timetableModalPanel = timetableController.timetableModalPanel;
+        }
+        else if (timetableModalPanel != null)
+        {
+            timetableModalPanel.SetActive(true);
+        }
+
+        if (navBarRoot != null)
+        {
+            navBarRoot.transform.SetAsLastSibling();
+        }
+
+        ApplyTabVisuals(NavTab.Timetable);
     }
 
     public void SelectNavigationTab()
     {
-        if (profilePanel != null) profilePanel.SetActive(false);
-
-        if (navigationUI == null)
-        {
-            navigationUI = FindAnyObjectByType<NavigationUIController>();
-        }
-
-        if (navigationUI != null)
-        {
-            navigationUI.StartNavigation();
-        }
-        else if (navigationHudPanel != null)
-        {
-            if (mainMenuPanel != null) mainMenuPanel.SetActive(false);
-            navigationHudPanel.SetActive(true);
-        }
-
-        ApplyTabVisuals(NavTab.Navigation);
+        SelectTimetableTab();
     }
 
     public void SelectProfileTab()
     {
         if (mainMenuPanel != null) mainMenuPanel.SetActive(false);
+        if (timetableModalPanel != null) timetableModalPanel.SetActive(false);
         if (profilePanel != null)
         {
             profilePanel.SetActive(true);
@@ -185,7 +222,7 @@ public class BottomNavBarController : MonoBehaviour
         currentTab = active;
 
         SetTabStyle(homeTabBg, homeTabIcon, homeTabIconImage, homeTabLabel, active == NavTab.Home);
-        SetTabStyle(navigationTabBg, navigationTabIcon, navigationTabIconImage, navigationTabLabel, active == NavTab.Navigation);
+        SetTabStyle(navigationTabBg, navigationTabIcon, navigationTabIconImage, navigationTabLabel, active == NavTab.Timetable);
         SetTabStyle(profileTabBg, profileTabIcon, profileTabIconImage, profileTabLabel, active == NavTab.Profile);
     }
 
@@ -206,7 +243,7 @@ public class BottomNavBarController : MonoBehaviour
     {
         bool en = SettingsManager.UseEnglish;
         if (homeTabLabel != null) homeTabLabel.text = en ? "Home" : "Utama";
-        if (navigationTabLabel != null) navigationTabLabel.text = en ? "Navigation" : "Navigasi";
+        if (navigationTabLabel != null) navigationTabLabel.text = en ? "Timetable" : "Jadual";
         if (profileTabLabel != null) profileTabLabel.text = en ? "Profile" : "Profil";
     }
 

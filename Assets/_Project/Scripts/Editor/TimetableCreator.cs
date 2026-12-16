@@ -293,11 +293,63 @@ public static class TimetableCreator
         TMP_Text clTxt = CreateTmpText("Text_Close", closeObj.transform, "Tutup", 24, FontStyles.Bold, Color.white, TextAlignmentOptions.Center);
         StretchFull(clTxt.GetComponent<RectTransform>());
 
-        // Scrollable Saved Classes List
+        // Add Class Form Card placed AT THE TOP (right below ModalHeader) so the Android keyboard never covers inputs!
+        GameObject formCard = CreateUiObject("Card_AddClassForm", modal.transform);
+        Image formBg = formCard.AddComponent<Image>();
+        formBg.sprite = cardSprite;
+        formBg.type = Image.Type.Sliced;
+        formBg.color = CardSurface;
+        VerticalLayoutGroup formLayout = formCard.AddComponent<VerticalLayoutGroup>();
+        formLayout.padding = new RectOffset(24, 24, 24, 24);
+        formLayout.spacing = 14;
+        formLayout.childControlWidth = true;
+        formLayout.childControlHeight = true;
+        formLayout.childForceExpandWidth = true;
+        formLayout.childForceExpandHeight = false;
+
+        TMP_Text formHeading = CreateTmpText("Text_FormHeading", formCard.transform, "+ Tambah Kelas Baharu", 26, FontStyles.Bold, AccentCyan, TextAlignmentOptions.Left);
+        AddLayoutHeight(formHeading.gameObject, 38);
+
+        TMP_InputField subjectInput = CreateStyledInput(formCard.transform, "Input_Subject", "Nama Subjek (cth: Integrated Project)", rowSprite);
+        TMP_InputField codeInput = CreateStyledInput(formCard.transform, "Input_Code", "Kod Subjek (cth: DFT50194)", rowSprite);
+
+        // Day Dropdown (cloned cleanly from Dropdown_StartPoint template if available)
+        TMP_Dropdown dayDropdown = CreateDayDropdown(formCard.transform, mainMenu, rowSprite);
+
+        // Time Row (Start & End side by side)
+        GameObject timeRow = CreateUiObject("Row_TimeInputs", formCard.transform);
+        AddLayoutHeight(timeRow, 74);
+        HorizontalLayoutGroup timeRowLayout = timeRow.AddComponent<HorizontalLayoutGroup>();
+        timeRowLayout.spacing = 14;
+        timeRowLayout.childControlWidth = true;
+        timeRowLayout.childControlHeight = true;
+        timeRowLayout.childForceExpandWidth = true;
+        timeRowLayout.childForceExpandHeight = false;
+
+        TMP_InputField startTimeInput = CreateStyledInput(timeRow.transform, "Input_StartTime", "Mula (cth: 10:30)", rowSprite);
+        TMP_InputField endTimeInput = CreateStyledInput(timeRow.transform, "Input_EndTime", "Tamat (cth: 12:30PM)", rowSprite);
+
+        TMP_InputField locationInput = CreateStyledInput(formCard.transform, "Input_Location", "Lokasi (cth: Bilik Kuliah 4 / BK4)", rowSprite);
+
+        TMP_Text formStatus = CreateTmpText("Text_FormStatus", formCard.transform, string.Empty, 22, FontStyles.Bold, AccentAmber, TextAlignmentOptions.Center);
+        AddLayoutHeight(formStatus.gameObject, 32);
+
+        GameObject addBtnObj = CreateUiObject("Btn_AddClass", formCard.transform);
+        AddLayoutHeight(addBtnObj, 86);
+        Image addBtnImg = addBtnObj.AddComponent<Image>();
+        addBtnImg.sprite = pillSprite;
+        addBtnImg.type = Image.Type.Sliced;
+        addBtnImg.color = AccentAmber;
+        Button addClassBtn = addBtnObj.AddComponent<Button>();
+        addClassBtn.targetGraphic = addBtnImg;
+        TMP_Text addBtnTxt = CreateTmpText("Text_AddClass", addBtnObj.transform, "+ SIMPAN KE JADUAL", 26, FontStyles.Bold, TextDark, TextAlignmentOptions.Center);
+        StretchFull(addBtnTxt.GetComponent<RectTransform>());
+
+        // Scrollable Saved Classes List placed BELOW the Add Form
         GameObject listScrollObj = CreateUiObject("Scroll_Classes", modal.transform);
         LayoutElement listLe = listScrollObj.AddComponent<LayoutElement>();
         listLe.flexibleHeight = 1f;
-        listLe.minHeight = 320f;
+        listLe.minHeight = 280f;
         Image listBg = listScrollObj.AddComponent<Image>();
         listBg.sprite = cardSprite;
         listBg.type = Image.Type.Sliced;
@@ -397,58 +449,6 @@ public static class TimetableCreator
         TMP_Text tplDelTxt = CreateTmpText("Text_Del", tplDelObj.transform, "X", 22, FontStyles.Bold, Color.white, TextAlignmentOptions.Center);
         StretchFull(tplDelTxt.GetComponent<RectTransform>());
         rowTpl.SetActive(false);
-
-        // Add Class Form Card
-        GameObject formCard = CreateUiObject("Card_AddClassForm", modal.transform);
-        Image formBg = formCard.AddComponent<Image>();
-        formBg.sprite = cardSprite;
-        formBg.type = Image.Type.Sliced;
-        formBg.color = CardSurface;
-        VerticalLayoutGroup formLayout = formCard.AddComponent<VerticalLayoutGroup>();
-        formLayout.padding = new RectOffset(24, 24, 24, 24);
-        formLayout.spacing = 14;
-        formLayout.childControlWidth = true;
-        formLayout.childControlHeight = true;
-        formLayout.childForceExpandWidth = true;
-        formLayout.childForceExpandHeight = false;
-
-        TMP_Text formHeading = CreateTmpText("Text_FormHeading", formCard.transform, "+ Tambah Kelas Baharu", 26, FontStyles.Bold, AccentCyan, TextAlignmentOptions.Left);
-        AddLayoutHeight(formHeading.gameObject, 38);
-
-        TMP_InputField subjectInput = CreateStyledInput(formCard.transform, "Input_Subject", "Nama Subjek (cth: Integrated Project)", rowSprite);
-        TMP_InputField codeInput = CreateStyledInput(formCard.transform, "Input_Code", "Kod Subjek (cth: DFT50194)", rowSprite);
-
-        // Day Dropdown (cloned cleanly from Dropdown_StartPoint template if available)
-        TMP_Dropdown dayDropdown = CreateDayDropdown(formCard.transform, mainMenu, rowSprite);
-
-        // Time Row (Start & End side by side)
-        GameObject timeRow = CreateUiObject("Row_TimeInputs", formCard.transform);
-        AddLayoutHeight(timeRow, 74);
-        HorizontalLayoutGroup timeRowLayout = timeRow.AddComponent<HorizontalLayoutGroup>();
-        timeRowLayout.spacing = 14;
-        timeRowLayout.childControlWidth = true;
-        timeRowLayout.childControlHeight = true;
-        timeRowLayout.childForceExpandWidth = true;
-        timeRowLayout.childForceExpandHeight = false;
-
-        TMP_InputField startTimeInput = CreateStyledInput(timeRow.transform, "Input_StartTime", "Mula (cth: 10:30)", rowSprite);
-        TMP_InputField endTimeInput = CreateStyledInput(timeRow.transform, "Input_EndTime", "Tamat (cth: 12:30PM)", rowSprite);
-
-        TMP_InputField locationInput = CreateStyledInput(formCard.transform, "Input_Location", "Lokasi (cth: Bilik Kuliah 4 / BK4)", rowSprite);
-
-        TMP_Text formStatus = CreateTmpText("Text_FormStatus", formCard.transform, string.Empty, 22, FontStyles.Bold, AccentAmber, TextAlignmentOptions.Center);
-        AddLayoutHeight(formStatus.gameObject, 32);
-
-        GameObject addBtnObj = CreateUiObject("Btn_AddClass", formCard.transform);
-        AddLayoutHeight(addBtnObj, 86);
-        Image addBtnImg = addBtnObj.AddComponent<Image>();
-        addBtnImg.sprite = pillSprite;
-        addBtnImg.type = Image.Type.Sliced;
-        addBtnImg.color = AccentAmber;
-        Button addClassBtn = addBtnObj.AddComponent<Button>();
-        addClassBtn.targetGraphic = addBtnImg;
-        TMP_Text addBtnTxt = CreateTmpText("Text_AddClass", addBtnObj.transform, "+ SIMPAN KE JADUAL", 26, FontStyles.Bold, TextDark, TextAlignmentOptions.Center);
-        StretchFull(addBtnTxt.GetComponent<RectTransform>());
 
         modal.SetActive(false);
 

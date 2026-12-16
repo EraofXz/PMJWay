@@ -325,6 +325,87 @@ public static class BottomNavAndProfileCreator
         Debug.Log("[PMJWay] Bottom Navigation Bar (Home | Navigation | Profile) and Panel_Profile created & wired.");
     }
 
+    [MenuItem("PMJWay/UI/Switch Navbar Tab to Timetable")]
+    public static void SwitchNavbarTabToTimetable()
+    {
+        if (EditorApplication.isPlaying)
+        {
+            EditorUtility.DisplayDialog(
+                "PMJWay Navbar Updater",
+                "Sila hentikan Play Mode dahulu supaya perubahan kekal disimpan.",
+                "OK");
+            return;
+        }
+
+        Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+        if (canvas == null) return;
+
+        BottomNavBarController navCtrl = canvas.GetComponent<BottomNavBarController>();
+        Transform navBar = canvas.transform.Find("Panel_BottomNavBar");
+        if (navBar == null || navCtrl == null)
+        {
+            EditorUtility.DisplayDialog("PMJWay Navbar Updater", "Panel_BottomNavBar tidak dijumpai.", "OK");
+            return;
+        }
+
+        // 1. Update middle tab icon -> Calendar & label -> Jadual / Timetable
+        Transform midTab = navBar.Find("Tab_Navigation") ?? navBar.Find("Tab_Timetable");
+        if (midTab != null)
+        {
+            Undo.RecordObject(midTab.gameObject, "Switch Navbar Tab to Timetable");
+            midTab.name = "Tab_Timetable";
+
+            Image iconImg = midTab.Find("Text_Icon/Img_TabIcon")?.GetComponent<Image>();
+            if (iconImg != null)
+            {
+                iconImg.sprite = RoundedUiSpriteUtility.GetOrCreateIconSprite("Calendar");
+                EditorUtility.SetDirty(iconImg);
+            }
+
+            TMP_Text lbl = midTab.Find("Text_Label")?.GetComponent<TMP_Text>();
+            if (lbl != null)
+            {
+                lbl.text = "Jadual";
+                EditorUtility.SetDirty(lbl);
+            }
+        }
+
+        // 2. Move Panel_TimetableModal directly under Canvas so it behaves as a top-level tab page
+        //    alongside Panel_MainMenu & Panel_Profile, with bottom padding (216px) for the floating Bottom Nav Bar!
+        TimetableController ttCtrl = Object.FindAnyObjectByType<TimetableController>(FindObjectsInactive.Include);
+        Transform modal = canvas.transform.Find("Panel_TimetableModal")
+                          ?? canvas.transform.Find("Panel_MainMenu/Panel_TimetableModal");
+
+        if (modal != null)
+        {
+            Undo.SetTransformParent(modal, canvas.transform, "Move Panel_TimetableModal under Canvas");
+            RectTransform mRt = modal.GetComponent<RectTransform>();
+            mRt.anchorMin = Vector2.zero;
+            mRt.anchorMax = Vector2.one;
+            mRt.offsetMin = Vector2.zero;
+            mRt.offsetMax = Vector2.zero;
+
+            VerticalLayoutGroup mLayout = modal.GetComponent<VerticalLayoutGroup>();
+            if (mLayout != null)
+            {
+                Undo.RecordObject(mLayout, "Add bottom padding for BottomNavBar");
+                mLayout.padding = new RectOffset(48, 48, 72, 216);
+            }
+
+            int navIndex = navBar.GetSiblingIndex();
+            modal.SetSiblingIndex(Mathf.Max(0, navIndex));
+            EditorUtility.SetDirty(modal.gameObject);
+        }
+
+        Undo.RecordObject(navCtrl, "Wire Timetable tab to BottomNavBarController");
+        navCtrl.timetableController = ttCtrl;
+        if (modal != null) navCtrl.timetableModalPanel = modal.gameObject;
+        EditorUtility.SetDirty(navCtrl);
+
+        EditorUtility.SetDirty(canvas.gameObject);
+        Debug.Log("[PMJWay] Navbar middle tab switched to Timetable (Jadual) with oval active highlight!");
+    }
+
     private static Button CreateNavTab(
         Transform parent,
         string name,
