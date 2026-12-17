@@ -323,13 +323,8 @@ public class TimetableController : MonoBehaviour
                 : $"{MalayDays[today]}, {now.Day:00} {MalayMonths[now.Month - 1]} {now.Year}";
         }
 
-        // Find first class scheduled for today; otherwise show next available class
+        // Only show a class scheduled for TODAY; if none, display the free-day message.
         activeSummaryEntry = entries.Find(e => e != null && e.dayOfWeek == today);
-        bool isTodayClass = activeSummaryEntry != null;
-        if (!isTodayClass && entries.Count > 0)
-        {
-            activeSummaryEntry = entries[0];
-        }
 
         if (activeSummaryEntry != null)
         {
@@ -337,16 +332,13 @@ public class TimetableController : MonoBehaviour
             if (summaryEndTimeText != null) summaryEndTimeText.text = activeSummaryEntry.endTime;
             if (summarySubjectText != null) summarySubjectText.text = activeSummaryEntry.subjectName;
 
-            string dayPrefix = isTodayClass
-                ? string.Empty
-                : $"{(en ? EnglishDays[activeSummaryEntry.dayOfWeek] : MalayDays[activeSummaryEntry.dayOfWeek])} • ";
             string codePart = string.IsNullOrWhiteSpace(activeSummaryEntry.courseCode)
                 ? string.Empty
                 : $"{activeSummaryEntry.courseCode} • ";
 
             if (summaryMetaText != null)
             {
-                summaryMetaText.text = $"{dayPrefix}{codePart}{activeSummaryEntry.locationName}";
+                summaryMetaText.text = $"{codePart}{activeSummaryEntry.locationName}";
             }
 
             if (summaryNavigateButtonText != null)
@@ -360,11 +352,15 @@ public class TimetableController : MonoBehaviour
             if (summaryEndTimeText != null) summaryEndTimeText.text = string.Empty;
             if (summarySubjectText != null)
             {
-                summarySubjectText.text = en ? "No classes added yet" : "Tiada kelas diisi lagi";
+                summarySubjectText.text = en
+                    ? "You're free for today, enjoy!"
+                    : "Tiada kelas hari ini, nikmati masa anda!";
             }
             if (summaryMetaText != null)
             {
-                summaryMetaText.text = en ? "Tap 'See All >' to add your schedule" : "Tekan 'Lihat Semua >' untuk isi jadual";
+                summaryMetaText.text = en
+                    ? "Tap 'See All >' to view or add classes"
+                    : "Tekan 'Lihat Semua >' untuk semak atau tambah jadual";
             }
             if (summaryNavigateButtonText != null)
             {

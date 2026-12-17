@@ -406,6 +406,194 @@ public static class BottomNavAndProfileCreator
         Debug.Log("[PMJWay] Navbar middle tab switched to Timetable (Jadual) with oval active highlight!");
     }
 
+    [MenuItem("PMJWay/UI/Add Firebase Favorites to Profile")]
+    public static void AddFirebaseFavoritesToProfile()
+    {
+        if (EditorApplication.isPlaying)
+        {
+            EditorUtility.DisplayDialog(
+                "PMJWay Firebase Profile Builder",
+                "Sila hentikan Play Mode dahulu supaya perubahan kekal disimpan.",
+                "OK");
+            return;
+        }
+
+        Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+        if (canvas == null) return;
+
+        Transform profilePanel = canvas.transform.Find("Panel_Profile");
+        if (profilePanel == null)
+        {
+            EditorUtility.DisplayDialog("PMJWay Firebase Profile Builder", "Panel_Profile tidak dijumpai.", "OK");
+            return;
+        }
+
+        // 1. Ensure FirebaseUserService exists on FirebaseManager (or Canvas)
+        FirebaseUserService userSvc = Object.FindAnyObjectByType<FirebaseUserService>();
+        if (userSvc == null)
+        {
+            FirebaseAdminService adminSvc = Object.FindAnyObjectByType<FirebaseAdminService>();
+            GameObject host = adminSvc != null ? adminSvc.gameObject : canvas.gameObject;
+            userSvc = Undo.AddComponent<FirebaseUserService>(host);
+            if (adminSvc != null)
+            {
+                userSvc.firebaseWebApiKey = adminSvc.firebaseWebApiKey;
+                userSvc.databaseUrl = adminSvc.databaseUrl;
+            }
+            EditorUtility.SetDirty(host);
+        }
+
+        // 2. Rebuild Card_Favorites cleanly inside Panel_Profile
+        Transform existingFav = profilePanel.Find("Card_Favorites");
+        if (existingFav != null) Undo.DestroyObjectImmediate(existingFav.gameObject);
+
+        Sprite cardSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Rounded_28", 128, 28);
+        Sprite rowSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Rounded_20", 128, 20);
+        Sprite badgeSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Rounded_16", 96, 16);
+        Sprite pillSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Pill_56", 128, 56);
+        Sprite borderCardSprite = RoundedUiSpriteUtility.GetOrCreateRoundedBorderSprite("UI_Border_28", 128, 28, 3f);
+
+        GameObject favCard = CreateUiObject("Card_Favorites", profilePanel);
+        Undo.RegisterCreatedObjectUndo(favCard, "Create Card_Favorites");
+
+        Image favBg = favCard.AddComponent<Image>();
+        favBg.sprite = cardSprite;
+        favBg.type = Image.Type.Sliced;
+        favBg.color = CardSurface;
+
+        VerticalLayoutGroup favLayout = favCard.AddComponent<VerticalLayoutGroup>();
+        favLayout.padding = new RectOffset(32, 32, 26, 26);
+        favLayout.spacing = 16;
+        favLayout.childControlWidth = true;
+        favLayout.childControlHeight = true;
+        favLayout.childForceExpandWidth = true;
+        favLayout.childForceExpandHeight = false;
+
+        // Place Card_Favorites right after Card_AuthForm (or Card_Account)
+        Transform authCard = profilePanel.Find("Card_AuthForm");
+        Transform accCard = profilePanel.Find("Card_Account");
+        if (authCard != null) favCard.transform.SetSiblingIndex(authCard.GetSiblingIndex() + 1);
+        else if (accCard != null) favCard.transform.SetSiblingIndex(accCard.GetSiblingIndex() + 1);
+
+        // Header
+        TMP_Text favTitle = CreateTmpText("Text_FavoritesTitle", favCard.transform, "Lokasi Kegemaran", 32, FontStyles.Bold, Color.white, TextAlignmentOptions.Left);
+        AddLayoutHeight(favTitle.gameObject, 42);
+
+        TMP_Text favSub = CreateTmpText("Text_FavoritesSubtitle", favCard.transform, "Disimpan di peranti • Log masuk untuk sync", 22, FontStyles.Normal, TextMuted, TextAlignmentOptions.Left);
+        AddLayoutHeight(favSub.gameObject, 30);
+
+        // Add Input + "+ Simpan" Row
+        GameObject addRow = CreateUiObject("Row_AddFavorite", favCard.transform);
+        AddLayoutHeight(addRow, 76);
+        HorizontalLayoutGroup addLayout = addRow.AddComponent<HorizontalLayoutGroup>();
+        addLayout.spacing = 14;
+        addLayout.childControlWidth = true;
+        addLayout.childControlHeight = true;
+        addLayout.childForceExpandWidth = false;
+        addLayout.childForceExpandHeight = false;
+
+        TMP_InputField addInput = CreateStyledInput(addRow.transform, "Input_AddFavorite", "Tambah kegemaran (cth: Makmal FIS / BK4)", rowSprite, false);
+        LayoutElement aiLe = addInput.GetComponent<LayoutElement>();
+        aiLe.flexibleWidth = 1f;
+        aiLe.minHeight = 76;
+        aiLe.preferredHeight = 76;
+
+        Button addBtn = CreatePillButton(addRow.transform, "Btn_AddFavorite", "+ Simpan", AccentCyan, TextDark, pillSprite, 76, out TMP_Text addBtnTxt);
+        LayoutElement abLe = addBtn.GetComponent<LayoutElement>();
+        abLe.minWidth = 186;
+        abLe.preferredWidth = 186;
+
+        // Favorites List Container
+        GameObject favContent = CreateUiObject("FavoritesContent", favCard.transform);
+        VerticalLayoutGroup fcLayout = favContent.AddComponent<VerticalLayoutGroup>();
+        fcLayout.spacing = 10;
+        fcLayout.childControlWidth = true;
+        fcLayout.childControlHeight = true;
+        fcLayout.childForceExpandWidth = true;
+        fcLayout.childForceExpandHeight = false;
+
+        TMP_Text emptyTxt = CreateTmpText("Text_FavoritesEmpty", favContent.transform, "Tiada lokasi kegemaran lagi. Tambah di atas.", 22, FontStyles.Normal, TextMuted, TextAlignmentOptions.Center);
+        AddLayoutHeight(emptyTxt.gameObject, 44);
+
+        // Row Template
+        GameObject rowTpl = CreateUiObject("Row_FavoriteTemplate", favContent.transform);
+        AddLayoutHeight(rowTpl, 76);
+        Image rBg = rowTpl.AddComponent<Image>();
+        rBg.sprite = rowSprite;
+        rBg.type = Image.Type.Sliced;
+        rBg.color = RowSurface;
+
+        HorizontalLayoutGroup rLayout = rowTpl.AddComponent<HorizontalLayoutGroup>();
+        rLayout.padding = new RectOffset(20, 14, 10, 10);
+        rLayout.spacing = 12;
+        rLayout.childAlignment = TextAnchor.MiddleLeft;
+        rLayout.childControlWidth = true;
+        rLayout.childControlHeight = true;
+        rLayout.childForceExpandWidth = false;
+        rLayout.childForceExpandHeight = false;
+
+        TMP_Text rowName = CreateTmpText("Text_FavName", rowTpl.transform, "Makmal FIS", 25, FontStyles.Bold, Color.white, TextAlignmentOptions.MidlineLeft);
+        LayoutElement rnLe = rowName.gameObject.AddComponent<LayoutElement>();
+        rnLe.flexibleWidth = 1f;
+        rnLe.preferredHeight = 56;
+
+        Button goBtn = CreatePillButton(rowTpl.transform, "Btn_FavGo", "Pergi ->", AccentAmber, TextDark, pillSprite, 56);
+        LayoutElement goLe = goBtn.GetComponent<LayoutElement>();
+        goLe.minWidth = 136;
+        goLe.preferredWidth = 136;
+
+        Button delBtn = CreatePillButton(rowTpl.transform, "Btn_FavDelete", "X", AccentRed, Color.white, badgeSprite, 56);
+        LayoutElement delLe = delBtn.GetComponent<LayoutElement>();
+        delLe.minWidth = 56;
+        delLe.preferredWidth = 56;
+
+        rowTpl.SetActive(false);
+
+        TMP_Text statusTxt = CreateTmpText("Text_FavoritesStatus", favCard.transform, string.Empty, 21, FontStyles.Bold, AccentCyan, TextAlignmentOptions.Center);
+        AddLayoutHeight(statusTxt.gameObject, 28);
+
+        // Cyan Border_Overlay on Card_Favorites
+        GameObject borderObj = CreateUiObject("Border_Overlay", favCard.transform);
+        StretchFull(borderObj.GetComponent<RectTransform>());
+        borderObj.AddComponent<LayoutElement>().ignoreLayout = true;
+        Image borderImg = borderObj.AddComponent<Image>();
+        borderImg.sprite = borderCardSprite;
+        borderImg.type = Image.Type.Sliced;
+        borderImg.color = new Color32(0, 229, 255, 95);
+        borderImg.raycastTarget = false;
+
+        // Wire ProfilePanelController
+        ProfilePanelController profCtrl = profilePanel.GetComponent<ProfilePanelController>();
+        if (profCtrl != null)
+        {
+            Undo.RecordObject(profCtrl, "Wire Firebase Favorites to ProfilePanelController");
+            profCtrl.userService = userSvc;
+            profCtrl.navigationUI = Object.FindAnyObjectByType<NavigationUIController>();
+            profCtrl.bottomNavBar = canvas.GetComponent<BottomNavBarController>();
+            profCtrl.favoritesTitleText = favTitle;
+            profCtrl.favoritesSubtitleText = favSub;
+            profCtrl.addFavoriteInput = addInput;
+            profCtrl.addFavoriteButton = addBtn;
+            profCtrl.addFavoriteButtonText = addBtnTxt;
+            profCtrl.favoritesContent = favContent.transform;
+            profCtrl.favoriteRowTemplate = rowTpl;
+            profCtrl.favoritesEmptyText = emptyTxt;
+            profCtrl.favoritesStatusText = statusTxt;
+            EditorUtility.SetDirty(profCtrl);
+        }
+
+        // Refresh ThemeManager & Animations if present
+        if (canvas.GetComponent<ThemeManager>() != null)
+        {
+            FinalUiPolishCreator.ApplyFinalPolish();
+        }
+        KhairulScreensUpgrader.UpgradeAllThreeScreens();
+        UiMotionInstaller.AddMaterial3Animations();
+
+        EditorUtility.SetDirty(canvas.gameObject);
+        Debug.Log("[PMJWay] FirebaseUserService and Card_Favorites added to Panel_Profile!");
+    }
+
     private static Button CreateNavTab(
         Transform parent,
         string name,

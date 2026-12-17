@@ -167,21 +167,25 @@ public static class FinalUiPolishCreator
         TMP_Text bTxt = CreateTmpText("Text_Q", badge.transform, "?", 32, FontStyles.Bold, AccentCyan, TextAlignmentOptions.Center);
         StretchFull(bTxt.GetComponent<RectTransform>());
 
-        // Title + Subtitle
+        // Title + Subtitle (childForceExpandHeight = false so they stay tightly grouped!)
         GameObject textCol = CreateUiObject("TextCol", headerBtnObj.transform);
         LayoutElement tcLe = textCol.AddComponent<LayoutElement>();
         tcLe.flexibleWidth = 1f;
-        tcLe.preferredHeight = 76;
+        tcLe.minHeight = 82;
+        tcLe.preferredHeight = 82;
+        tcLe.flexibleHeight = 0f;
         VerticalLayoutGroup tcLayout = textCol.AddComponent<VerticalLayoutGroup>();
         tcLayout.spacing = 4;
         tcLayout.childAlignment = TextAnchor.MiddleLeft;
         tcLayout.childControlWidth = true;
         tcLayout.childControlHeight = true;
+        tcLayout.childForceExpandWidth = true;
+        tcLayout.childForceExpandHeight = false;
 
-        TMP_Text titleTxt = CreateTmpText("Text_HelpTitle", textCol.transform, "Perlukan Bantuan?", 29, FontStyles.Bold, Color.white, TextAlignmentOptions.Left);
-        AddLayoutHeight(titleTxt.gameObject, 38);
-        TMP_Text subTxt = CreateTmpText("Text_HelpSubtitle", textCol.transform, "Panduan ringkas AR, GPS & carian", 21, FontStyles.Normal, TextMuted, TextAlignmentOptions.Left);
-        AddLayoutHeight(subTxt.gameObject, 30);
+        TMP_Text titleTxt = CreateTmpText("Text_HelpTitle", textCol.transform, "Perlukan Bantuan?", 30, FontStyles.Bold, Color.white, TextAlignmentOptions.Left);
+        AddLayoutHeight(titleTxt.gameObject, 40);
+        TMP_Text subTxt = CreateTmpText("Text_HelpSubtitle", textCol.transform, "Panduan ringkas AR, GPS & carian", 23, FontStyles.Normal, TextMuted, TextAlignmentOptions.Left);
+        AddLayoutHeight(subTxt.gameObject, 32);
 
         TMP_Text chevron = CreateTmpText("Text_Chevron", headerBtnObj.transform, "v", 26, FontStyles.Bold, AccentCyan, TextAlignmentOptions.Center);
         LayoutElement chLe = chevron.gameObject.AddComponent<LayoutElement>();
