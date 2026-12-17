@@ -11,10 +11,20 @@ An Android Augmented Reality (AR) indoor/outdoor campus navigation and directory
 
 ---
 
-## Live Campus Screenshots
-| AR Corridor Navigation | In-App Admin Portal | Arrival & 5-Star Rating |
+## Material 3 UI/UX System (10 Screens)
+<p align="center">
+  <img src="docs/screenshots/ui-flow-main.png" alt="PMJWay Main 6-Screen Flow" width="100%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/ui-flow-extended.png" alt="PMJWay Extended Timetable, Admin Portal & Light Theme" width="100%" />
+</p>
+
+---
+
+## Live App & Campus Screenshots
+| Dark Mode (BM) | Light Mode (EN) | AR Corridor Navigation |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/ar-corridor.jpg" width="240" alt="AR Corridor Navigation" /> | <img src="docs/screenshots/admin-portal.jpg" width="240" alt="Admin Portal" /> | <img src="docs/screenshots/arrival-rating.jpg" width="240" alt="Arrival Rating" /> |
+| <img src="docs/screenshots/home-dark.jpg" width="230" alt="PMJWay Dark Mode" /> | <img src="docs/screenshots/home-light.jpg" width="230" alt="PMJWay Light Mode" /> | <img src="docs/screenshots/ar-corridor.jpg" width="230" alt="AR Corridor Navigation" /> |
 
 ---
 
@@ -28,12 +38,15 @@ An Android Augmented Reality (AR) indoor/outdoor campus navigation and directory
 ---
 
 ## Key Features
-- **1:1 Campus Map & NavMesh A\* Pathfinding:** Politeknik Mersing satellite layout calibrated 1:1 (`1 Unity unit = 1 meter`) with Zone E (*Dewan Mutiara* & *Makmal JTMK*) corridor blockouts and `NavMesh.SamplePosition` floor projection (`SimplePathPreview.cs`).
-- **ARCore 3D Directional Arrows & Stability:** Live Android AR camera feed with world-anchored 3D cyan chevron arrows (`PathArrowSpawner.cs`), real-time tracking monitor (`ARTrackingMonitor.cs`), and in-place `Reset AR` height/route calibration.
-- **Waze-Style Navigation HUD & Voice Guidance (TTS):** Two-panel Main Menu & Navigation flow with turn-by-turn banners, live remaining distance, walking ETA (`~X min`), and native Android Text-to-Speech (`VoiceGuidanceManager.cs`) in Bahasa Melayu and English.
-- **Settings & Bilingual Support:** Persistent `PlayerPrefs` toggles for Voice Guidance (`ON/OFF`), Language (`Bahasa Melayu / English`), AR tips, and version display (`SettingsManager.cs`).
-- **Firebase Multi-Location Directory & In-App Admin Portal:** Live loading and search/category filtering (`FirebaseLocationLoader.cs`), plus Firebase Auth sign-in for adding, editing, toggling `Dibuka/Ditutup` status, and capturing AR coordinates (`FirebaseAdminService.cs`, `AdminPortalController.cs`).
-- **Arrival & UAT Feedback Screen:** 5-star route accuracy rating screen (`ArrivalFeedbackController.cs`) that logs student UAT ratings directly to Firebase (`/feedback`).
+- **Material 3 Dark & Light UI + Micro-Animations:** Built on an `8dp` grid system with `ThemeManager.cs` (Dark Navy `#0B192C` / Light `#F1F5F9`), `UiPanelAnimator.cs` fade/scale transitions, and `UiButtonBounce.cs` tactile feedback.
+- **TAC Onboarding & Android Permissions:** Pre-menu consent screen (`TacConsentController.cs`) built around Shneiderman's 8 Golden Rules with automatic Android runtime Camera & Location (`FineLocation` + `CoarseLocation`) permission callbacks.
+- **1:1 Campus Map, Building Obstacles & NavMesh A\*:** Politeknik Mersing satellite layout calibrated 1:1 (`1 Unity unit = 1 meter`) with invisible `Not Walkable` building blockouts (`CampusObstacleBaker.cs`), **30+ calibrated Ground-Floor destinations**, and `NavMesh.SamplePosition` floor projection (`SimplePathPreview.cs`).
+- **ARCore 3D Runway Arrows & Destination Beacon:** World-anchored 3D cyan chevron arrows with sequential **Runway Wave Pulse** animation and a floating **Amber/Cyan Destination Beacon** (`PathArrowSpawner.cs`), paired with `ARTrackingMonitor.cs` and in-place `Reset AR`.
+- **Smart Search, Abbreviations & Voice Search:** Pill Search Bar with floating live suggestions, campus abbreviation matching (`BK4`, `DK1`, `DM`, `MK`, `PP`, `SR`, `KF`, `HEP`), and native Android `SpeechRecognizer` (`ms-MY` / `en-US`) in `VoiceSearchController.cs`.
+- **Outdoor GPS Alignment & Block Explorer Carousel:** One-tap `GPS` position sync (`GpsOutdoorAnchor.cs`) for outdoor campus areas and a swipeable `Terokai Blok PMJ` carousel (`BlockCarouselController.cs`).
+- **Today's Timetable (`Jadual Hari Ini`) & Navbar:** UUM Student 2.0-inspired offline class schedule (`TimetableController.cs`) with one-tap `Go ->` AR navigation, paired with a floating 3-tab bottom bar (`Home | Timetable | Profile` in `BottomNavBarController.cs`).
+- **Bilingual Support & Voice Guidance (TTS):** Persistent `PlayerPrefs` toggles for Voice Guidance (`ON/OFF`), Language (`Bahasa Melayu / English`), App Theme, and native Android TTS (`VoiceGuidanceManager.cs`, `SettingsManager.cs`).
+- **Firebase Directory, Admin Portal & UAT Rating:** 100+ campus locations (`FirebaseLocationLoader.cs`), Firebase Auth staff Admin Portal for CRUD & live AR coordinate capture (`FirebaseAdminService.cs`, `AdminPortalController.cs`), and 5-star UAT feedback logging to `/feedback` (`ArrivalFeedbackController.cs`).
 
 ---
 
@@ -57,10 +70,15 @@ Assets/_Project/
 │   └── PMJ_ARNavigation.unity   # Android ARCore navigation scene
 ├── Scripts/
 │   ├── Database/       # LocationData.cs, FirebaseLocationLoader.cs, FirebaseAdminService.cs
-│   ├── Navigation/     # StartPointAnchor.cs, SimplePathPreview.cs, PathArrowSpawner.cs, SimpleWalkerCamera.cs, ARTrackingMonitor.cs, VoiceGuidanceManager.cs
-│   └── UI/             # NavigationUIController.cs, SettingsManager.cs, AdminPortalController.cs, ArrivalFeedbackController.cs
+│   ├── Navigation/     # StartPointAnchor.cs, SimplePathPreview.cs, PathArrowSpawner.cs,
+│   │                   # SimpleWalkerCamera.cs, ARTrackingMonitor.cs, VoiceGuidanceManager.cs, GpsOutdoorAnchor.cs
+│   ├── UI/             # NavigationUIController.cs, TacConsentController.cs, VoiceSearchController.cs,
+│   │                   # BlockCarouselController.cs, TimetableController.cs, BottomNavBarController.cs,
+│   │                   # ProfilePanelController.cs, SettingsManager.cs, ThemeManager.cs,
+│   │                   # AdminPortalController.cs, ArrivalFeedbackController.cs, UiPanelAnimator.cs, UiButtonBounce.cs
+│   └── Editor/         # Material 3 UI builders, RoundedUiSpriteUtility.cs, CampusObstacleBaker.cs
 ├── Textures/           # 1:1 satellite reference map
-└── UI/                 # App icon & UI assets
+└── UI/                 # App icon & 9-sliced UI sprites/icons
 ```
 
 ---
