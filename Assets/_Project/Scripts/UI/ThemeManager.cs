@@ -32,6 +32,18 @@ public class ThemeManager : MonoBehaviour
     private static readonly Color DarkAccentCyan = new Color32(0, 229, 255, 255); // #00E5FF
     private static readonly Color LightAccentTeal = new Color32(2, 132, 199, 255);// #0284C7 (high contrast on light bg)
 
+    // Semantic Tokens (shadcn / Material 3 audit)
+    public static readonly Color DarkBorder = new Color32(255, 255, 255, 22);     // ~8.5% white hairline
+    public static readonly Color LightBorder = new Color32(226, 232, 240, 255);   // #E2E8F0 crisp slate
+    public static readonly Color DarkDestructive = new Color32(239, 68, 68, 255); // #EF4444
+    public static readonly Color LightDestructive = new Color32(220, 38, 38, 255);// #DC2626
+    public static readonly Color DarkSuccess = new Color32(16, 185, 129, 255);    // #10B981
+    public static readonly Color LightSuccess = new Color32(5, 150, 105, 255);    // #059669
+
+    public static Color CurrentBorder => UseLightTheme ? LightBorder : DarkBorder;
+    public static Color CurrentDestructive => UseLightTheme ? LightDestructive : DarkDestructive;
+    public static Color CurrentSuccess => UseLightTheme ? LightSuccess : DarkSuccess;
+
     [Header("Settings UI Controls (Optional)")]
     public TMP_Text themeStatusLabel;
     public TMP_Text themeToggleButtonLabel;
@@ -40,6 +52,7 @@ public class ThemeManager : MonoBehaviour
     public List<Image> pageBackgrounds = new List<Image>();
     public List<Image> cardSurfaces = new List<Image>();
     public List<Image> rowSurfaces = new List<Image>();
+    public List<Image> borderImages = new List<Image>();
     public List<TMP_Text> primaryTexts = new List<TMP_Text>();
     public List<TMP_Text> mutedTexts = new List<TMP_Text>();
     public List<TMP_Text> accentTexts = new List<TMP_Text>();
@@ -95,6 +108,7 @@ public class ThemeManager : MonoBehaviour
         SetImageColors(pageBackgrounds, bg);
         SetImageColors(cardSurfaces, card);
         SetImageColors(rowSurfaces, row);
+        SetImageColors(borderImages, light ? LightBorder : DarkBorder);
         SetTextColors(primaryTexts, txtPrimary);
         SetTextColors(mutedTexts, txtMuted);
         SetTextColors(accentTexts, light ? LightAccentTeal : DarkAccentCyan);
