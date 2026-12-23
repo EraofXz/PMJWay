@@ -36,11 +36,20 @@ public class StartPointAnchor : MonoBehaviour
     }
 
     /// <summary>
-    /// Returns a formatted label for UI dropdowns (e.g., "Blok A | Tingkat 1 | Pintu Masuk Utama").
+    /// Returns a clean landmark/room-first label for UI dropdowns (e.g., "Pintu Masuk Utama (Aras Bawah)").
     /// </summary>
     public string GetDisplayLabel()
     {
-        return $"{blockName} | {floorLevel} | {anchorName}";
+        string primary = !string.IsNullOrWhiteSpace(anchorName)
+            ? anchorName.Trim()
+            : (!string.IsNullOrWhiteSpace(blockName) ? blockName.Trim() : gameObject.name);
+
+        if (!string.IsNullOrWhiteSpace(floorLevel))
+        {
+            return $"{primary} ({floorLevel.Trim()})";
+        }
+
+        return primary;
     }
 
     /// <summary>

@@ -200,7 +200,7 @@ public static class DropdownStyleUpgrader
                                 labelTmp.fontSize = 26f;
                                 labelTmp.alignment = TextAlignmentOptions.MidlineLeft;
                                 labelTmp.textWrappingMode = TextWrappingModes.NoWrap;
-                                labelTmp.overflowMode = TextOverflowModes.Ellipsis;
+                                labelTmp.overflowMode = TextOverflowModes.Truncate;
                                 if (theme != null && !theme.primaryTexts.Contains(labelTmp))
                                 {
                                     theme.primaryTexts.Add(labelTmp);
@@ -256,7 +256,7 @@ public static class DropdownStyleUpgrader
             if (dd.captionText != null)
             {
                 Undo.RecordObject(dd.captionText, "Style Dropdown Caption");
-                dd.captionText.overflowMode = TextOverflowModes.Ellipsis;
+                dd.captionText.overflowMode = TextOverflowModes.Truncate;
                 dd.captionText.textWrappingMode = TextWrappingModes.NoWrap;
             }
 

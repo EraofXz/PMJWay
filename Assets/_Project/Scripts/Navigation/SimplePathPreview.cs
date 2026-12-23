@@ -23,8 +23,11 @@ public class SimplePathPreview : MonoBehaviour
     [Tooltip("Lifts the drawn line slightly above the floor so it does not clip into the ground.")]
     public float pathHeightOffset = 0.25f;
 
-    [Tooltip("If enabled, recalculates the path every frame (useful while testing by dragging objects in Scene view).")]
+    [Tooltip("If enabled, recalculates the path periodically while walking or testing.")]
     public bool updateContinuously = true;
+
+    [Tooltip("Seconds between automatic NavMesh recalculations while updateContinuously is enabled (~8-10 Hz saves mobile CPU).")]
+    public float recalculateIntervalSeconds = 0.12f;
 
     [Header("Live Output (Read-Only)")]
     [Tooltip("Total calculated path length in meters (1 Unity unit = 1 meter).")]
@@ -36,6 +39,7 @@ public class SimplePathPreview : MonoBehaviour
 
     private LineRenderer lineRenderer;
     private NavMeshPath navMeshPath;
+    private float nextRecalculateTime;
 
     /// <summary>
     /// Public read-only property so UI scripts can display the distance (e.g., "Baki: 50m").
@@ -70,8 +74,9 @@ public class SimplePathPreview : MonoBehaviour
 
     private void Update()
     {
-        if (updateContinuously)
+        if (updateContinuously && Time.unscaledTime >= nextRecalculateTime)
         {
+            nextRecalculateTime = Time.unscaledTime + Mathf.Max(0.05f, recalculateIntervalSeconds);
             CalculateAndDrawPath();
         }
     }

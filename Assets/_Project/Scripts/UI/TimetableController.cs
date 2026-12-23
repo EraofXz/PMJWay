@@ -89,6 +89,21 @@ public class TimetableController : MonoBehaviour
         "Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"
     };
 
+    // Theme Palette (matches ThemeManager.cs)
+    private static readonly Color DarkBg = new Color32(11, 25, 44, 255);           // #0B192C
+    private static readonly Color DarkCard = new Color32(19, 38, 66, 255);         // #132642
+    private static readonly Color DarkRow = new Color32(27, 50, 82, 255);          // #1B3252
+    private static readonly Color DarkTextPrimary = Color.white;
+    private static readonly Color DarkTextMuted = new Color32(148, 163, 184, 255); // #94A3B8
+    private static readonly Color DarkAccent = new Color32(0, 229, 255, 255);      // #00E5FF
+
+    private static readonly Color LightBg = new Color32(241, 245, 249, 255);       // #F1F5F9
+    private static readonly Color LightCard = Color.white;                         // #FFFFFF
+    private static readonly Color LightRow = new Color32(226, 232, 240, 255);      // #E2E8F0
+    private static readonly Color LightTextPrimary = new Color32(11, 25, 44, 255); // #0B192C
+    private static readonly Color LightTextMuted = new Color32(71, 85, 105, 255);  // #475569
+    private static readonly Color LightAccent = new Color32(2, 132, 199, 255);     // #0284C7
+
     private void Awake()
     {
         if (navigationUI == null)
@@ -103,11 +118,15 @@ public class TimetableController : MonoBehaviour
     {
         SettingsManager.OnLanguageChanged -= HandleLanguageChanged;
         SettingsManager.OnLanguageChanged += HandleLanguageChanged;
+        ThemeManager.OnThemeChanged -= HandleThemeChanged;
+        ThemeManager.OnThemeChanged += HandleThemeChanged;
+        ApplyModalTheme(ThemeManager.UseLightTheme);
     }
 
     private void OnDisable()
     {
         SettingsManager.OnLanguageChanged -= HandleLanguageChanged;
+        ThemeManager.OnThemeChanged -= HandleThemeChanged;
     }
 
     private void Start()
@@ -148,6 +167,7 @@ public class TimetableController : MonoBehaviour
 
         PopulateDayDropdown();
         RefreshSummaryCard();
+        ApplyModalTheme(ThemeManager.UseLightTheme);
     }
 
     public void OpenModal()
@@ -176,6 +196,7 @@ public class TimetableController : MonoBehaviour
         }
 
         RefreshModalList();
+        ApplyModalTheme(ThemeManager.UseLightTheme);
     }
 
     public void CloseModal()
@@ -411,8 +432,8 @@ public class TimetableController : MonoBehaviour
         {
             emptyListText.gameObject.SetActive(entries.Count == 0);
             emptyListText.text = en
-                ? "Your timetable is empty. Add your classes below."
-                : "Jadual masih kosong. Tambah kelas anda di bawah.";
+                ? "Your timetable is empty. Add your classes above."
+                : "Jadual masih kosong. Tambah kelas anda di atas.";
         }
 
         if (entriesContent == null || entryRowTemplate == null)
@@ -467,8 +488,126 @@ public class TimetableController : MonoBehaviour
                 delBtn.onClick.AddListener(() => DeleteEntry(captured.id));
             }
 
+            bool light = ThemeManager.UseLightTheme;
+            StyleTimetableRow(
+                row,
+                light ? LightRow : DarkRow,
+                light ? LightTextPrimary : DarkTextPrimary,
+                light ? LightTextMuted : DarkTextMuted,
+                light ? LightAccent : DarkAccent);
+
             spawnedRows.Add(row);
         }
+    }
+
+    private void HandleThemeChanged(bool isLight)
+    {
+        ApplyModalTheme(isLight);
+    }
+
+    public void ApplyModalTheme(bool light)
+    {
+        if (timetableModalPanel == null) return;
+
+        Color bg = light ? LightBg : DarkBg;
+        Color card = light ? LightCard : DarkCard;
+        Color rowBg = light ? LightRow : DarkRow;
+        Color txtPrimary = light ? LightTextPrimary : DarkTextPrimary;
+        Color txtMuted = light ? LightTextMuted : DarkTextMuted;
+        Color accent = light ? LightAccent : DarkAccent;
+
+        Image modalImg = timetableModalPanel.GetComponent<Image>();
+        if (modalImg != null) modalImg.color = bg;
+
+        if (modalTitleText != null) modalTitleText.color = txtPrimary;
+
+        if (closeModalButton != null)
+        {
+            Image closeImg = closeModalButton.GetComponent<Image>();
+            if (closeImg != null) closeImg.color = rowBg;
+        }
+        if (closeModalButtonText != null) closeModalButtonText.color = txtPrimary;
+
+        Transform formCard = timetableModalPanel.transform.Find("Card_AddClassForm");
+        if (formCard != null)
+        {
+            Image formImg = formCard.GetComponent<Image>();
+            if (formImg != null) formImg.color = card;
+        }
+        if (formHeadingText != null) formHeadingText.color = accent;
+
+        StyleInputField(subjectInput, rowBg, txtPrimary, txtMuted);
+        StyleInputField(codeInput, rowBg, txtPrimary, txtMuted);
+        StyleInputField(startTimeInput, rowBg, txtPrimary, txtMuted);
+        StyleInputField(endTimeInput, rowBg, txtPrimary, txtMuted);
+        StyleInputField(locationInput, rowBg, txtPrimary, txtMuted);
+
+        if (dayDropdown != null)
+        {
+            Image ddImg = dayDropdown.GetComponent<Image>();
+            if (ddImg != null) ddImg.color = rowBg;
+            if (dayDropdown.captionText != null) dayDropdown.captionText.color = txtPrimary;
+            if (dayDropdown.template != null)
+            {
+                Image tplImg = dayDropdown.template.GetComponent<Image>();
+                if (tplImg != null) tplImg.color = card;
+            }
+            if (dayDropdown.itemText != null) dayDropdown.itemText.color = txtPrimary;
+
+            Transform arrow = dayDropdown.transform.Find("Arrow");
+            if (arrow != null)
+            {
+                TMP_Text arrowTxt = arrow.GetComponent<TMP_Text>();
+                if (arrowTxt != null) arrowTxt.color = txtMuted;
+                Image arrowImg = arrow.GetComponent<Image>();
+                if (arrowImg != null) arrowImg.color = txtMuted;
+            }
+        }
+
+        Transform scrollClasses = timetableModalPanel.transform.Find("Scroll_Classes");
+        if (scrollClasses != null)
+        {
+            Image scrollImg = scrollClasses.GetComponent<Image>();
+            if (scrollImg != null) scrollImg.color = card;
+        }
+        if (emptyListText != null) emptyListText.color = txtMuted;
+
+        if (entryRowTemplate != null)
+        {
+            StyleTimetableRow(entryRowTemplate, rowBg, txtPrimary, txtMuted, accent);
+        }
+        for (int i = 0; i < spawnedRows.Count; i++)
+        {
+            if (spawnedRows[i] != null)
+            {
+                StyleTimetableRow(spawnedRows[i], rowBg, txtPrimary, txtMuted, accent);
+            }
+        }
+    }
+
+    private static void StyleInputField(TMP_InputField input, Color rowBg, Color txtPrimary, Color txtMuted)
+    {
+        if (input == null) return;
+        Image bg = input.GetComponent<Image>();
+        if (bg != null) bg.color = rowBg;
+        if (input.textComponent != null) input.textComponent.color = txtPrimary;
+        if (input.placeholder is TMP_Text ph) ph.color = txtMuted;
+    }
+
+    private static void StyleTimetableRow(GameObject row, Color rowBg, Color txtPrimary, Color txtMuted, Color accent)
+    {
+        if (row == null) return;
+        Image bg = row.GetComponent<Image>();
+        if (bg != null) bg.color = rowBg;
+
+        TMP_Text timeTxt = row.transform.Find("Text_Time")?.GetComponent<TMP_Text>();
+        if (timeTxt != null) timeTxt.color = accent;
+
+        TMP_Text titleTxt = row.transform.Find("InfoCol/Text_Subject")?.GetComponent<TMP_Text>();
+        if (titleTxt != null) titleTxt.color = txtPrimary;
+
+        TMP_Text metaTxt = row.transform.Find("InfoCol/Text_Meta")?.GetComponent<TMP_Text>();
+        if (metaTxt != null) metaTxt.color = txtMuted;
     }
 
     private static void SetPlaceholder(TMP_InputField field, string text)

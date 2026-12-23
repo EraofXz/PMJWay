@@ -200,7 +200,7 @@ public static class OnTrackIndicatorCreator
         tmp.color = color;
         tmp.alignment = TextAlignmentOptions.MidlineLeft;
         tmp.textWrappingMode = TextWrappingModes.NoWrap;
-        tmp.overflowMode = TextOverflowModes.Ellipsis;
+        tmp.overflowMode = TextOverflowModes.Truncate;
         tmp.raycastTarget = false;
 
         LayoutElement le = obj.AddComponent<LayoutElement>();
