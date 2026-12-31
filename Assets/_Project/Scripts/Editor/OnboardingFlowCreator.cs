@@ -206,12 +206,22 @@ public static class OnboardingFlowCreator
     {
         GameObject step = CreateStepContainer("Step1_Welcome", parent);
 
-        // Hero Pin with true circular glow & pulse ring + HeroPinAnimator
+        // Responsive VerticalLayoutGroup so Step 1 NEVER overlaps on tall phones, short phones, or tablets!
+        VerticalLayoutGroup svl = step.AddComponent<VerticalLayoutGroup>();
+        svl.padding = new RectOffset(56, 56, 200, 96);
+        svl.spacing = 28f;
+        svl.childAlignment = TextAnchor.MiddleCenter;
+        svl.childControlWidth = true;
+        svl.childControlHeight = true;
+        svl.childForceExpandWidth = true;
+        svl.childForceExpandHeight = false;
+
+        // Top flexible spacer housing Hero Pin
         GameObject heroZone = CreateObj("Hero_PinZone", step.transform);
-        RectTransform hzRt = heroZone.GetComponent<RectTransform>();
-        hzRt.anchorMin = new Vector2(0.5f, 0.65f);
-        hzRt.anchorMax = new Vector2(0.5f, 0.65f);
-        hzRt.sizeDelta = new Vector2(480f, 480f);
+        LayoutElement hzLe = heroZone.AddComponent<LayoutElement>();
+        hzLe.minHeight = 360f;
+        hzLe.preferredHeight = 460f;
+        hzLe.flexibleHeight = 1f;
 
         GameObject halo = CreateObj("Halo", heroZone.transform);
         RectTransform haloRt = halo.GetComponent<RectTransform>();
@@ -266,28 +276,34 @@ public static class OnboardingFlowCreator
         anim.haloImage = haloImg;
         anim.shadowImage = shImg;
 
-        // Title & Subtitle (bold, legible mobile scale)
-        TMP_Text title = CreateText("Text_WelcomeTitle", step.transform, "Selamat Datang ke\nPMJWay", 76f, FontStyles.Bold, TextPrimary, TextAlignmentOptions.Center);
-        RectTransform tRt = title.GetComponent<RectTransform>();
-        tRt.anchorMin = new Vector2(0.06f, 0.37f);
-        tRt.anchorMax = new Vector2(0.94f, 0.50f);
-        tRt.offsetMin = tRt.offsetMax = Vector2.zero;
+        // Title & Subtitle
+        TMP_Text title = CreateText("Text_WelcomeTitle", step.transform, "Selamat Datang ke\nPMJWay", 72f, FontStyles.Bold, TextPrimary, TextAlignmentOptions.Center);
         title.textWrappingMode = TextWrappingModes.Normal;
+        LayoutElement tLe = title.gameObject.AddComponent<LayoutElement>();
+        tLe.minHeight = 156f;
+        tLe.preferredHeight = 180f;
+        tLe.flexibleHeight = 0f;
         ctrl.welcomeTitleText = title;
 
-        TMP_Text sub = CreateText("Text_WelcomeSubtitle", step.transform, "Navigasi AR & jadual kelas Politeknik Mersing dalam satu aplikasi.", 38f, FontStyles.Normal, TextMuted, TextAlignmentOptions.Center);
-        RectTransform sRt = sub.GetComponent<RectTransform>();
-        sRt.anchorMin = new Vector2(0.08f, 0.26f);
-        sRt.anchorMax = new Vector2(0.92f, 0.37f);
-        sRt.offsetMin = sRt.offsetMax = Vector2.zero;
+        TMP_Text sub = CreateText("Text_WelcomeSubtitle", step.transform, "Navigasi AR & jadual kelas Politeknik Mersing dalam satu aplikasi.", 36f, FontStyles.Normal, TextMuted, TextAlignmentOptions.Center);
         sub.textWrappingMode = TextWrappingModes.Normal;
         sub.lineSpacing = 8f;
+        LayoutElement sLe = sub.gameObject.AddComponent<LayoutElement>();
+        sLe.minHeight = 100f;
+        sLe.preferredHeight = 120f;
+        sLe.flexibleHeight = 0f;
         ctrl.welcomeSubtitleText = sub;
 
-        // BM / EN Segmented Toggle (thumb-friendly)
-        GameObject langRow = CreateObj("Toggle_Language", step.transform);
+        // Centered BM / EN Segmented Toggle wrapper
+        GameObject langWrap = CreateObj("Wrap_Language", step.transform);
+        LayoutElement lwLe = langWrap.AddComponent<LayoutElement>();
+        lwLe.minHeight = 112f;
+        lwLe.preferredHeight = 112f;
+        lwLe.flexibleHeight = 0f;
+
+        GameObject langRow = CreateObj("Toggle_Language", langWrap.transform);
         RectTransform lRt = langRow.GetComponent<RectTransform>();
-        lRt.anchorMin = lRt.anchorMax = new Vector2(0.5f, 0.20f);
+        lRt.anchorMin = lRt.anchorMax = new Vector2(0.5f, 0.5f);
         lRt.sizeDelta = new Vector2(440f, 112f);
         Image langBg = langRow.AddComponent<Image>();
         langBg.sprite = pillSprite;
@@ -309,8 +325,12 @@ public static class OnboardingFlowCreator
         ctrl.langEnBg = enImg;
         ctrl.langEnLabel = enLbl;
 
-        // Primary CTA
-        Button nextBtn = CreateBottomCta(step.transform, "Btn_WelcomeNext", "Mula Sekarang", pillSprite, 104f, out TMP_Text nextLbl);
+        // Subtle breathing gap before bottom CTA
+        GameObject gap = CreateObj("Gap_Bottom", step.transform);
+        gap.AddComponent<LayoutElement>().preferredHeight = 20f;
+
+        // Primary CTA (layout-controlled so it never collides!)
+        Button nextBtn = CreateLayoutCta(step.transform, "Btn_WelcomeNext", "Mula Sekarang", pillSprite, out TMP_Text nextLbl);
         ctrl.welcomeNextButton = nextBtn;
         ctrl.welcomeNextButtonText = nextLbl;
 
@@ -321,8 +341,18 @@ public static class OnboardingFlowCreator
     {
         GameObject step = CreateStepContainer("Step2_ClassPicker", parent);
 
-        // Top-right Skip button
+        VerticalLayoutGroup svl = step.AddComponent<VerticalLayoutGroup>();
+        svl.padding = new RectOffset(52, 52, 200, 56);
+        svl.spacing = 22f;
+        svl.childAlignment = TextAnchor.UpperCenter;
+        svl.childControlWidth = true;
+        svl.childControlHeight = true;
+        svl.childForceExpandWidth = true;
+        svl.childForceExpandHeight = false;
+
+        // Top-right Skip button (ignored by VerticalLayoutGroup so it aligns with TopBar_Steps)
         GameObject skipObj = CreateObj("Btn_SkipClass", step.transform);
+        skipObj.AddComponent<LayoutElement>().ignoreLayout = true;
         RectTransform skRt = skipObj.GetComponent<RectTransform>();
         skRt.anchorMin = new Vector2(1f, 1f);
         skRt.anchorMax = new Vector2(1f, 1f);
@@ -339,27 +369,27 @@ public static class OnboardingFlowCreator
         ctrl.skipClassButtonText = skTxt;
 
         // Header
-        TMP_Text title = CreateText("Text_ClassTitle", step.transform, "Pilih Kelas Anda", 66f, FontStyles.Bold, TextPrimary, TextAlignmentOptions.Center);
-        RectTransform tRt = title.GetComponent<RectTransform>();
-        tRt.anchorMin = new Vector2(0.05f, 0.80f);
-        tRt.anchorMax = new Vector2(0.95f, 0.88f);
-        tRt.offsetMin = tRt.offsetMax = Vector2.zero;
+        TMP_Text title = CreateText("Text_ClassTitle", step.transform, "Pilih Kelas Anda", 64f, FontStyles.Bold, TextPrimary, TextAlignmentOptions.Center);
+        LayoutElement tLe = title.gameObject.AddComponent<LayoutElement>();
+        tLe.minHeight = 82f;
+        tLe.preferredHeight = 82f;
+        tLe.flexibleHeight = 0f;
         ctrl.classTitleText = title;
 
         TMP_Text sub = CreateText("Text_ClassSubtitle", step.transform, "Jadual waktu rasmi akan diisi secara automatik.", 34f, FontStyles.Normal, TextMuted, TextAlignmentOptions.Center);
-        RectTransform sRt = sub.GetComponent<RectTransform>();
-        sRt.anchorMin = new Vector2(0.06f, 0.73f);
-        sRt.anchorMax = new Vector2(0.94f, 0.80f);
-        sRt.offsetMin = sRt.offsetMax = Vector2.zero;
         sub.textWrappingMode = TextWrappingModes.Normal;
+        LayoutElement sLe = sub.gameObject.AddComponent<LayoutElement>();
+        sLe.minHeight = 60f;
+        sLe.preferredHeight = 76f;
+        sLe.flexibleHeight = 0f;
         ctrl.classSubtitleText = sub;
 
-        // Scrollable 22-class chip groups
+        // Scrollable 22-class chip groups (takes all remaining vertical room!)
         GameObject scrollObj = CreateObj("Scroll_Classes", step.transform);
-        RectTransform scRt = scrollObj.GetComponent<RectTransform>();
-        scRt.anchorMin = new Vector2(0.05f, 0.255f);
-        scRt.anchorMax = new Vector2(0.95f, 0.72f);
-        scRt.offsetMin = scRt.offsetMax = Vector2.zero;
+        LayoutElement scLe = scrollObj.AddComponent<LayoutElement>();
+        scLe.minHeight = 260f;
+        scLe.preferredHeight = 0f;
+        scLe.flexibleHeight = 1f;
         Image scBg = scrollObj.AddComponent<Image>();
         scBg.color = new Color(0f, 0f, 0f, 0f);
         ScrollRect sr = scrollObj.AddComponent<ScrollRect>();
@@ -452,12 +482,12 @@ public static class OnboardingFlowCreator
             }
         }
 
-        // Status pill above CTA
+        // Status pill above CTA (strict fixed height)
         GameObject statusPill = CreateObj("Pill_ClassStatus", step.transform);
-        RectTransform spRt = statusPill.GetComponent<RectTransform>();
-        spRt.anchorMin = new Vector2(0.05f, 0.185f);
-        spRt.anchorMax = new Vector2(0.95f, 0.242f);
-        spRt.offsetMin = spRt.offsetMax = Vector2.zero;
+        LayoutElement spLe = statusPill.AddComponent<LayoutElement>();
+        spLe.minHeight = 76f;
+        spLe.preferredHeight = 76f;
+        spLe.flexibleHeight = 0f;
         Image spBg = statusPill.AddComponent<Image>();
         spBg.sprite = chipSprite;
         spBg.type = Image.Type.Sliced;
@@ -469,16 +499,16 @@ public static class OnboardingFlowCreator
         ctrl.classStatusText = spTxt;
 
         // Primary CTA
-        Button saveBtn = CreateBottomCta(step.transform, "Btn_SaveClass", "Simpan & Teruskan", pillSprite, 136f, out TMP_Text saveLbl);
+        Button saveBtn = CreateLayoutCta(step.transform, "Btn_SaveClass", "Simpan & Teruskan", pillSprite, out TMP_Text saveLbl);
         ctrl.saveClassButton = saveBtn;
         ctrl.saveClassButtonText = saveLbl;
 
         // Hint below CTA
         TMP_Text hint = CreateText("Text_ClassHint", step.transform, "Boleh tukar bila-bila masa di tab Jadual / Profil", 28f, FontStyles.Normal, TextMuted, TextAlignmentOptions.Center);
-        RectTransform hRt = hint.GetComponent<RectTransform>();
-        hRt.anchorMin = new Vector2(0.05f, 0.025f);
-        hRt.anchorMax = new Vector2(0.95f, 0.062f);
-        hRt.offsetMin = hRt.offsetMax = Vector2.zero;
+        LayoutElement hLe = hint.gameObject.AddComponent<LayoutElement>();
+        hLe.minHeight = 44f;
+        hLe.preferredHeight = 44f;
+        hLe.flexibleHeight = 0f;
         ctrl.classHintText = hint;
 
         return step;
@@ -488,27 +518,36 @@ public static class OnboardingFlowCreator
     {
         GameObject step = CreateStepContainer("Step3_Permissions", parent);
 
-        TMP_Text title = CreateText("Text_PermTitle", step.transform, "Sedia untuk Navigasi", 66f, FontStyles.Bold, TextPrimary, TextAlignmentOptions.Center);
-        RectTransform tRt = title.GetComponent<RectTransform>();
-        tRt.anchorMin = new Vector2(0.05f, 0.79f);
-        tRt.anchorMax = new Vector2(0.95f, 0.87f);
-        tRt.offsetMin = tRt.offsetMax = Vector2.zero;
+        VerticalLayoutGroup svl = step.AddComponent<VerticalLayoutGroup>();
+        svl.padding = new RectOffset(52, 52, 200, 96);
+        svl.spacing = 26f;
+        svl.childAlignment = TextAnchor.UpperCenter;
+        svl.childControlWidth = true;
+        svl.childControlHeight = true;
+        svl.childForceExpandWidth = true;
+        svl.childForceExpandHeight = false;
+
+        TMP_Text title = CreateText("Text_PermTitle", step.transform, "Sedia untuk Navigasi", 64f, FontStyles.Bold, TextPrimary, TextAlignmentOptions.Center);
+        LayoutElement tLe = title.gameObject.AddComponent<LayoutElement>();
+        tLe.minHeight = 82f;
+        tLe.preferredHeight = 82f;
+        tLe.flexibleHeight = 0f;
         ctrl.permTitleText = title;
 
         TMP_Text sub = CreateText("Text_PermSubtitle", step.transform, "Benarkan akses asas supaya AR & carian suara lancar.", 34f, FontStyles.Normal, TextMuted, TextAlignmentOptions.Center);
-        RectTransform sRt = sub.GetComponent<RectTransform>();
-        sRt.anchorMin = new Vector2(0.06f, 0.71f);
-        sRt.anchorMax = new Vector2(0.94f, 0.79f);
-        sRt.offsetMin = sRt.offsetMax = Vector2.zero;
         sub.textWrappingMode = TextWrappingModes.Normal;
+        LayoutElement sLe = sub.gameObject.AddComponent<LayoutElement>();
+        sLe.minHeight = 76f;
+        sLe.preferredHeight = 88f;
+        sLe.flexibleHeight = 0f;
         ctrl.permSubtitleText = sub;
 
-        // 3 Permission Rows Card
+        // 3 Permission Rows Card (flexibly fills available vertical room!)
         GameObject card = CreateObj("Card_Permissions", step.transform);
-        RectTransform cRt = card.GetComponent<RectTransform>();
-        cRt.anchorMin = new Vector2(0.05f, 0.33f);
-        cRt.anchorMax = new Vector2(0.95f, 0.69f);
-        cRt.offsetMin = cRt.offsetMax = Vector2.zero;
+        LayoutElement cLe = card.AddComponent<LayoutElement>();
+        cLe.minHeight = 420f;
+        cLe.preferredHeight = 560f;
+        cLe.flexibleHeight = 1f;
         Image cBg = card.AddComponent<Image>();
         cBg.sprite = cardSprite;
         cBg.type = Image.Type.Sliced;
@@ -539,10 +578,10 @@ public static class OnboardingFlowCreator
 
         // T&C Toggle Row
         GameObject agreeRow = CreateObj("Row_TacAgree", step.transform);
-        RectTransform aRt = agreeRow.GetComponent<RectTransform>();
-        aRt.anchorMin = new Vector2(0.06f, 0.23f);
-        aRt.anchorMax = new Vector2(0.94f, 0.31f);
-        aRt.offsetMin = aRt.offsetMax = Vector2.zero;
+        LayoutElement arLe = agreeRow.AddComponent<LayoutElement>();
+        arLe.minHeight = 96f;
+        arLe.preferredHeight = 104f;
+        arLe.flexibleHeight = 0f;
         HorizontalLayoutGroup ahl = agreeRow.AddComponent<HorizontalLayoutGroup>();
         ahl.spacing = 20f;
         ahl.childAlignment = TextAnchor.MiddleLeft;
@@ -581,23 +620,23 @@ public static class OnboardingFlowCreator
         TMP_Text agreeTxt = CreateText("Text_Agree", agreeRow.transform, "Saya bersetuju dengan Terma & Dasar Privasi PMJWay.", 32f, FontStyles.Normal, TextPrimary, TextAlignmentOptions.MidlineLeft);
         agreeTxt.textWrappingMode = TextWrappingModes.Normal;
         RectTransform agTxtRt = agreeTxt.GetComponent<RectTransform>();
-        agTxtRt.sizeDelta = new Vector2(820f, 108f);
+        agTxtRt.sizeDelta = new Vector2(820f, 100f);
         LayoutElement agTxtLe = agreeTxt.gameObject.AddComponent<LayoutElement>();
         agTxtLe.preferredWidth = 820f;
-        agTxtLe.preferredHeight = 108f;
+        agTxtLe.preferredHeight = 100f;
         agTxtLe.flexibleWidth = 1f;
         ctrl.tacAgreeLabel = agreeTxt;
 
         // Status text
         TMP_Text status = CreateText("Text_PermStatus", step.transform, "Semua sedia! Tekan butang di bawah untuk mula.", 30f, FontStyles.Bold, AccentGreen, TextAlignmentOptions.Center);
-        RectTransform stRt = status.GetComponent<RectTransform>();
-        stRt.anchorMin = new Vector2(0.06f, 0.17f);
-        stRt.anchorMax = new Vector2(0.94f, 0.225f);
-        stRt.offsetMin = stRt.offsetMax = Vector2.zero;
+        LayoutElement stLe = status.gameObject.AddComponent<LayoutElement>();
+        stLe.minHeight = 48f;
+        stLe.preferredHeight = 52f;
+        stLe.flexibleHeight = 0f;
         ctrl.permStatusText = status;
 
         // Primary CTA
-        Button finishBtn = CreateBottomCta(step.transform, "Btn_Finish", "Masuk ke PMJWay", pillSprite, 104f, out TMP_Text finishLbl);
+        Button finishBtn = CreateLayoutCta(step.transform, "Btn_Finish", "Masuk ke PMJWay", pillSprite, out TMP_Text finishLbl);
         ctrl.finishButton = finishBtn;
         ctrl.finishButtonText = finishLbl;
 
@@ -939,15 +978,13 @@ public static class OnboardingFlowCreator
         splash.SetActive(false);
     }
 
-    private static Button CreateBottomCta(Transform parent, string name, string label, Sprite pillSprite, float bottomOffset, out TMP_Text lblOut)
+    private static Button CreateLayoutCta(Transform parent, string name, string label, Sprite pillSprite, out TMP_Text lblOut)
     {
         GameObject btnObj = CreateObj(name, parent);
-        RectTransform rt = btnObj.GetComponent<RectTransform>();
-        rt.anchorMin = new Vector2(0.05f, 0f);
-        rt.anchorMax = new Vector2(0.95f, 0f);
-        rt.pivot = new Vector2(0.5f, 0f);
-        rt.anchoredPosition = new Vector2(0f, bottomOffset);
-        rt.sizeDelta = new Vector2(0f, 132f);
+        LayoutElement le = btnObj.AddComponent<LayoutElement>();
+        le.minHeight = 124f;
+        le.preferredHeight = 132f;
+        le.flexibleHeight = 0f;
 
         Image img = btnObj.AddComponent<Image>();
         img.sprite = pillSprite;

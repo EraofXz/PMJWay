@@ -26,6 +26,8 @@ public static class MobileFrameRateBootstrap
     public static void ApplyHighRefreshRate()
     {
 #if UNITY_ANDROID || UNITY_IOS
+        // Lock Portrait so tablets (e.g. Honor Tab) never squash mobile UI into landscape
+        Screen.orientation = ScreenOrientation.Portrait;
         QualitySettings.vSyncCount = 0;
 
         int nativeHz = 60;
