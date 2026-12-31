@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.XR.ARFoundation;
 
 /// <summary>
 /// One-click idempotent Editor builder for PMJWay's 3-screen First-Launch Onboarding Flow
@@ -83,6 +84,25 @@ public static class OnboardingFlowCreator
         ctrl.settingsManager = Object.FindAnyObjectByType<SettingsManager>(FindObjectsInactive.Include);
         ctrl.timetableService = Object.FindAnyObjectByType<FirebaseTimetableService>(FindObjectsInactive.Include);
         ctrl.timetableController = Object.FindAnyObjectByType<TimetableController>(FindObjectsInactive.Include);
+
+        // Defer ARSession & ARCameraManager startup so Android Camera permission popup NEVER interrupts
+        // the Compass Snap Intro Splash — OnboardingFlowController enables them cleanly after Step 3/3 (or immediately for returning users).
+        ARSession arSession = Object.FindAnyObjectByType<ARSession>(FindObjectsInactive.Include);
+        if (arSession != null)
+        {
+            Undo.RecordObject(arSession, "Defer ARSession until Onboarding finishes");
+            arSession.enabled = false;
+            EditorUtility.SetDirty(arSession);
+            ctrl.arSession = arSession;
+        }
+        ARCameraManager arCam = Object.FindAnyObjectByType<ARCameraManager>(FindObjectsInactive.Include);
+        if (arCam != null)
+        {
+            Undo.RecordObject(arCam, "Defer ARCameraManager until Onboarding finishes");
+            arCam.enabled = false;
+            EditorUtility.SetDirty(arCam);
+            ctrl.arCameraManager = arCam;
+        }
 
         // Top Step Bar (step badge + 3 dots + top-right Skip button)
         BuildTopBar(root.transform, pillSprite, ctrl);

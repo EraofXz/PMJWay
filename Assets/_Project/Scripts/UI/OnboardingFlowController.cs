@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.XR.ARFoundation;
 #if UNITY_ANDROID
 using UnityEngine.Android;
 #endif
@@ -46,6 +47,8 @@ public class OnboardingFlowController : MonoBehaviour
     public SettingsManager settingsManager;
     public FirebaseTimetableService timetableService;
     public TimetableController timetableController;
+    public ARSession arSession;
+    public ARCameraManager arCameraManager;
 
     [Header("Profile Shortcut (Optional)")]
     public TMP_Text profileClassValueText;
@@ -124,6 +127,8 @@ public class OnboardingFlowController : MonoBehaviour
         if (settingsManager == null) settingsManager = FindAnyObjectByType<SettingsManager>(FindObjectsInactive.Include);
         if (timetableService == null) timetableService = FindAnyObjectByType<FirebaseTimetableService>(FindObjectsInactive.Include);
         if (timetableController == null) timetableController = FindAnyObjectByType<TimetableController>(FindObjectsInactive.Include);
+        if (arSession == null) arSession = FindAnyObjectByType<ARSession>(FindObjectsInactive.Include);
+        if (arCameraManager == null) arCameraManager = FindAnyObjectByType<ARCameraManager>(FindObjectsInactive.Include);
 
         selectedClassCode = FirebaseTimetableService.GetSavedClassCode();
         CacheStepArrays();
@@ -173,12 +178,25 @@ public class OnboardingFlowController : MonoBehaviour
 
         if (!onboardingDone)
         {
+            SetArComponentsEnabled(false);
             StartOnboardingFlow();
         }
-        else if (onboardingPanel != null)
+        else
         {
-            onboardingPanel.SetActive(false);
+            if (onboardingPanel != null) onboardingPanel.SetActive(false);
+            // Keep AR paused on Main Menu for native 60-120 FPS scrolling; NavigationUIController enables AR on StartNavigation().
+            SetArComponentsEnabled(false);
         }
+    }
+
+    private void SetArComponentsEnabled(bool enabled)
+    {
+        if (arSession != null)
+        {
+            arSession.matchFrameRateRequested = false;
+            arSession.enabled = enabled;
+        }
+        if (arCameraManager != null) arCameraManager.enabled = enabled;
     }
 
     private void WireListeners()
@@ -518,6 +536,11 @@ public class OnboardingFlowController : MonoBehaviour
         if (onboardingPanel != null) onboardingPanel.SetActive(false);
         if (legacyTacPanel != null) legacyTacPanel.SetActive(false);
         if (mainMenuPanel != null) mainMenuPanel.SetActive(true);
+
+        // Keep AR paused while browsing Main Menu so scrolling stays 60-120 FPS;
+        // NavigationUIController turns AR on automatically when the user taps Start Navigation.
+        SetArComponentsEnabled(false);
+        MobileFrameRateBootstrap.ApplyHighRefreshRate();
 
         if (timetableController != null)
         {

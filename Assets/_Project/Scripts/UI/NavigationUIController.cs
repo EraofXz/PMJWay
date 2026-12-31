@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.XR.ARFoundation;
 
 /// <summary>
 /// Connects the PMJWay UI (Start Point dropdown, Destination dropdown, search/category directory
@@ -95,6 +96,8 @@ public class NavigationUIController : MonoBehaviour
     private Transform runtimeDestinationsParent;
     private Transform runtimeStartAnchorsParent;
     private bool hasBuiltRuntimeStartAnchors;
+    private ARSession cachedArSession;
+    private ARCameraManager cachedArCameraManager;
 
     private void OnEnable()
     {
@@ -1228,6 +1231,8 @@ public class NavigationUIController : MonoBehaviour
 
     private void BeginActiveNavigation()
     {
+        SetArCameraActive(true);
+
         if (mainMenuPanel != null)
         {
             mainMenuPanel.SetActive(false);
@@ -1251,6 +1256,7 @@ public class NavigationUIController : MonoBehaviour
 
     /// <summary>
     /// Button hook to stop navigation: disables live HUD updates and returns to the Main Menu panel.
+    /// Also pauses ARSession/ARCameraManager so UI scrolling runs at full native 60-120 FPS with lower battery drain.
     /// </summary>
     public void StopNavigation()
     {
@@ -1258,6 +1264,8 @@ public class NavigationUIController : MonoBehaviour
         hasAnnouncedArrival = false;
         lastVoiceTurnBucket = string.Empty;
         startedFromOutdoorGps = false;
+
+        SetArCameraActive(false);
 
         if (voiceGuidance != null)
         {
@@ -1278,6 +1286,25 @@ public class NavigationUIController : MonoBehaviour
         {
             mainMenuPanel.SetActive(true);
         }
+    }
+
+    private void SetArCameraActive(bool active)
+    {
+        if (cachedArSession == null) cachedArSession = FindAnyObjectByType<ARSession>(FindObjectsInactive.Include);
+        if (cachedArCameraManager == null) cachedArCameraManager = FindAnyObjectByType<ARCameraManager>(FindObjectsInactive.Include);
+
+        if (cachedArSession != null)
+        {
+            cachedArSession.matchFrameRateRequested = false;
+            cachedArSession.enabled = active;
+        }
+
+        if (cachedArCameraManager != null)
+        {
+            cachedArCameraManager.enabled = active;
+        }
+
+        MobileFrameRateBootstrap.ApplyHighRefreshRate();
     }
 
     /// <summary>

@@ -129,7 +129,8 @@ public class IntroSplashController : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < animTotalDuration)
         {
-            elapsed += Time.unscaledDeltaTime;
+            // Clamp dt so OS dialogs or frame hiccups never skip the Compass Snap animation
+            elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
 
             // 1. Compass Ring: 0.00s -> 1.00s (spin +210 -> 0 deg clockwise-looking in Unity Z, settle subtle alpha)
             if (compassRingRect != null && compassRingGroup != null)
@@ -231,7 +232,7 @@ public class IntroSplashController : MonoBehaviour
         float hold = 0f;
         while (hold < holdDuration)
         {
-            hold += Time.unscaledDeltaTime;
+            hold += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             yield return null;
         }
 
@@ -260,7 +261,7 @@ public class IntroSplashController : MonoBehaviour
             float t = 0f;
             while (t < duration)
             {
-                t += Time.unscaledDeltaTime;
+                t += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
                 float u = Mathf.Clamp01(t / Mathf.Max(0.01f, duration));
                 rootCanvasGroup.alpha = Mathf.Lerp(startAlpha, 0f, EaseOutCubic(u));
                 yield return null;
