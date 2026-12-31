@@ -40,9 +40,18 @@ public class FirebaseLocationLoader : MonoBehaviour
         StartCoroutine(FetchLocationRoutine());
     }
 
+    private const string PrefLocationsCacheKey = "PMJWay_LocationsCache_v1";
+    private const string PrefLocationsCacheTimeKey = "PMJWay_LocationsCacheTime_v1";
+
+    /// <summary>
+    /// True when locations were restored from local offline cache due to network issues.
+    /// </summary>
+    public bool IsUsingOfflineCache { get; private set; }
+
     /// <summary>
     /// Downloads JSON from Firebase Realtime Database and parses it into LoadedLocations.
-    /// Supports both single-object JSON and multi-location dictionary/array JSON.
+    /// Automatically caches successful responses locally and falls back to offline cache
+    /// when campus Wi-Fi or mobile data is unavailable.
     /// </summary>
     public IEnumerator FetchLocationRoutine()
     {
@@ -51,34 +60,51 @@ public class FirebaseLocationLoader : MonoBehaviour
 
         using (UnityWebRequest request = UnityWebRequest.Get(url))
         {
+            request.timeout = 8;
             yield return request.SendWebRequest();
 
             if (request.result != UnityWebRequest.Result.Success)
             {
-                Debug.LogError($"[PMJWay Firebase] Error: {request.error}");
+                Debug.LogWarning($"[PMJWay Firebase] Network error: {request.error}. Trying offline cache...");
+                if (TryLoadFromOfflineCache())
+                {
+                    yield break;
+                }
+
                 if (locationInfoText != null)
                 {
-                    locationInfoText.text = "Gagal muat turun data Firebase.";
+                    locationInfoText.text = SettingsManager.UseEnglish
+                        ? "Offline and no cached campus data available."
+                        : "Tiada internet & tiada data cache lokasi.";
                 }
                 yield break;
             }
 
             string json = request.downloadHandler.text;
-            Debug.Log($"[PMJWay Firebase] Raw JSON: {json}");
+            Debug.Log($"[PMJWay Firebase] Raw JSON length: {json?.Length ?? 0}");
 
             if (string.IsNullOrWhiteSpace(json) || json.Trim() == "null")
             {
                 Debug.LogWarning("[PMJWay Firebase] Data kosong (null).");
                 LoadedLocations = new List<LocationData>();
                 loadedLocation = null;
+                IsUsingOfflineCache = false;
                 OnLocationsLoaded?.Invoke(LoadedLocations);
                 yield break;
             }
 
+            IsUsingOfflineCache = false;
             LoadedLocations = ParseLocationsFromJson(json);
             loadedLocation = LoadedLocations.Count > 0 ? LoadedLocations[0] : null;
 
-            Debug.Log($"[PMJWay Firebase] Loaded {LoadedLocations.Count} location(s).");
+            if (LoadedLocations.Count > 0)
+            {
+                PlayerPrefs.SetString(PrefLocationsCacheKey, json);
+                PlayerPrefs.SetString(PrefLocationsCacheTimeKey, DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
+                PlayerPrefs.Save();
+            }
+
+            Debug.Log($"[PMJWay Firebase] Loaded {LoadedLocations.Count} location(s) & cached offline.");
 
             if (loadedLocation != null && locationInfoText != null)
             {
@@ -98,6 +124,38 @@ public class FirebaseLocationLoader : MonoBehaviour
 
             OnLocationsLoaded?.Invoke(LoadedLocations);
         }
+    }
+
+    private bool TryLoadFromOfflineCache()
+    {
+        string cachedJson = PlayerPrefs.GetString(PrefLocationsCacheKey, string.Empty);
+        if (string.IsNullOrWhiteSpace(cachedJson))
+        {
+            return false;
+        }
+
+        List<LocationData> parsed = ParseLocationsFromJson(cachedJson);
+        if (parsed == null || parsed.Count == 0)
+        {
+            return false;
+        }
+
+        LoadedLocations = parsed;
+        loadedLocation = parsed[0];
+        IsUsingOfflineCache = true;
+
+        string cachedTime = PlayerPrefs.GetString(PrefLocationsCacheTimeKey, string.Empty);
+        Debug.Log($"[PMJWay Firebase] Loaded {parsed.Count} location(s) from offline cache ({cachedTime}).");
+
+        if (locationInfoText != null)
+        {
+            locationInfoText.text = SettingsManager.UseEnglish
+                ? $"Offline mode: {parsed.Count} cached locations ({cachedTime})"
+                : $"Mod luar talian: {parsed.Count} lokasi cache ({cachedTime})";
+        }
+
+        OnLocationsLoaded?.Invoke(LoadedLocations);
+        return true;
     }
 
     /// <summary>

@@ -528,6 +528,38 @@ public class TimetableController : MonoBehaviour
         }
         if (closeModalButtonText != null) closeModalButtonText.color = txtPrimary;
 
+        Transform classSyncRow = timetableModalPanel.transform.Find("Row_ClassSync");
+        if (classSyncRow != null)
+        {
+            Image syncBg = classSyncRow.GetComponent<Image>();
+            if (syncBg != null) syncBg.color = card;
+
+            Transform syncBorder = classSyncRow.Find("Border");
+            if (syncBorder != null)
+            {
+                Image borderImg = syncBorder.GetComponent<Image>();
+                if (borderImg != null)
+                {
+                    borderImg.color = light
+                        ? new Color32(15, 23, 42, 22)
+                        : new Color32(255, 255, 255, 24);
+                }
+            }
+
+            TMP_Dropdown classDd = classSyncRow.Find("Dropdown_ClassCode")?.GetComponent<TMP_Dropdown>();
+            if (classDd != null)
+            {
+                StyleDropdown(classDd, rowBg, card, txtPrimary, txtMuted);
+            }
+
+            TMP_Text syncStatus = classSyncRow.Find("Text_SyncStatus")?.GetComponent<TMP_Text>();
+            if (syncStatus != null &&
+                (syncStatus.text.StartsWith("Tekan Auto-Fill") || syncStatus.text.StartsWith("Tap Auto-Fill") || syncStatus.text.StartsWith("Pilih kelas")))
+            {
+                syncStatus.color = txtMuted;
+            }
+        }
+
         Transform formCard = timetableModalPanel.transform.Find("Card_AddClassForm");
         if (formCard != null)
         {
@@ -544,24 +576,7 @@ public class TimetableController : MonoBehaviour
 
         if (dayDropdown != null)
         {
-            Image ddImg = dayDropdown.GetComponent<Image>();
-            if (ddImg != null) ddImg.color = rowBg;
-            if (dayDropdown.captionText != null) dayDropdown.captionText.color = txtPrimary;
-            if (dayDropdown.template != null)
-            {
-                Image tplImg = dayDropdown.template.GetComponent<Image>();
-                if (tplImg != null) tplImg.color = card;
-            }
-            if (dayDropdown.itemText != null) dayDropdown.itemText.color = txtPrimary;
-
-            Transform arrow = dayDropdown.transform.Find("Arrow");
-            if (arrow != null)
-            {
-                TMP_Text arrowTxt = arrow.GetComponent<TMP_Text>();
-                if (arrowTxt != null) arrowTxt.color = txtMuted;
-                Image arrowImg = arrow.GetComponent<Image>();
-                if (arrowImg != null) arrowImg.color = txtMuted;
-            }
+            StyleDropdown(dayDropdown, rowBg, card, txtPrimary, txtMuted);
         }
 
         Transform scrollClasses = timetableModalPanel.transform.Find("Scroll_Classes");
@@ -582,6 +597,29 @@ public class TimetableController : MonoBehaviour
             {
                 StyleTimetableRow(spawnedRows[i], rowBg, txtPrimary, txtMuted, accent);
             }
+        }
+    }
+
+    private static void StyleDropdown(TMP_Dropdown dd, Color rowBg, Color card, Color txtPrimary, Color txtMuted)
+    {
+        if (dd == null) return;
+        Image ddImg = dd.GetComponent<Image>();
+        if (ddImg != null) ddImg.color = rowBg;
+        if (dd.captionText != null) dd.captionText.color = txtPrimary;
+        if (dd.template != null)
+        {
+            Image tplImg = dd.template.GetComponent<Image>();
+            if (tplImg != null) tplImg.color = card;
+        }
+        if (dd.itemText != null) dd.itemText.color = txtPrimary;
+
+        Transform arrow = dd.transform.Find("Arrow");
+        if (arrow != null)
+        {
+            TMP_Text arrowTxt = arrow.GetComponent<TMP_Text>();
+            if (arrowTxt != null) arrowTxt.color = txtMuted;
+            Image arrowImg = arrow.GetComponent<Image>();
+            if (arrowImg != null) arrowImg.color = txtMuted;
         }
     }
 
@@ -680,6 +718,38 @@ public class TimetableController : MonoBehaviour
                 locationName = "Bilik Kuliah 4"
             });
             SaveTimetable();
+        }
+    }
+
+    /// <summary>
+    /// Replaces or appends timetable entries imported from Firebase class timetable sync
+    /// (e.g. DIT5C), persists locally, and refreshes both the Home card and modal list.
+    /// </summary>
+    public void ImportEntriesFromCloud(List<TimetableEntry> cloudEntries, bool replaceExisting = true)
+    {
+        if (cloudEntries == null || cloudEntries.Count == 0) return;
+
+        if (replaceExisting)
+        {
+            entries.Clear();
+        }
+
+        for (int i = 0; i < cloudEntries.Count; i++)
+        {
+            TimetableEntry item = cloudEntries[i];
+            if (item == null || string.IsNullOrWhiteSpace(item.subjectName)) continue;
+            if (string.IsNullOrWhiteSpace(item.id))
+            {
+                item.id = Guid.NewGuid().ToString("N");
+            }
+            entries.Add(item);
+        }
+
+        SaveTimetable();
+        RefreshSummaryCard();
+        if (timetableModalPanel != null && timetableModalPanel.activeSelf)
+        {
+            RefreshModalList();
         }
     }
 

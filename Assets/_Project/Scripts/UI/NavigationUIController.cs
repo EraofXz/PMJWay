@@ -93,6 +93,8 @@ public class NavigationUIController : MonoBehaviour
     private string lastVoiceTurnBucket = string.Empty;
     private bool startedFromOutdoorGps;
     private Transform runtimeDestinationsParent;
+    private Transform runtimeStartAnchorsParent;
+    private bool hasBuiltRuntimeStartAnchors;
 
     private void OnEnable()
     {
@@ -378,16 +380,74 @@ public class NavigationUIController : MonoBehaviour
     {
         if (startPointDropdown == null) return;
 
-        startPointDropdown.ClearOptions();
-        List<string> labels = new List<string>();
+        string previousLabel = (startPointDropdown.options.Count > 0 && startPointDropdown.value >= 0 && startPointDropdown.value < startPointDropdown.options.Count)
+            ? startPointDropdown.options[startPointDropdown.value].text
+            : string.Empty;
 
-        foreach (StartPointAnchor anchor in startAnchors)
+        startPointDropdown.onValueChanged.RemoveListener(HandleStartPointDropdownChanged);
+        startPointDropdown.ClearOptions();
+        List<string> labels = new List<string>(startAnchors.Count);
+
+        int restoredIndex = 0;
+        for (int i = 0; i < startAnchors.Count; i++)
         {
-            labels.Add(anchor != null ? anchor.GetDisplayLabel() : "Unknown Anchor");
+            StartPointAnchor anchor = startAnchors[i];
+            string label = anchor != null ? anchor.GetDisplayLabel() : "Unknown Anchor";
+            labels.Add(label);
+            if (!string.IsNullOrEmpty(previousLabel) && string.Equals(label, previousLabel, StringComparison.OrdinalIgnoreCase))
+            {
+                restoredIndex = i;
+            }
         }
 
         startPointDropdown.AddOptions(labels);
-        startPointDropdown.onValueChanged.AddListener(_ => ApplySelection());
+        startPointDropdown.SetValueWithoutNotify(Mathf.Clamp(restoredIndex, 0, Mathf.Max(0, labels.Count - 1)));
+        startPointDropdown.RefreshShownValue();
+
+        // Give the start-point popover comfortable scroll height for 100+ campus rooms
+        if (startPointDropdown.template != null)
+        {
+            Vector2 sz = startPointDropdown.template.sizeDelta;
+            if (sz.y < 460f)
+            {
+                startPointDropdown.template.sizeDelta = new Vector2(sz.x, 460f);
+            }
+        }
+
+        startPointDropdown.onValueChanged.AddListener(HandleStartPointDropdownChanged);
+    }
+
+    private void HandleStartPointDropdownChanged(int _)
+    {
+        if (isNavigating)
+        {
+            ApplySelection();
+        }
+    }
+
+    /// <summary>
+    /// Selects a Start Point by room/landmark name (e.g. "TEC 3" or "Pintu Masuk Utama").
+    /// </summary>
+    public bool SetStartPointByName(string locationName)
+    {
+        if (string.IsNullOrWhiteSpace(locationName) || startPointDropdown == null) return false;
+        string target = locationName.Trim();
+
+        for (int i = 0; i < startAnchors.Count; i++)
+        {
+            StartPointAnchor anchor = startAnchors[i];
+            if (anchor == null) continue;
+            if (string.Equals(anchor.anchorName, target, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(anchor.GetDisplayLabel(), target, StringComparison.OrdinalIgnoreCase)
+                || anchor.anchorName.IndexOf(target, StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                startPointDropdown.SetValueWithoutNotify(i);
+                startPointDropdown.RefreshShownValue();
+                if (isNavigating) ApplySelection();
+                return true;
+            }
+        }
+        return false;
     }
 
     private void SetupDestinationDropdown()
@@ -437,7 +497,86 @@ public class NavigationUIController : MonoBehaviour
     private void HandleLocationsLoaded(List<LocationData> loadedLocations)
     {
         SyncFirebaseLocationsIntoDestinations(loadedLocations);
+        SyncFirebaseLocationsIntoStartAnchors(loadedLocations);
+        SetupStartDropdown();
         RefreshFilteredDestinations(applyRouteIfNavigating: isNavigating);
+    }
+
+    /// <summary>
+    /// Allows users to start navigation from ANY campus room or facility (e.g. TEC 3 -> Bilik Kuliah 10),
+    /// keeping manually placed main entrance landmarks at the top of the Start Point dropdown.
+    /// </summary>
+    private void SyncFirebaseLocationsIntoStartAnchors(List<LocationData> loadedLocations)
+    {
+        if (loadedLocations == null || loadedLocations.Count == 0) return;
+
+        if (runtimeStartAnchorsParent == null)
+        {
+            GameObject container = new GameObject("Runtime_FirebaseStartAnchors");
+            runtimeStartAnchorsParent = container.transform;
+        }
+
+        Vector3 fallbackPos = (startAnchors.Count > 0 && startAnchors[0] != null)
+            ? startAnchors[0].AnchorTransform.position
+            : Vector3.zero;
+
+        // Sort room start points alphabetically so students can find e.g. "Bilik Kuliah 10" or "TEC 3" fast
+        List<LocationData> sorted = new List<LocationData>(loadedLocations);
+        sorted.Sort((a, b) => string.Compare(
+            a != null ? a.locationName : string.Empty,
+            b != null ? b.locationName : string.Empty,
+            StringComparison.OrdinalIgnoreCase));
+
+        foreach (LocationData item in sorted)
+        {
+            if (item == null || string.IsNullOrWhiteSpace(item.locationName)) continue;
+
+            string locName = item.locationName.Trim();
+            StartPointAnchor existing = FindStartAnchorByName(locName);
+
+            if (existing != null)
+            {
+                if (item.hasCoordinates && existing.transform.parent == runtimeStartAnchorsParent)
+                {
+                    existing.transform.position = new Vector3(item.posX, existing.transform.position.y, item.posZ);
+                }
+                continue;
+            }
+
+            // Reuse matched destination Transform position if already present in scene
+            Transform matchedDest = FindDestinationByName(locName);
+            Vector3 spawnPos = item.hasCoordinates
+                ? new Vector3(item.posX, 0f, item.posZ)
+                : (matchedDest != null ? matchedDest.position : fallbackPos);
+
+            GameObject anchorObj = new GameObject($"Start_{locName}");
+            anchorObj.transform.SetParent(runtimeStartAnchorsParent, false);
+            anchorObj.transform.position = spawnPos;
+
+            StartPointAnchor runtimeAnchor = anchorObj.AddComponent<StartPointAnchor>();
+            runtimeAnchor.anchorName = locName;
+            runtimeAnchor.blockName = item.block ?? string.Empty;
+            runtimeAnchor.floorLevel = !string.IsNullOrWhiteSpace(item.floor)
+                ? item.floor.Trim()
+                : (!string.IsNullOrWhiteSpace(item.block) ? item.block.Trim() : string.Empty);
+
+            startAnchors.Add(runtimeAnchor);
+        }
+
+        hasBuiltRuntimeStartAnchors = true;
+    }
+
+    private StartPointAnchor FindStartAnchorByName(string locName)
+    {
+        for (int i = 0; i < startAnchors.Count; i++)
+        {
+            StartPointAnchor a = startAnchors[i];
+            if (a != null && string.Equals(a.anchorName != null ? a.anchorName.Trim() : string.Empty, locName, StringComparison.OrdinalIgnoreCase))
+            {
+                return a;
+            }
+        }
+        return null;
     }
 
     /// <summary>
@@ -1158,7 +1297,21 @@ public class NavigationUIController : MonoBehaviour
         // Sync the user/AR coordinate system to the chosen start anchor (manual node synchronization)
         if (selectedStart != null)
         {
-            AlignOriginToWorldPose(selectedStart.AnchorTransform.position, selectedStart.AnchorTransform.rotation);
+            Quaternion startRot = selectedStart.AnchorTransform.rotation;
+
+            // For dynamic room-based start points (e.g. TEC 3 -> BK10), face initial heading toward destination
+            if (runtimeStartAnchorsParent != null && selectedStart.transform.parent == runtimeStartAnchorsParent && selectedDest != null)
+            {
+                Vector3 toDest = selectedDest.position - selectedStart.AnchorTransform.position;
+                toDest.y = 0f;
+                if (toDest.sqrMagnitude > 0.25f)
+                {
+                    startRot = Quaternion.LookRotation(toDest.normalized, Vector3.up);
+                    selectedStart.AnchorTransform.rotation = startRot;
+                }
+            }
+
+            AlignOriginToWorldPose(selectedStart.AnchorTransform.position, startRot);
         }
 
         ApplyRouteTargets(selectedStart, selectedDest, liveUserTransform);

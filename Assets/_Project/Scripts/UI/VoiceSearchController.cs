@@ -236,7 +236,45 @@ public class VoiceSearchController : MonoBehaviour
                     ? "Allow microphone permission to use Voice Search."
                     : "Benarkan akses mikrofon untuk guna Carian Suara.",
                 FeedbackAmber);
-            Permission.RequestUserPermission(Permission.Microphone);
+
+            PermissionCallbacks callbacks = new PermissionCallbacks();
+            callbacks.PermissionGranted += _ =>
+            {
+                EnqueueMainThread(() =>
+                {
+                    if (pendingStartAfterPermission)
+                    {
+                        pendingStartAfterPermission = false;
+                        StartAndroidListening();
+                    }
+                });
+            };
+            callbacks.PermissionDenied += _ =>
+            {
+                EnqueueMainThread(() =>
+                {
+                    pendingStartAfterPermission = false;
+                    ShowFeedback(
+                        SettingsManager.UseEnglish
+                            ? "Microphone permission denied. Type to search instead."
+                            : "Akses mikrofon ditolak. Sila taip untuk mencari.",
+                        FeedbackAmber);
+                });
+            };
+            callbacks.PermissionDeniedAndDontAskAgain += _ =>
+            {
+                EnqueueMainThread(() =>
+                {
+                    pendingStartAfterPermission = false;
+                    ShowFeedback(
+                        SettingsManager.UseEnglish
+                            ? "Enable Microphone permission in Android Settings."
+                            : "Aktifkan kebenaran Mikrofon di Tetapan Android.",
+                        FeedbackAmber);
+                });
+            };
+
+            Permission.RequestUserPermission(Permission.Microphone, callbacks);
             return;
         }
 

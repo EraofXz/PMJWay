@@ -32,6 +32,8 @@ public class HeroPinAnimator : MonoBehaviour, IPointerClickHandler
     public float pulseCyclesPerSecond = 0.45f;
 
     [Header("Theme Colors")]
+    [Tooltip("Keep true when using a full-color logo sprite so theme tinting does not override its artwork.")]
+    public bool preservePinColor = false;
     public Color darkPinColor = new Color32(0, 229, 255, 255);      // #00E5FF
     public Color lightPinColor = new Color32(2, 132, 199, 255);     // #0284C7
     public Color darkShadowColor = new Color32(0, 229, 255, 65);
@@ -100,11 +102,11 @@ public class HeroPinAnimator : MonoBehaviour, IPointerClickHandler
 
         if (pinImage != null)
         {
-            pinImage.color = accent;
+            pinImage.color = preservePinColor ? Color.white : accent;
         }
         if (haloImage != null)
         {
-            haloImage.color = new Color(accent.r, accent.g, accent.b, isLight ? 0.14f : 0.16f);
+            haloImage.color = new Color(accent.r, accent.g, accent.b, isLight ? 0.22f : 0.28f);
         }
         if (shadowImage != null)
         {

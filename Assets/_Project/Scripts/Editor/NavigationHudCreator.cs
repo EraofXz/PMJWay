@@ -158,8 +158,8 @@ public static class NavigationHudCreator
         botRt.anchorMin = new Vector2(0f, 0f);
         botRt.anchorMax = new Vector2(1f, 0f);
         botRt.pivot = new Vector2(0.5f, 0f);
-        botRt.anchoredPosition = new Vector2(0f, 44f);
-        botRt.sizeDelta = new Vector2(-96f, 296f);
+        botRt.anchoredPosition = new Vector2(0f, 96f);
+        botRt.sizeDelta = new Vector2(-96f, 308f);
 
         Image botBg = bottomCard.AddComponent<Image>();
         botBg.sprite = cardSprite;
@@ -168,7 +168,7 @@ public static class NavigationHudCreator
         AddBorderOverlay(bottomCard.transform, borderCardSprite, BorderCyan);
 
         VerticalLayoutGroup botLayout = bottomCard.AddComponent<VerticalLayoutGroup>();
-        botLayout.padding = new RectOffset(30, 30, 26, 26);
+        botLayout.padding = new RectOffset(30, 30, 26, 36);
         botLayout.spacing = 22;
         botLayout.childControlWidth = true;
         botLayout.childControlHeight = true;

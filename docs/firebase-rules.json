@@ -1,0 +1,34 @@
+{
+  "rules": {
+    ".read": true,
+    ".write": "auth != null && auth.token.email === 'admin@pmjway.com'",
+    "locations": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'admin@pmjway.com'"
+    },
+    "timetables": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'admin@pmjway.com'"
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "feedback": {
+      ".read": "auth != null && auth.token.email === 'admin@pmjway.com'",
+      ".write": true,
+      "$pushId": {
+        ".validate": "newData.hasChildren(['rating']) && newData.child('rating').isNumber() && newData.child('rating').val() >= 1 && newData.child('rating').val() <= 5"
+      }
+    },
+    "reports": {
+      ".read": "auth != null && auth.token.email === 'admin@pmjway.com'",
+      ".write": true,
+      "$pushId": {
+        ".validate": "newData.hasChildren(['category', 'description']) && newData.child('description').isString() && newData.child('description').val().length > 0 && newData.child('description').val().length <= 1000"
+      }
+    }
+  }
+}

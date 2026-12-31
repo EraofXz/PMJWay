@@ -1,0 +1,4415 @@
+{
+  "dewan_mutiara": {
+    "id": "dewan_mutiara",
+    "locationName": "Dewan Mutiara",
+    "block": "Blok Pentadbiran",
+    "floor": "Aras Bawah",
+    "category": "Dewan",
+    "status": "Dibuka",
+    "description": "Dewan utama Politeknik Mersing Johor untuk perhimpunan dan majlis rasmi (Zon E)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_jtmk_1": {
+    "id": "makmal_jtmk_1",
+    "locationName": "Makmal JTMK 1",
+    "block": "Blok Akademik Barat",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal komputer Jabatan Teknologi Maklumat dan Komunikasi (Zon E)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "surau_al_irsyad": {
+    "id": "surau_al_irsyad",
+    "locationName": "Surau Al-Irsyad",
+    "block": "Blok Surau",
+    "floor": "Aras Bawah",
+    "category": "Surau",
+    "status": "Dibuka",
+    "description": "Surau utama pelajar dan staf Politeknik Mersing (Zon Selatan)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "kafe_jtmk": {
+    "id": "kafe_jtmk",
+    "locationName": "Kafe JTMK",
+    "block": "Blok Akademik Barat",
+    "floor": "Aras Bawah",
+    "category": "Kafe",
+    "status": "Dibuka",
+    "description": "Kafeteria berhampiran Makmal JTMK dan Dewan Mutiara (Zon E)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_matematik": {
+    "id": "makmal_matematik",
+    "locationName": "Makmal Matematik",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal JKE/JMSK (Zon C)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_cad": {
+    "id": "makmal_cad",
+    "locationName": "Makmal CAD",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal JKE/JMSK (Zon C)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "c1_power_system_control_workshop": {
+    "id": "c1_power_system_control_workshop",
+    "locationName": "C1 Power System & Control Workshop",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras Bawah",
+    "category": "Bengkel",
+    "status": "Dibuka",
+    "description": "Bengkel JKE (Zon C)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "c6_e02_electrical_machine_workshop": {
+    "id": "c6_e02_electrical_machine_workshop",
+    "locationName": "C6-E02 Electrical Machine Workshop",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras Bawah",
+    "category": "Bengkel",
+    "status": "Dibuka",
+    "description": "Bengkel JKE (Zon C)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bengkel_pemasangan_elektrikal_penyelenggaraan": {
+    "id": "bengkel_pemasangan_elektrikal_penyelenggaraan",
+    "locationName": "Bengkel Pemasangan Elektrikal & Penyelenggaraan",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras Bawah",
+    "category": "Bengkel",
+    "status": "Dibuka",
+    "description": "Bengkel JKE (Zon C)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "etching_room": {
+    "id": "etching_room",
+    "locationName": "Etching Room",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras Bawah",
+    "category": "Bengkel",
+    "status": "Dibuka",
+    "description": "Bengkel JKE (Zon C)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_pembentangan": {
+    "id": "bilik_pembentangan",
+    "locationName": "Bilik Pembentangan",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal JKE/JMSK (Zon C)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bengkel_project": {
+    "id": "bengkel_project",
+    "locationName": "Bengkel Project",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal JKE/JMSK (Zon C)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "b01_makmal_juruteknik_sains": {
+    "id": "b01_makmal_juruteknik_sains",
+    "locationName": "B01 - Makmal Juruteknik Sains",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal JKE/JMSK (Zon C)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_pensyarah_pintu_a": {
+    "id": "bilik_pensyarah_pintu_a",
+    "locationName": "Bilik Pensyarah Pintu A",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Pejabat",
+    "status": "Dibuka",
+    "description": "Staff JKE Sahaja (Zon D)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_pensyarah_pintu_b": {
+    "id": "bilik_pensyarah_pintu_b",
+    "locationName": "Bilik Pensyarah Pintu B",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras Bawah",
+    "category": "Pejabat",
+    "status": "Dibuka",
+    "description": "Pelajar/Pelawat (Zon D)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_pensyarah_pintu_c": {
+    "id": "bilik_pensyarah_pintu_c",
+    "locationName": "Bilik Pensyarah Pintu C",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras Bawah",
+    "category": "Pejabat",
+    "status": "Dibuka",
+    "description": "Staff JKE Sahaja (Zon D)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_pensyarah_pintu_d": {
+    "id": "bilik_pensyarah_pintu_d",
+    "locationName": "Bilik Pensyarah Pintu D",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras Bawah",
+    "category": "Pejabat",
+    "status": "Dibuka",
+    "description": "Staff JKE Sahaja (Zon D)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_komputer_am_1": {
+    "id": "makmal_komputer_am_1",
+    "locationName": "Makmal Komputer AM 1",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal Am 1 (Zon D)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_komputer_am_2": {
+    "id": "makmal_komputer_am_2",
+    "locationName": "Makmal Komputer AM 2",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal Am 2 (Zon D)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_komputer_am_3": {
+    "id": "makmal_komputer_am_3",
+    "locationName": "Makmal Komputer AM 3",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal Am 3 (Zon D)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_komputer_am_4": {
+    "id": "makmal_komputer_am_4",
+    "locationName": "Makmal Komputer AM 4",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal Am 4 (Zon D)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "emp_microprocessor": {
+    "id": "emp_microprocessor",
+    "locationName": "EMP-MICROPROCESSOR",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal (Zon D)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "eet_electrical_technology": {
+    "id": "eet_electrical_technology",
+    "locationName": "EET-Electrical Technology",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 1",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Kelas di Blok Akademik Timur (Zon D)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "eed_digital_electronic": {
+    "id": "eed_digital_electronic",
+    "locationName": "EED-Digital Electronic",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik Timur (Zon D)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "cad_2_computer_aided_design_2": {
+    "id": "cad_2_computer_aided_design_2",
+    "locationName": "CAD 2-Computer Aided Design 2",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik Timur (Zon D)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_16": {
+    "id": "bilik_kuliah_16",
+    "locationName": "Bilik Kuliah 16",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar (Zon C)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_15": {
+    "id": "bilik_kuliah_15",
+    "locationName": "Bilik Kuliah 15",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar (Zon C)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_14": {
+    "id": "bilik_kuliah_14",
+    "locationName": "Bilik Kuliah 14",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar (Zon C)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_13": {
+    "id": "bilik_kuliah_13",
+    "locationName": "Bilik Kuliah 13",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar (Zon C)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_12": {
+    "id": "bilik_kuliah_12",
+    "locationName": "Bilik Kuliah 12",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar (Zon c)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_11": {
+    "id": "bilik_kuliah_11",
+    "locationName": "Bilik Kuliah 11",
+    "block": "Blok Akademik Timur",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar (Zon c)",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "eep_communication_electronic": {
+    "id": "eep_communication_electronic",
+    "locationName": "EEP-Communication Electronic",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_system_electronic": {
+    "id": "makmal_system_electronic",
+    "locationName": "Makmal System Electronic",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_membaiki_elektronik": {
+    "id": "makmal_membaiki_elektronik",
+    "locationName": "Makmal Membaiki Elektronik",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_kuasa_elektronik": {
+    "id": "makmal_kuasa_elektronik",
+    "locationName": "Makmal Kuasa Elektronik",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_24": {
+    "id": "bilik_kuliah_24",
+    "locationName": "Bilik Kuliah 24",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_23": {
+    "id": "bilik_kuliah_23",
+    "locationName": "Bilik Kuliah 23",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_22": {
+    "id": "bilik_kuliah_22",
+    "locationName": "Bilik Kuliah 22",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_21": {
+    "id": "bilik_kuliah_21",
+    "locationName": "Bilik Kuliah 21",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_20": {
+    "id": "bilik_kuliah_20",
+    "locationName": "Bilik Kuliah 20",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_19": {
+    "id": "bilik_kuliah_19",
+    "locationName": "Bilik Kuliah 19",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_18": {
+    "id": "bilik_kuliah_18",
+    "locationName": "Bilik Kuliah 18",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_17": {
+    "id": "bilik_kuliah_17",
+    "locationName": "Bilik Kuliah 17",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_5": {
+    "id": "bilik_kuliah_5",
+    "locationName": "Bilik Kuliah 5",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_6": {
+    "id": "bilik_kuliah_6",
+    "locationName": "Bilik Kuliah 6",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_7": {
+    "id": "bilik_kuliah_7",
+    "locationName": "Bilik Kuliah 7",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_8": {
+    "id": "bilik_kuliah_8",
+    "locationName": "Bilik Kuliah 8",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_9": {
+    "id": "bilik_kuliah_9",
+    "locationName": "Bilik Kuliah 9",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_10": {
+    "id": "bilik_kuliah_10",
+    "locationName": "Bilik Kuliah 10",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Bilik untuk pensyarah mengajar dan pelajar belajar",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "tecc": {
+    "id": "tecc",
+    "locationName": "TECC",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Technology Enabled Collaboration Classroom",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "perpustakaan_nilan_sari_library": {
+    "id": "perpustakaan_nilan_sari_library",
+    "locationName": "Perpustakaan Nilan Sari (Library)",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kemudahan",
+    "status": "Dibuka",
+    "description": "Kemudahan di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_fnt": {
+    "id": "makmal_fnt",
+    "locationName": "Makmal FNT",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "fccn_1": {
+    "id": "fccn_1",
+    "locationName": "FCCN 1",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "fccn_2": {
+    "id": "fccn_2",
+    "locationName": "FCCN 2",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_fit_1": {
+    "id": "makmal_fit_1",
+    "locationName": "Makmal FIT 1",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_fit_2": {
+    "id": "makmal_fit_2",
+    "locationName": "Makmal FIT 2",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_fis": {
+    "id": "makmal_fis",
+    "locationName": "Makmal FIS",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_pensyarah_jtmk": {
+    "id": "bilik_pensyarah_jtmk",
+    "locationName": "Bilik Pensyarah (JTMK)",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Staff/Student",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "penyambut_tetamu_jtmk": {
+    "id": "penyambut_tetamu_jtmk",
+    "locationName": "Penyambut Tetamu JTMK",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Pejabat",
+    "status": "Dibuka",
+    "description": "Pejabat di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "pejabat_jmsk": {
+    "id": "pejabat_jmsk",
+    "locationName": "Pejabat JMSK",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Pejabat",
+    "status": "Dibuka",
+    "description": "Pejabat di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "pejabat_jp": {
+    "id": "pejabat_jp",
+    "locationName": "Pejabat JP",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Pejabat",
+    "status": "Dibuka",
+    "description": "Pejabat di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "speedtyping_lab": {
+    "id": "speedtyping_lab",
+    "locationName": "SpeedTyping Lab",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras 1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "secretarial_stenography_lab": {
+    "id": "secretarial_stenography_lab",
+    "locationName": "Secretarial & Stenography LAB",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras 1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_pejabat_simulasi": {
+    "id": "makmal_pejabat_simulasi",
+    "locationName": "Makmal Pejabat Simulasi",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Pejabat",
+    "status": "Dibuka",
+    "description": "Pejabat di Blok Akademik, Aras 1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_pensyarah": {
+    "id": "bilik_pensyarah",
+    "locationName": "Bilik Pensyarah",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Pejabat",
+    "status": "Dibuka",
+    "description": "Laluan Pensyarah & Pelawat Sahaja",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "tec_3": {
+    "id": "tec_3",
+    "locationName": "TEC 3",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Technology Enabled Cassroom 3",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "tec_4": {
+    "id": "tec_4",
+    "locationName": "TEC 4",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Technology Enabled Classroom 4",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_fnp": {
+    "id": "makmal_fnp",
+    "locationName": "Makmal FNP",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras 1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "lac_1": {
+    "id": "lac_1",
+    "locationName": "LAC 1",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Language Advancement Classroom 1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "dewan_kuliah_utama": {
+    "id": "dewan_kuliah_utama",
+    "locationName": "Dewan Kuliah Utama",
+    "block": "Blok Pentadbiran",
+    "floor": "Aras 1",
+    "category": "Dewan",
+    "status": "Dibuka",
+    "description": "Dewan di Blok Pentadbiran, Aras 1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "fad_1": {
+    "id": "fad_1",
+    "locationName": "FAD 1",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Application And Development LAB 1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_fcd": {
+    "id": "makmal_fcd",
+    "locationName": "Makmal FCD",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras 1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "dewan_kuliah_2": {
+    "id": "dewan_kuliah_2",
+    "locationName": "Dewan Kuliah 2",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Dewan",
+    "status": "Dibuka",
+    "description": "Dewan di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "dewan_kuliah_3": {
+    "id": "dewan_kuliah_3",
+    "locationName": "Dewan Kuliah 3",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Dewan",
+    "status": "Dibuka",
+    "description": "Dewan di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "ncpa": {
+    "id": "ncpa",
+    "locationName": "NCPA",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Network Cabling Prototype Area",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "communication_network_lab_2": {
+    "id": "communication_network_lab_2",
+    "locationName": "Communication & Network Lab 2",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras 1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "ncpa_area_1": {
+    "id": "ncpa_area_1",
+    "locationName": "NCPA Area 1",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Network Cabling Prototype Area 1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "communication_network_lab_1": {
+    "id": "communication_network_lab_1",
+    "locationName": "Communication & Network Lab 1",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras 1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_fcn": {
+    "id": "makmal_fcn",
+    "locationName": "Makmal FCN",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras 1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "tec_1": {
+    "id": "tec_1",
+    "locationName": "TEC 1",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Technology enable Classrom 1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "tec_2": {
+    "id": "tec_2",
+    "locationName": "TEC 2",
+    "block": "Blok Akademik",
+    "floor": "Aras 1",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "technology Enabled Classroom 2",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "tec_6": {
+    "id": "tec_6",
+    "locationName": "TEC 6",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Technology enable Classrom 6",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "tec_5": {
+    "id": "tec_5",
+    "locationName": "TEC 5",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Technology Enabled Classroom 5",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_hiburan_digital": {
+    "id": "makmal_hiburan_digital",
+    "locationName": "Makmal Hiburan Digital",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras 2",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_fpr": {
+    "id": "makmal_fpr",
+    "locationName": "Makmal FPR",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras 2",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_fhy_1": {
+    "id": "makmal_fhy_1",
+    "locationName": "Makmal FHY 1",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras 2",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "makmal_fhy_2": {
+    "id": "makmal_fhy_2",
+    "locationName": "Makmal FHY 2",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal di Blok Akademik, Aras 2",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "mpa_2": {
+    "id": "mpa_2",
+    "locationName": "MPA 2",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal Pembangunan Aplikasi 2",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "fad_3": {
+    "id": "fad_3",
+    "locationName": "FAD 3",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Makmal",
+    "status": "Dibuka",
+    "description": "Makmal FAD 3",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "lac_2": {
+    "id": "lac_2",
+    "locationName": "LAC 2",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Language Advancement Classroom 2",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "lac_3": {
+    "id": "lac_3",
+    "locationName": "LAC 3",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Language Advancement Classroom 3",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "tec_12": {
+    "id": "tec_12",
+    "locationName": "TEC 12",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Tenology Enabled Classrom 12",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "tec_11": {
+    "id": "tec_11",
+    "locationName": "TEC 11",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Tenology Enabled Classrom 11",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "tec_10": {
+    "id": "tec_10",
+    "locationName": "TEC 10",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Tenology Enabled Classrom 10",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "tec_9": {
+    "id": "tec_9",
+    "locationName": "TEC 9",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Tenology Enabled Classrom 9",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "tec_8": {
+    "id": "tec_8",
+    "locationName": "TEC 8",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Tenology Enabled Classrom 8",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "tec_7": {
+    "id": "tec_7",
+    "locationName": "TEC 7",
+    "block": "Blok Akademik",
+    "floor": "Aras 2",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Tenology Enabled Classrom 7",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "uidm": {
+    "id": "uidm",
+    "locationName": "UIDM",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Pejabat",
+    "status": "Dibuka",
+    "description": "Pejabat di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "jabatan_hal_ehwal_pelajar": {
+    "id": "jabatan_hal_ehwal_pelajar",
+    "locationName": "Jabatan Hal Ehwal Pelajar",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Pejabat",
+    "status": "Dibuka",
+    "description": "Pejabat di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_1": {
+    "id": "bilik_kuliah_1",
+    "locationName": "Bilik Kuliah 1",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Kod bilik: BK1",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_2": {
+    "id": "bilik_kuliah_2",
+    "locationName": "Bilik Kuliah 2",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Kod bilik: BK2",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "unit_teknologi_maklumat": {
+    "id": "unit_teknologi_maklumat",
+    "locationName": "Unit Teknologi Maklumat",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Pejabat",
+    "status": "Dibuka",
+    "description": "Pejabat di Blok Akademik, Aras Bawah",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_3": {
+    "id": "bilik_kuliah_3",
+    "locationName": "Bilik Kuliah 3",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Kod bilik: BK3",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "bilik_kuliah_4": {
+    "id": "bilik_kuliah_4",
+    "locationName": "Bilik Kuliah 4",
+    "block": "Blok Akademik",
+    "floor": "Aras Bawah",
+    "category": "Kelas",
+    "status": "Dibuka",
+    "description": "Kod bilik: BK4",
+    "photoUrl": "",
+    "hasCoordinates": false,
+    "posX": 0.0,
+    "posZ": 0.0
+  },
+  "timetables": {
+    "DIT1A": [
+      {
+        "id": "dit1a_1",
+        "courseCode": "DFC10353",
+        "subjectName": "Programming Fundamentals",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 1"
+      },
+      {
+        "id": "dit1a_2",
+        "courseCode": "DFC10263",
+        "subjectName": "Computer Architecture",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FCD"
+      },
+      {
+        "id": "dit1a_3",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "LAC 2"
+      },
+      {
+        "id": "dit1a_4",
+        "courseCode": "DFC10273",
+        "subjectName": "Operating System",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FIT 2"
+      },
+      {
+        "id": "dit1a_5",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "FCCN 1"
+      },
+      {
+        "id": "dit1a_6",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 3,
+        "startTime": "10:00",
+        "endTime": "11:00",
+        "locationName": "Bilik Kuliah 10"
+      },
+      {
+        "id": "dit1a_7",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 3,
+        "startTime": "10:00",
+        "endTime": "11:00",
+        "locationName": "Bilik Kuliah 21"
+      },
+      {
+        "id": "dit1a_8",
+        "courseCode": "DBM10143",
+        "subjectName": "Calculus Algebra",
+        "dayOfWeek": 3,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 3"
+      },
+      {
+        "id": "dit1a_9",
+        "courseCode": "MPU24031/41/X1",
+        "subjectName": "Kokurikulum 1",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 1"
+      },
+      {
+        "id": "dit1a_10",
+        "courseCode": "DFC10353",
+        "subjectName": "Programming Fundamentals",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FHY 2"
+      },
+      {
+        "id": "dit1a_11",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "11:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit1a_12",
+        "courseCode": "DFC10273",
+        "subjectName": "Operating System",
+        "dayOfWeek": 4,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 1"
+      },
+      {
+        "id": "dit1a_13",
+        "courseCode": "DBM10143",
+        "subjectName": "Calculus Algebra",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "MKA 1"
+      },
+      {
+        "id": "dit1a_14",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "LAC 2"
+      },
+      {
+        "id": "dit1a_15",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 21"
+      },
+      {
+        "id": "dit1a_16",
+        "courseCode": "DFC10263",
+        "subjectName": "Computer Architecture",
+        "dayOfWeek": 5,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FCD"
+      }
+    ],
+    "DIT1B": [
+      {
+        "id": "dit1b_1",
+        "courseCode": "DFC10263",
+        "subjectName": "Computer Architecture",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FCD"
+      },
+      {
+        "id": "dit1b_2",
+        "courseCode": "DBM10143",
+        "subjectName": "Calculus Algebra",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "MKA 3"
+      },
+      {
+        "id": "dit1b_3",
+        "courseCode": "DFC10353",
+        "subjectName": "Programming Fundamentals",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FIT 1"
+      },
+      {
+        "id": "dit1b_4",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FGT"
+      },
+      {
+        "id": "dit1b_5",
+        "courseCode": "DFC10273",
+        "subjectName": "Operating System",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "FCCN 1"
+      },
+      {
+        "id": "dit1b_6",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit1b_7",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 3,
+        "startTime": "10:00",
+        "endTime": "11:00",
+        "locationName": "LAC 3"
+      },
+      {
+        "id": "dit1b_8",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 3,
+        "startTime": "10:00",
+        "endTime": "11:00",
+        "locationName": "Bilik Kuliah 21"
+      },
+      {
+        "id": "dit1b_9",
+        "courseCode": "DFC10263",
+        "subjectName": "Computer Architecture",
+        "dayOfWeek": 3,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FNP"
+      },
+      {
+        "id": "dit1b_10",
+        "courseCode": "MPU24031/41/X1",
+        "subjectName": "Kokurikulum 1",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 1"
+      },
+      {
+        "id": "dit1b_11",
+        "courseCode": "DBM10143",
+        "subjectName": "Calculus Algebra",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "MKA 3"
+      },
+      {
+        "id": "dit1b_12",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "11:00",
+        "locationName": "LAC 3"
+      },
+      {
+        "id": "dit1b_13",
+        "courseCode": "DFC10353",
+        "subjectName": "Programming Fundamentals",
+        "dayOfWeek": 4,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FHY 2"
+      },
+      {
+        "id": "dit1b_14",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "TEC 12"
+      },
+      {
+        "id": "dit1b_15",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 21"
+      },
+      {
+        "id": "dit1b_16",
+        "courseCode": "DFC10273",
+        "subjectName": "Operating System",
+        "dayOfWeek": 5,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "FCCN 1"
+      }
+    ],
+    "DIT1C": [
+      {
+        "id": "dit1c_1",
+        "courseCode": "DFC10263",
+        "subjectName": "Computer Architecture",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FCD"
+      },
+      {
+        "id": "dit1c_2",
+        "courseCode": "DBM10143",
+        "subjectName": "Calculus Algebra",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "MKA 3"
+      },
+      {
+        "id": "dit1c_3",
+        "courseCode": "DFC10353",
+        "subjectName": "Programming Fundamentals",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FIT 1"
+      },
+      {
+        "id": "dit1c_4",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FGT"
+      },
+      {
+        "id": "dit1c_5",
+        "courseCode": "DFC10273",
+        "subjectName": "Operating System",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "FCCN 1"
+      },
+      {
+        "id": "dit1c_6",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit1c_7",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 3,
+        "startTime": "10:00",
+        "endTime": "11:00",
+        "locationName": "LAC 3"
+      },
+      {
+        "id": "dit1c_8",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 3,
+        "startTime": "10:00",
+        "endTime": "11:00",
+        "locationName": "Bilik Kuliah 21"
+      },
+      {
+        "id": "dit1c_9",
+        "courseCode": "DFC10263",
+        "subjectName": "Computer Architecture",
+        "dayOfWeek": 3,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FNP"
+      },
+      {
+        "id": "dit1c_10",
+        "courseCode": "MPU24031/41/X1",
+        "subjectName": "Kokurikulum 1",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 1"
+      },
+      {
+        "id": "dit1c_11",
+        "courseCode": "DBM10143",
+        "subjectName": "Calculus Algebra",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "MKA 3"
+      },
+      {
+        "id": "dit1c_12",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "11:00",
+        "locationName": "LAC 3"
+      },
+      {
+        "id": "dit1c_13",
+        "courseCode": "DFC10353",
+        "subjectName": "Programming Fundamentals",
+        "dayOfWeek": 4,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FHY 2"
+      },
+      {
+        "id": "dit1c_14",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "TEC 12"
+      },
+      {
+        "id": "dit1c_15",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 21"
+      },
+      {
+        "id": "dit1c_16",
+        "courseCode": "DFC10273",
+        "subjectName": "Operating System",
+        "dayOfWeek": 5,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "FCCN 1"
+      }
+    ],
+    "DIT2A": [
+      {
+        "id": "dit2a_1",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "FCCN 1"
+      },
+      {
+        "id": "dit2a_2",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FIT 2"
+      },
+      {
+        "id": "dit2a_3",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 10"
+      },
+      {
+        "id": "dit2a_4",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 10"
+      },
+      {
+        "id": "dit2a_5",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2a_6",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FNP"
+      },
+      {
+        "id": "dit2a_7",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FNT"
+      },
+      {
+        "id": "dit2a_8",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Bilik Kuliah 2"
+      },
+      {
+        "id": "dit2a_9",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FIT 1"
+      },
+      {
+        "id": "dit2a_10",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 3,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 4"
+      },
+      {
+        "id": "dit2a_11",
+        "courseCode": "MPU24051/61/X1",
+        "subjectName": "Kokurikulum 2",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit2a_12",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FAD 2"
+      },
+      {
+        "id": "dit2a_13",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 10"
+      },
+      {
+        "id": "dit2a_14",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2a_15",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 4"
+      },
+      {
+        "id": "dit2a_16",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 5,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FAD 1"
+      }
+    ],
+    "DIT2B": [
+      {
+        "id": "dit2b_1",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 1,
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "locationName": "FCCN 2"
+      },
+      {
+        "id": "dit2b_2",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit2b_3",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 4"
+      },
+      {
+        "id": "dit2b_4",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2b_5",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "FCCN"
+      },
+      {
+        "id": "dit2b_6",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit2b_7",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FIT 1"
+      },
+      {
+        "id": "dit2b_8",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FCD"
+      },
+      {
+        "id": "dit2b_9",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 3,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "MKA 1"
+      },
+      {
+        "id": "dit2b_10",
+        "courseCode": "MPU24051/61/X1",
+        "subjectName": "Kokurikulum 2",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit2b_11",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FAD 2"
+      },
+      {
+        "id": "dit2b_12",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 4"
+      },
+      {
+        "id": "dit2b_13",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2b_14",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 3"
+      },
+      {
+        "id": "dit2b_15",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "TECC"
+      },
+      {
+        "id": "dit2b_16",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 5,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "FCCN"
+      }
+    ],
+    "DIT2C": [
+      {
+        "id": "dit2c_1",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "MKA 1"
+      },
+      {
+        "id": "dit2c_2",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FCD"
+      },
+      {
+        "id": "dit2c_3",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "LAC 3"
+      },
+      {
+        "id": "dit2c_4",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2c_5",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Bilik Kuliah 3"
+      },
+      {
+        "id": "dit2c_6",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FNP"
+      },
+      {
+        "id": "dit2c_7",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FIT 2"
+      },
+      {
+        "id": "dit2c_8",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit2c_9",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 3,
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FNT"
+      },
+      {
+        "id": "dit2c_10",
+        "courseCode": "MPU24051/61/X1",
+        "subjectName": "Kokurikulum 2",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit2c_11",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FAD 3"
+      },
+      {
+        "id": "dit2c_12",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit2c_13",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "LAC 3"
+      },
+      {
+        "id": "dit2c_14",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2c_15",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Makmal FNT"
+      },
+      {
+        "id": "dit2c_16",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FIT 1"
+      }
+    ],
+    "DIT2D": [
+      {
+        "id": "dit2d_1",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FHY 2"
+      },
+      {
+        "id": "dit2d_2",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FIT 1"
+      },
+      {
+        "id": "dit2d_3",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FHY 2"
+      },
+      {
+        "id": "dit2d_4",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "LAC 2"
+      },
+      {
+        "id": "dit2d_5",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2d_6",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Bilik Kuliah 1"
+      },
+      {
+        "id": "dit2d_7",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FHY 2"
+      },
+      {
+        "id": "dit2d_8",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 3"
+      },
+      {
+        "id": "dit2d_9",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FAD 3"
+      },
+      {
+        "id": "dit2d_10",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 3,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 1"
+      },
+      {
+        "id": "dit2d_11",
+        "courseCode": "MPU24051/61/X1",
+        "subjectName": "Kokurikulum 2",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit2d_12",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FNP"
+      },
+      {
+        "id": "dit2d_13",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit2d_14",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2d_15",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "MKA 3"
+      },
+      {
+        "id": "dit2d_16",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 1"
+      }
+    ],
+    "DIT2E": [
+      {
+        "id": "dit2e_1",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "TECC"
+      },
+      {
+        "id": "dit2e_2",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "MKA 1"
+      },
+      {
+        "id": "dit2e_3",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FIT 1"
+      },
+      {
+        "id": "dit2e_4",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "TEC 11"
+      },
+      {
+        "id": "dit2e_5",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2e_6",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Bilik Kuliah 4"
+      },
+      {
+        "id": "dit2e_7",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FAD 1"
+      },
+      {
+        "id": "dit2e_8",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FPR"
+      },
+      {
+        "id": "dit2e_9",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 3,
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "locationName": "FCCN 2"
+      },
+      {
+        "id": "dit2e_10",
+        "courseCode": "MPU24051/61/X1",
+        "subjectName": "Kokurikulum 2",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit2e_11",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 13"
+      },
+      {
+        "id": "dit2e_12",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FAD 3"
+      },
+      {
+        "id": "dit2e_13",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "TEC 11"
+      },
+      {
+        "id": "dit2e_14",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2e_15",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Makmal FCD"
+      },
+      {
+        "id": "dit2e_16",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FAD 1"
+      }
+    ],
+    "DIT2F": [
+      {
+        "id": "dit2f_1",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 13"
+      },
+      {
+        "id": "dit2f_2",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 1,
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FHY 1"
+      },
+      {
+        "id": "dit2f_3",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FHY 1"
+      },
+      {
+        "id": "dit2f_4",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 21"
+      },
+      {
+        "id": "dit2f_5",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2f_6",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit2f_7",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "TEC 4"
+      },
+      {
+        "id": "dit2f_8",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit2f_9",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "FCCN 1"
+      },
+      {
+        "id": "dit2f_10",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 3,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FIT 1"
+      },
+      {
+        "id": "dit2f_11",
+        "courseCode": "MPU24051/61/X1",
+        "subjectName": "Kokurikulum 2",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit2f_12",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FIT 1"
+      },
+      {
+        "id": "dit2f_13",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 20"
+      },
+      {
+        "id": "dit2f_14",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2f_15",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Makmal FIT 1"
+      },
+      {
+        "id": "dit2f_16",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FAD 2"
+      }
+    ],
+    "DIT2G": [
+      {
+        "id": "dit2g_1",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit2g_2",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 3"
+      },
+      {
+        "id": "dit2g_3",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "FCCN 1"
+      },
+      {
+        "id": "dit2g_4",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "LAC 1"
+      },
+      {
+        "id": "dit2g_5",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2g_6",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FIT 2"
+      },
+      {
+        "id": "dit2g_7",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "TEC 10"
+      },
+      {
+        "id": "dit2g_8",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 1"
+      },
+      {
+        "id": "dit2g_9",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "FCCN 2"
+      },
+      {
+        "id": "dit2g_10",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 3,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FCD"
+      },
+      {
+        "id": "dit2g_11",
+        "courseCode": "MPU24051/61/X1",
+        "subjectName": "Kokurikulum 2",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit2g_12",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "FCCN"
+      },
+      {
+        "id": "dit2g_13",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "MKA 1"
+      },
+      {
+        "id": "dit2g_14",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "LAC 1"
+      },
+      {
+        "id": "dit2g_15",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2g_16",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FHY 1"
+      }
+    ],
+    "DIT2H": [
+      {
+        "id": "dit2h_1",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FIT 1"
+      },
+      {
+        "id": "dit2h_2",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "FCCN 1"
+      },
+      {
+        "id": "dit2h_3",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 4"
+      },
+      {
+        "id": "dit2h_4",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "TEC 12"
+      },
+      {
+        "id": "dit2h_5",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2h_6",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "MKA 1"
+      },
+      {
+        "id": "dit2h_7",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "TEC 11"
+      },
+      {
+        "id": "dit2h_8",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 4"
+      },
+      {
+        "id": "dit2h_9",
+        "courseCode": "DFC20283",
+        "subjectName": "Database Fundamentals",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FAD 2"
+      },
+      {
+        "id": "dit2h_10",
+        "courseCode": "DFC20313",
+        "subjectName": "Cybersecurity Fundamentals",
+        "dayOfWeek": 3,
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit2h_11",
+        "courseCode": "MPU24051/61/X1",
+        "subjectName": "Kokurikulum 2",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit2h_12",
+        "courseCode": "DFC20293",
+        "subjectName": "Network Data Communication",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FHY 1"
+      },
+      {
+        "id": "dit2h_13",
+        "courseCode": "MPU23282",
+        "subjectName": "Pengajian Islam",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "TEC 12"
+      },
+      {
+        "id": "dit2h_14",
+        "courseCode": "MPU23392",
+        "subjectName": "Pendidikan Moral",
+        "dayOfWeek": 4,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit2h_15",
+        "courseCode": "DBM20153",
+        "subjectName": "Discrete Mathematics",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "MKA 1"
+      },
+      {
+        "id": "dit2h_16",
+        "courseCode": "DFK20013",
+        "subjectName": "Web Design Technology",
+        "dayOfWeek": 5,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FHY 1"
+      }
+    ],
+    "DIT3A": [
+      {
+        "id": "dit3a_1",
+        "courseCode": "DBM30263",
+        "subjectName": "Statistics Probability",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "MKA 3"
+      },
+      {
+        "id": "dit3a_2",
+        "courseCode": "DFK30053",
+        "subjectName": "Object Oriented Programming",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FHY 2"
+      },
+      {
+        "id": "dit3a_3",
+        "courseCode": "DFC30333",
+        "subjectName": "Ethic in Computing",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "FCCN 2"
+      },
+      {
+        "id": "dit3a_4",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit3a_5",
+        "courseCode": "DBM30263",
+        "subjectName": "Statistics Probability",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Bilik Kuliah 13"
+      },
+      {
+        "id": "dit3a_6",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit3a_7",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "15:00",
+        "locationName": "Bilik Kuliah 10"
+      },
+      {
+        "id": "dit3a_8",
+        "courseCode": "DFN30622",
+        "subjectName": "Embedded Internet of Things",
+        "dayOfWeek": 2,
+        "startTime": "15:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FNP"
+      },
+      {
+        "id": "dit3a_9",
+        "courseCode": "DFK30023",
+        "subjectName": "User Experience Fundamentals",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 2"
+      },
+      {
+        "id": "dit3a_10",
+        "courseCode": "DFK30053",
+        "subjectName": "Object Oriented Programming",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FIT 2"
+      },
+      {
+        "id": "dit3a_11",
+        "courseCode": "DFK30023",
+        "subjectName": "User Experience Fundamentals",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Bilik Kuliah 1"
+      },
+      {
+        "id": "dit3a_12",
+        "courseCode": "DFN30622",
+        "subjectName": "Embedded Internet of Things",
+        "dayOfWeek": 4,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "FCCN 2"
+      },
+      {
+        "id": "dit3a_13",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "LAC 1"
+      },
+      {
+        "id": "dit3a_14",
+        "courseCode": "DFC30333",
+        "subjectName": "Ethic in Computing",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 2"
+      },
+      {
+        "id": "dit3a_15",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 5,
+        "startTime": "10:00",
+        "endTime": "11:00",
+        "locationName": "LAC 3"
+      }
+    ],
+    "DIT3B": [
+      {
+        "id": "dit3b_1",
+        "courseCode": "DFC30333",
+        "subjectName": "Ethic in Computing",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FNP"
+      },
+      {
+        "id": "dit3b_2",
+        "courseCode": "DFS30442",
+        "subjectName": "Information Security",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FAD 1"
+      },
+      {
+        "id": "dit3b_3",
+        "courseCode": "DFK30053",
+        "subjectName": "Object Oriented Programming",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 2"
+      },
+      {
+        "id": "dit3b_4",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 20"
+      },
+      {
+        "id": "dit3b_5",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 2,
+        "startTime": "11:00",
+        "endTime": "12:00",
+        "locationName": "TEC 11"
+      },
+      {
+        "id": "dit3b_6",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FAD 3"
+      },
+      {
+        "id": "dit3b_7",
+        "courseCode": "DFK30023",
+        "subjectName": "User Experience Fundamentals",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FHY 1"
+      },
+      {
+        "id": "dit3b_8",
+        "courseCode": "DFK30053",
+        "subjectName": "Object Oriented Programming",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FIT 2"
+      },
+      {
+        "id": "dit3b_9",
+        "courseCode": "DBM30263",
+        "subjectName": "Statistics Probability",
+        "dayOfWeek": 3,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "MKA 3"
+      },
+      {
+        "id": "dit3b_10",
+        "courseCode": "DFS30442",
+        "subjectName": "Information Security",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit3b_11",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 4,
+        "startTime": "11:00",
+        "endTime": "12:00",
+        "locationName": "Bilik Kuliah 20"
+      },
+      {
+        "id": "dit3b_12",
+        "courseCode": "DBM30263",
+        "subjectName": "Statistics Probability",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 13"
+      },
+      {
+        "id": "dit3b_13",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "LAC 1"
+      },
+      {
+        "id": "dit3b_14",
+        "courseCode": "DFK30023",
+        "subjectName": "User Experience Fundamentals",
+        "dayOfWeek": 5,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Bilik Kuliah 4"
+      },
+      {
+        "id": "dit3b_15",
+        "courseCode": "DFC30333",
+        "subjectName": "Ethic in Computing",
+        "dayOfWeek": 5,
+        "startTime": "15:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FIS"
+      }
+    ],
+    "DIT3C": [
+      {
+        "id": "dit3c_1",
+        "courseCode": "DFP30522",
+        "subjectName": "Digital Multimedia",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FAD 3"
+      },
+      {
+        "id": "dit3c_2",
+        "courseCode": "DBM30263",
+        "subjectName": "Statistics Probability",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 13"
+      },
+      {
+        "id": "dit3c_3",
+        "courseCode": "DFK30053",
+        "subjectName": "Object Oriented Programming",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FAD 2"
+      },
+      {
+        "id": "dit3c_4",
+        "courseCode": "DFC30333",
+        "subjectName": "Ethic in Computing",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FHY 1"
+      },
+      {
+        "id": "dit3c_5",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Bilik Kuliah 10"
+      },
+      {
+        "id": "dit3c_6",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FHY 1"
+      },
+      {
+        "id": "dit3c_7",
+        "courseCode": "DFK30053",
+        "subjectName": "Object Oriented Programming",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Makmal FAD 3"
+      },
+      {
+        "id": "dit3c_8",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "09:00",
+        "locationName": "Bilik Kuliah 10"
+      },
+      {
+        "id": "dit3c_9",
+        "courseCode": "DFC30333",
+        "subjectName": "Ethic in Computing",
+        "dayOfWeek": 3,
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FAD 2"
+      },
+      {
+        "id": "dit3c_10",
+        "courseCode": "DFK30023",
+        "subjectName": "User Experience Fundamentals",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "FCCN"
+      },
+      {
+        "id": "dit3c_11",
+        "courseCode": "DBM30263",
+        "subjectName": "Statistics Probability",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "MKA 1"
+      },
+      {
+        "id": "dit3c_12",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "11:00",
+        "locationName": "Bilik Kuliah 20"
+      },
+      {
+        "id": "dit3c_13",
+        "courseCode": "DFK30023",
+        "subjectName": "User Experience Fundamentals",
+        "dayOfWeek": 4,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FCD"
+      },
+      {
+        "id": "dit3c_14",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "LAC 3"
+      },
+      {
+        "id": "dit3c_15",
+        "courseCode": "DFP30522",
+        "subjectName": "Digital Multimedia",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FHY 2"
+      }
+    ],
+    "DIT4A": [
+      {
+        "id": "dit4a_1",
+        "courseCode": "DFN30622",
+        "subjectName": "Embedded Internet of Things",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FPR"
+      },
+      {
+        "id": "dit4a_2",
+        "courseCode": "DFK40063",
+        "subjectName": "Server Administration",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FAD 3"
+      },
+      {
+        "id": "dit4a_3",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "TEC 12"
+      },
+      {
+        "id": "dit4a_4",
+        "courseCode": "DFK40073",
+        "subjectName": "Cloud Computing",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FAD 1"
+      },
+      {
+        "id": "dit4a_5",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit4a_6",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Dewan Kuliah 1"
+      },
+      {
+        "id": "dit4a_7",
+        "courseCode": "DFC40343",
+        "subjectName": "System Analysis Design",
+        "dayOfWeek": 2,
+        "startTime": "15:00",
+        "endTime": "17:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit4a_8",
+        "courseCode": "DFK40063",
+        "subjectName": "Server Administration",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "FCCN"
+      },
+      {
+        "id": "dit4a_9",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "15:00",
+        "locationName": "Bilik Kuliah 10"
+      },
+      {
+        "id": "dit4a_10",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 3,
+        "startTime": "15:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 10"
+      },
+      {
+        "id": "dit4a_11",
+        "courseCode": "DFN30622",
+        "subjectName": "Embedded Internet of Things",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "FCCN 1"
+      },
+      {
+        "id": "dit4a_12",
+        "courseCode": "DFK40073",
+        "subjectName": "Cloud Computing",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "locationName": "FCCN 1"
+      },
+      {
+        "id": "dit4a_13",
+        "courseCode": "DFN40632",
+        "subjectName": "Structured Cabling in Networking",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "FCCN 2"
+      },
+      {
+        "id": "dit4a_14",
+        "courseCode": "DFN40632",
+        "subjectName": "Structured Cabling in Networking",
+        "dayOfWeek": 4,
+        "startTime": "16:00",
+        "endTime": "17:00",
+        "locationName": "FCCN 2"
+      },
+      {
+        "id": "dit4a_15",
+        "courseCode": "DFC40343",
+        "subjectName": "System Analysis Design",
+        "dayOfWeek": 5,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FIT 1"
+      }
+    ],
+    "DIT4B": [
+      {
+        "id": "dit4b_1",
+        "courseCode": "DFK40063",
+        "subjectName": "Server Administration",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "FCCN 2"
+      },
+      {
+        "id": "dit4b_2",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 1,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 21"
+      },
+      {
+        "id": "dit4b_3",
+        "courseCode": "DFS40303",
+        "subjectName": "Info Security Management System",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "TECC"
+      },
+      {
+        "id": "dit4b_4",
+        "courseCode": "DFC40343",
+        "subjectName": "System Analysis Design",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FHY 1"
+      },
+      {
+        "id": "dit4b_5",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "FCCN 2"
+      },
+      {
+        "id": "dit4b_6",
+        "courseCode": "DFK40063",
+        "subjectName": "Server Administration",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "FCCN"
+      },
+      {
+        "id": "dit4b_7",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "LAC 2"
+      },
+      {
+        "id": "dit4b_8",
+        "courseCode": "DFS40452",
+        "subjectName": "Malware Analysis",
+        "dayOfWeek": 3,
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FHY 2"
+      },
+      {
+        "id": "dit4b_9",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "15:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit4b_10",
+        "courseCode": "DFK40073",
+        "subjectName": "Cloud Computing",
+        "dayOfWeek": 3,
+        "startTime": "15:00",
+        "endTime": "17:00",
+        "locationName": "FCCN 1"
+      },
+      {
+        "id": "dit4b_11",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "LAC 3"
+      },
+      {
+        "id": "dit4b_12",
+        "courseCode": "DFK40073",
+        "subjectName": "Cloud Computing",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "locationName": "FCCN"
+      },
+      {
+        "id": "dit4b_13",
+        "courseCode": "DFS40303",
+        "subjectName": "Info Security Management System",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 2"
+      },
+      {
+        "id": "dit4b_14",
+        "courseCode": "DFC40343",
+        "subjectName": "System Analysis Design",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FHY 1"
+      }
+    ],
+    "DIT4C": [
+      {
+        "id": "dit4c_1",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 1,
+        "startTime": "09:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit4c_2",
+        "courseCode": "DFS40452",
+        "subjectName": "Malware Analysis",
+        "dayOfWeek": 1,
+        "startTime": "10:00",
+        "endTime": "11:00",
+        "locationName": "Dewan Kuliah 1"
+      },
+      {
+        "id": "dit4c_3",
+        "courseCode": "DFC40343",
+        "subjectName": "System Analysis Design",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "FCCN"
+      },
+      {
+        "id": "dit4c_4",
+        "courseCode": "DFK40073",
+        "subjectName": "Cloud Computing",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "FCCN 1"
+      },
+      {
+        "id": "dit4c_5",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FIT 1"
+      },
+      {
+        "id": "dit4c_6",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "15:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit4c_7",
+        "courseCode": "DFS40452",
+        "subjectName": "Malware Analysis",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FNT"
+      },
+      {
+        "id": "dit4c_8",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 3,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Bilik Kuliah 20"
+      },
+      {
+        "id": "dit4c_9",
+        "courseCode": "DFK40063",
+        "subjectName": "Server Administration",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FHY 1"
+      },
+      {
+        "id": "dit4c_10",
+        "courseCode": "DFS40303",
+        "subjectName": "Info Security Management System",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "TECC"
+      },
+      {
+        "id": "dit4c_11",
+        "courseCode": "DFC40343",
+        "subjectName": "System Analysis Design",
+        "dayOfWeek": 4,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FIT 2"
+      },
+      {
+        "id": "dit4c_12",
+        "courseCode": "DFK40073",
+        "subjectName": "Cloud Computing",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "FCCN 1"
+      },
+      {
+        "id": "dit4c_13",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit4c_14",
+        "courseCode": "DFS40303",
+        "subjectName": "Info Security Management System",
+        "dayOfWeek": 5,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit4c_15",
+        "courseCode": "DFK40063",
+        "subjectName": "Server Administration",
+        "dayOfWeek": 5,
+        "startTime": "15:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FHY 1"
+      }
+    ],
+    "DIT4D": [
+      {
+        "id": "dit4d_1",
+        "courseCode": "DFK40063",
+        "subjectName": "Server Administration",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FHY 1"
+      },
+      {
+        "id": "dit4d_2",
+        "courseCode": "DFC40343",
+        "subjectName": "System Analysis Design",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 2"
+      },
+      {
+        "id": "dit4d_3",
+        "courseCode": "DFK40073",
+        "subjectName": "Cloud Computing",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 1"
+      },
+      {
+        "id": "dit4d_4",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "09:00",
+        "locationName": "Bilik Kuliah 3"
+      },
+      {
+        "id": "dit4d_5",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 2,
+        "startTime": "11:00",
+        "endTime": "12:00",
+        "locationName": "TEC 12"
+      },
+      {
+        "id": "dit4d_6",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FAD 2"
+      },
+      {
+        "id": "dit4d_7",
+        "courseCode": "DFK40073",
+        "subjectName": "Cloud Computing",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FAD 2"
+      },
+      {
+        "id": "dit4d_8",
+        "courseCode": "DFK40063",
+        "subjectName": "Server Administration",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FHY 1"
+      },
+      {
+        "id": "dit4d_9",
+        "courseCode": "DFP40443",
+        "subjectName": "Full Stack Web Development",
+        "dayOfWeek": 3,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FHY 1"
+      },
+      {
+        "id": "dit4d_10",
+        "courseCode": "DFP40532",
+        "subjectName": "Business Intelligence",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FIT 1"
+      },
+      {
+        "id": "dit4d_11",
+        "courseCode": "DFP40443",
+        "subjectName": "Full Stack Web Development",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FIT 2"
+      },
+      {
+        "id": "dit4d_12",
+        "courseCode": "DFC40343",
+        "subjectName": "System Analysis Design",
+        "dayOfWeek": 4,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 3"
+      },
+      {
+        "id": "dit4d_13",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Bilik Kuliah 20"
+      },
+      {
+        "id": "dit4d_14",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 20"
+      }
+    ],
+    "DIT4E": [
+      {
+        "id": "dit4e_1",
+        "courseCode": "DFK40073",
+        "subjectName": "Cloud Computing",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FAD 1"
+      },
+      {
+        "id": "dit4e_2",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "12:00",
+        "locationName": "Bilik Kuliah 9"
+      },
+      {
+        "id": "dit4e_3",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 1,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "LAC 1"
+      },
+      {
+        "id": "dit4e_4",
+        "courseCode": "DFP40443",
+        "subjectName": "Full Stack Web Development",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FIT 2"
+      },
+      {
+        "id": "dit4e_5",
+        "courseCode": "DFK40063",
+        "subjectName": "Server Administration",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit4e_6",
+        "courseCode": "DFC40343",
+        "subjectName": "System Analysis Design",
+        "dayOfWeek": 2,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FAD 3"
+      },
+      {
+        "id": "dit4e_7",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FIT 2"
+      },
+      {
+        "id": "dit4e_8",
+        "courseCode": "DFK40073",
+        "subjectName": "Cloud Computing",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "FCCN 2"
+      },
+      {
+        "id": "dit4e_9",
+        "courseCode": "DFC40343",
+        "subjectName": "System Analysis Design",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 1"
+      },
+      {
+        "id": "dit4e_10",
+        "courseCode": "DUE40192",
+        "subjectName": "Professional English for Employment",
+        "dayOfWeek": 3,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "LAC 1"
+      },
+      {
+        "id": "dit4e_11",
+        "courseCode": "DFK40063",
+        "subjectName": "Server Administration",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit4e_12",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 4"
+      },
+      {
+        "id": "dit4e_13",
+        "courseCode": "DFP40443",
+        "subjectName": "Full Stack Web Development",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FIT 1"
+      },
+      {
+        "id": "dit4e_14",
+        "courseCode": "DFP40532",
+        "subjectName": "Business Intelligence",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FIT 2"
+      }
+    ],
+    "DIT5A": [
+      {
+        "id": "dit5a_1",
+        "courseCode": "DFK50093",
+        "subjectName": "Computer Network Security",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit5a_2",
+        "courseCode": "DFN40543",
+        "subjectName": "Enterprise Network",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FNT"
+      },
+      {
+        "id": "dit5a_3",
+        "courseCode": "DFN50563",
+        "subjectName": "Advanced Server Administration",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FHY 2"
+      },
+      {
+        "id": "dit5a_4",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 2,
+        "startTime": "11:00",
+        "endTime": "12:00",
+        "locationName": "Bilik Kuliah 21"
+      },
+      {
+        "id": "dit5a_5",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "FCCN"
+      },
+      {
+        "id": "dit5a_6",
+        "courseCode": "DFT50194",
+        "subjectName": "Integrated Project",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal JTMK"
+      },
+      {
+        "id": "dit5a_7",
+        "courseCode": "DFK50093",
+        "subjectName": "Computer Network Security",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FNP"
+      },
+      {
+        "id": "dit5a_8",
+        "courseCode": "DFK50083",
+        "subjectName": "Python Programming",
+        "dayOfWeek": 3,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FAD 3"
+      },
+      {
+        "id": "dit5a_9",
+        "courseCode": "DFN50563",
+        "subjectName": "Advanced Server Administration",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FHY 2"
+      },
+      {
+        "id": "dit5a_10",
+        "courseCode": "MPU22162",
+        "subjectName": "Responsible AI and Ethic",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FNT"
+      },
+      {
+        "id": "dit5a_11",
+        "courseCode": "DFK50083",
+        "subjectName": "Python Programming",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FIT 2"
+      },
+      {
+        "id": "dit5a_12",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Bilik Kuliah 10"
+      },
+      {
+        "id": "dit5a_13",
+        "courseCode": "DFT50194",
+        "subjectName": "Integrated Project",
+        "dayOfWeek": 5,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal JTMK"
+      },
+      {
+        "id": "dit5a_14",
+        "courseCode": "DFN40543",
+        "subjectName": "Enterprise Network",
+        "dayOfWeek": 5,
+        "startTime": "15:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FNT"
+      }
+    ],
+    "DIT5B": [
+      {
+        "id": "dit5b_1",
+        "courseCode": "DFS40452",
+        "subjectName": "Malware Analysis",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "12:00",
+        "locationName": "Dewan Kuliah 1"
+      },
+      {
+        "id": "dit5b_2",
+        "courseCode": "DFK50093",
+        "subjectName": "Computer Network Security",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FNP"
+      },
+      {
+        "id": "dit5b_3",
+        "courseCode": "MPU22162",
+        "subjectName": "Responsible AI and Ethic",
+        "dayOfWeek": 2,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "FCCN"
+      },
+      {
+        "id": "dit5b_4",
+        "courseCode": "DFK50083",
+        "subjectName": "Python Programming",
+        "dayOfWeek": 2,
+        "startTime": "11:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FAD 2"
+      },
+      {
+        "id": "dit5b_5",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FPR"
+      },
+      {
+        "id": "dit5b_6",
+        "courseCode": "DFT50194",
+        "subjectName": "Integrated Project",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal JTMK"
+      },
+      {
+        "id": "dit5b_7",
+        "courseCode": "DFS50383",
+        "subjectName": "Digital Forensic",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FHY 2"
+      },
+      {
+        "id": "dit5b_8",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 3,
+        "startTime": "11:00",
+        "endTime": "12:00",
+        "locationName": "LAC 3"
+      },
+      {
+        "id": "dit5b_9",
+        "courseCode": "DFK50083",
+        "subjectName": "Python Programming",
+        "dayOfWeek": 3,
+        "startTime": "14:00",
+        "endTime": "18:00",
+        "locationName": "Makmal FAD 2"
+      },
+      {
+        "id": "dit5b_10",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "LAC 2"
+      },
+      {
+        "id": "dit5b_11",
+        "courseCode": "DFS50383",
+        "subjectName": "Digital Forensic",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit5b_12",
+        "courseCode": "DFK50093",
+        "subjectName": "Computer Network Security",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "locationName": "Makmal FNP"
+      },
+      {
+        "id": "dit5b_13",
+        "courseCode": "DFS40452",
+        "subjectName": "Malware Analysis",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit5b_14",
+        "courseCode": "DFT50194",
+        "subjectName": "Integrated Project",
+        "dayOfWeek": 5,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal JTMK"
+      }
+    ],
+    "DIT5C": [
+      {
+        "id": "dit5c_1",
+        "courseCode": "DFP40453",
+        "subjectName": "Mobile Application Development",
+        "dayOfWeek": 1,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "Makmal FIT 2"
+      },
+      {
+        "id": "dit5c_2",
+        "courseCode": "MPU22162",
+        "subjectName": "Responsible AI and Ethic",
+        "dayOfWeek": 1,
+        "startTime": "11:00",
+        "endTime": "12:00",
+        "locationName": "Bilik Kuliah 1"
+      },
+      {
+        "id": "dit5c_3",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 1,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Bilik Kuliah 20"
+      },
+      {
+        "id": "dit5c_4",
+        "courseCode": "DFK50083",
+        "subjectName": "Python Programming",
+        "dayOfWeek": 1,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FAD 1"
+      },
+      {
+        "id": "dit5c_5",
+        "courseCode": "PA",
+        "subjectName": "Perjumpaan PA",
+        "dayOfWeek": 2,
+        "startTime": "12:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FCD"
+      },
+      {
+        "id": "dit5c_6",
+        "courseCode": "DFT50194",
+        "subjectName": "Integrated Project",
+        "dayOfWeek": 2,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal JTMK"
+      },
+      {
+        "id": "dit5c_7",
+        "courseCode": "DFP50463",
+        "subjectName": "Java-Based Application Development",
+        "dayOfWeek": 3,
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "locationName": "Makmal FAD 1"
+      },
+      {
+        "id": "dit5c_8",
+        "courseCode": "DFP40453",
+        "subjectName": "Mobile Application Development",
+        "dayOfWeek": 3,
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "locationName": "Makmal FAD 1"
+      },
+      {
+        "id": "dit5c_9",
+        "courseCode": "DFP50463",
+        "subjectName": "Java-Based Application Development",
+        "dayOfWeek": 4,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit5c_10",
+        "courseCode": "DFK50083",
+        "subjectName": "Python Programming",
+        "dayOfWeek": 4,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal FAD 1"
+      },
+      {
+        "id": "dit5c_11",
+        "courseCode": "DFK50093",
+        "subjectName": "Computer Network Security",
+        "dayOfWeek": 4,
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FIS"
+      },
+      {
+        "id": "dit5c_12",
+        "courseCode": "MPU21082",
+        "subjectName": "Perlembagaan Masyarakat Berintegriti",
+        "dayOfWeek": 5,
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "locationName": "TEC 3"
+      },
+      {
+        "id": "dit5c_13",
+        "courseCode": "DFT50194",
+        "subjectName": "Integrated Project",
+        "dayOfWeek": 5,
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "locationName": "Makmal JTMK"
+      },
+      {
+        "id": "dit5c_14",
+        "courseCode": "DFK50093",
+        "subjectName": "Computer Network Security",
+        "dayOfWeek": 5,
+        "startTime": "15:00",
+        "endTime": "17:00",
+        "locationName": "Makmal FAD 1"
+      }
+    ]
+  }
+}

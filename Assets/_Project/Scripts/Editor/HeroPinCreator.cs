@@ -73,9 +73,12 @@ public static class HeroPinCreator
         heroRt.offsetMax = new Vector2(-216f, heroRt.offsetMax.y);
         EditorUtility.SetDirty(heroRt);
 
-        Sprite pinSprite = RoundedUiSpriteUtility.GetOrCreateIconSprite("Pin");
+        AssetDatabase.Refresh();
+        Sprite heroLogo = LoadOrImportSprite("Assets/_Project/UI/Splash/UI_Hero_PMJWayPin.png");
+        Sprite radialGlow = LoadOrImportSprite("Assets/_Project/UI/Splash/UI_RadialGlow.png");
+        Sprite pinSprite = heroLogo != null ? heroLogo : RoundedUiSpriteUtility.GetOrCreateIconSprite("Pin");
         Sprite circleSprite = RoundedUiSpriteUtility.GetOrCreateRoundedSprite("UI_Pill_56", 128, 56);
-        Sprite borderCircle = RoundedUiSpriteUtility.GetOrCreateRoundedBorderSprite("UI_Border_Pill_56", 128, 56, 4f);
+        Sprite borderCircle = RoundedUiSpriteUtility.GetOrCreateRoundedBorderSprite("UI_Border_Circle_64", 128, 64, 4f);
 
         // Container anchored top-right aligned vertically with Hero_Welcome
         GameObject container = new GameObject(PinContainerName, typeof(RectTransform));
@@ -95,40 +98,43 @@ public static class HeroPinCreator
         hitArea.color = new Color(1f, 1f, 1f, 0f);
         hitArea.raycastTarget = true;
 
-        // 1. Soft circular glow halo behind the pin
-        GameObject haloObj = CreateChild("Halo", container.transform, new Vector2(138f, 138f), new Vector2(0f, 0f));
+        // 1. Soft feathered radial glow halo behind the pin
+        GameObject haloObj = CreateChild("Halo", container.transform, new Vector2(180f, 180f), new Vector2(0f, 4f));
         Image haloImg = haloObj.AddComponent<Image>();
-        haloImg.sprite = circleSprite;
+        haloImg.sprite = radialGlow != null ? radialGlow : circleSprite;
+        haloImg.type = Image.Type.Simple;
         haloImg.preserveAspect = true;
-        haloImg.color = new Color32(0, 229, 255, 38);
+        haloImg.color = new Color32(0, 229, 255, 72);
         haloImg.raycastTarget = false;
 
-        // 2. Expanding radar / GPS pulse ring at the base
-        GameObject pulseObj = CreateChild("PulseRing", container.transform, new Vector2(104f, 104f), new Vector2(0f, -44f));
+        // 2. Expanding true circular radar / GPS pulse ring at the base
+        GameObject pulseObj = CreateChild("PulseRing", container.transform, new Vector2(116f, 116f), new Vector2(0f, -38f));
         Image pulseImg = pulseObj.AddComponent<Image>();
         pulseImg.sprite = borderCircle;
+        pulseImg.type = Image.Type.Simple;
         pulseImg.preserveAspect = true;
-        pulseImg.color = new Color32(0, 229, 255, 130);
+        pulseImg.color = new Color32(0, 229, 255, 145);
         pulseImg.raycastTarget = false;
 
         // 3. Ground oval shadow
-        GameObject shadowObj = CreateChild("Shadow", container.transform, new Vector2(68f, 20f), new Vector2(0f, -44f));
+        GameObject shadowObj = CreateChild("Shadow", container.transform, new Vector2(74f, 20f), new Vector2(0f, -52f));
         Image shadowImg = shadowObj.AddComponent<Image>();
         shadowImg.sprite = circleSprite;
         shadowImg.type = Image.Type.Sliced;
         shadowImg.color = new Color32(0, 229, 255, 65);
         shadowImg.raycastTarget = false;
 
-        // 4. Crisp floating vector map pin
-        GameObject pinObj = CreateChild("PinIcon", container.transform, new Vector2(96f, 96f), new Vector2(0f, 10f));
+        // 4. Glossy official PMJWay Hero Pin
+        GameObject pinObj = CreateChild("PinIcon", container.transform, new Vector2(124f, 124f), new Vector2(0f, 8f));
         Image pinImg = pinObj.AddComponent<Image>();
         pinImg.sprite = pinSprite;
         pinImg.preserveAspect = true;
-        pinImg.color = new Color32(0, 229, 255, 255);
+        pinImg.color = heroLogo != null ? Color.white : (Color)new Color32(0, 229, 255, 255);
         pinImg.raycastTarget = false;
 
         // Wire HeroPinAnimator
         HeroPinAnimator anim = container.AddComponent<HeroPinAnimator>();
+        anim.preservePinColor = heroLogo != null;
         anim.pinRect = pinObj.GetComponent<RectTransform>();
         anim.shadowRect = shadowObj.GetComponent<RectTransform>();
         anim.pulseRingRect = pulseObj.GetComponent<RectTransform>();
@@ -146,6 +152,20 @@ public static class HeroPinCreator
             "PMJWay Animated Hero Pin",
             "Siap! Pin peta animasi telah ditambah di sebelah kanan Hero_Welcome.\n\nSila tekan Ctrl+S untuk simpan scene dan tekan Play untuk lihat animasinya!",
             "OK");
+    }
+
+    private static Sprite LoadOrImportSprite(string assetPath)
+    {
+        TextureImporter imp = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+        if (imp != null && (imp.textureType != TextureImporterType.Sprite || !imp.alphaIsTransparency))
+        {
+            imp.textureType = TextureImporterType.Sprite;
+            imp.spriteImportMode = SpriteImportMode.Single;
+            imp.alphaIsTransparency = true;
+            imp.mipmapEnabled = false;
+            imp.SaveAndReimport();
+        }
+        return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
     }
 
     private static GameObject CreateChild(string name, Transform parent, Vector2 size, Vector2 pos)
