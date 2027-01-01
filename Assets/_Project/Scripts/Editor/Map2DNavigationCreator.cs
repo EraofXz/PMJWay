@@ -51,6 +51,7 @@ public static class Map2DNavigationCreator
         RemoveIfExists(navPanel, "Map2D_TouchLayer");
         RemoveIfExists(navPanel, "Pill_NavModeToggle");
         RemoveIfExists(navPanel, "Btn_Map2DRecenter");
+        RemoveIfExists(navPanel, "Btn_Map2DStyle");
         RemoveIfExists(navPanel, "Banner_Map2DHint");
 
         GameObject oldCam = GameObject.Find("Camera_Map2D");
@@ -202,6 +203,37 @@ public static class Map2DNavigationCreator
         }
         recObj.SetActive(false);
 
+        // 5b. Floating Style Toggle Button ("Blueprint" / "Satelit") left of Recenter (shown only in 2D mode)
+        GameObject styleObj = CreateObj("Btn_Map2DStyle", navPanel);
+        Undo.RegisterCreatedObjectUndo(styleObj, "Create Btn_Map2DStyle");
+        RectTransform stRt = styleObj.GetComponent<RectTransform>();
+        stRt.anchorMin = new Vector2(1f, 0f);
+        stRt.anchorMax = new Vector2(1f, 0f);
+        stRt.pivot = new Vector2(1f, 0f);
+        stRt.anchoredPosition = new Vector2(-152f, 424f);
+        stRt.sizeDelta = new Vector2(196f, 84f);
+
+        Image stBg = styleObj.AddComponent<Image>();
+        stBg.sprite = pillSprite;
+        stBg.type = Image.Type.Sliced;
+        stBg.color = HudSurface;
+
+        GameObject stBorder = CreateObj("Border", styleObj.transform);
+        StretchFull(stBorder.GetComponent<RectTransform>());
+        Image stBImg = stBorder.AddComponent<Image>();
+        stBImg.sprite = borderPillSprite;
+        stBImg.type = Image.Type.Sliced;
+        stBImg.color = BorderCyan;
+        stBImg.raycastTarget = false;
+
+        Button styleBtn = styleObj.AddComponent<Button>();
+        styleBtn.targetGraphic = stBg;
+        styleObj.AddComponent<UiButtonBounce>();
+
+        TMP_Text styleLbl = CreateText("Label", styleObj.transform, "Blueprint", 26f, FontStyles.Bold, AccentCyan, TextAlignmentOptions.Center);
+        StretchFull(styleLbl.GetComponent<RectTransform>());
+        styleObj.SetActive(false);
+
         // 6. Wire always-active Manager_Map2DNavigation under Canvas + connect to NavigationUIController
         GameObject mgrObj = CreateObj("Manager_Map2DNavigation", canvas.transform);
         Undo.RegisterCreatedObjectUndo(mgrObj, "Create Manager_Map2DNavigation");
@@ -210,6 +242,9 @@ public static class Map2DNavigationCreator
         ctrl.pathPreview = Object.FindAnyObjectByType<SimplePathPreview>(FindObjectsInactive.Include);
         ctrl.map2DCamera = mapCam;
         ctrl.campusMapRenderer = mapPlane != null ? mapPlane.GetComponent<MeshRenderer>() : null;
+        ctrl.campusBuildingsRoot = GameObject.Find("Campus_Buildings");
+        ctrl.blueprintBuildingMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Mat_ReportBuildingClay.mat");
+        ctrl.blueprintGroundMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Mat_ReportGroundSlate.mat");
         ctrl.arSession = Object.FindAnyObjectByType<ARSession>(FindObjectsInactive.Include);
         ctrl.arCameraManager = Object.FindAnyObjectByType<ARCameraManager>(FindObjectsInactive.Include);
         ctrl.arTrackingBanner = navPanel.Find("Banner_ArTracking")?.gameObject;
@@ -222,6 +257,8 @@ public static class Map2DNavigationCreator
         ctrl.map2DModeBg = mapBg;
         ctrl.map2DModeLabel = mapLbl;
         ctrl.recenterButton = recBtn;
+        ctrl.mapStyleToggleButton = styleBtn;
+        ctrl.mapStyleToggleLabel = styleLbl;
         ctrl.touchLayerObject = touchLayer;
         ctrl.modeHintBanner = hintBanner;
         ctrl.modeHintText = hintTxt;
@@ -240,7 +277,7 @@ public static class Map2DNavigationCreator
         EditorUtility.DisplayDialog(
             "PMJWay 2D Map Navigation Siap!",
             "- Camera_Map2D (top-down ortografik) dicipta!\n" +
-            "- Butang toggle 'AR | 2D' & butang Recenter ditambah di Panel_Navigation!\n" +
+            "- Butang toggle 'AR | 2D', 'Blueprint / Satelit' & 'Recenter' ditambah di Panel_Navigation!\n" +
             "- Sokongan Drag Pan & Pinch Zoom (New Input System) aktif!\n" +
             "- Auto-fallback ke Mod Peta 2D aktif untuk peranti tanpa ARCore (Honor, Vivo, dll.)!\n\n" +
             "Tekan Ctrl+S untuk simpan scene.",

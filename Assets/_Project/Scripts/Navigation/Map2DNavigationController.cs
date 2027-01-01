@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -29,6 +30,9 @@ public class Map2DNavigationController : MonoBehaviour
     public Camera map2DCamera;
     public Camera arMainCamera;
     public MeshRenderer campusMapRenderer;
+    public GameObject campusBuildingsRoot;
+    public Material blueprintBuildingMaterial;
+    public Material blueprintGroundMaterial;
     public ARSession arSession;
     public ARCameraManager arCameraManager;
 
@@ -45,6 +49,9 @@ public class Map2DNavigationController : MonoBehaviour
     public Image map2DModeBg;
     public TMP_Text map2DModeLabel;
     public Button recenterButton;
+    public Button mapStyleToggleButton;
+    public TMP_Text mapStyleToggleLabel;
+    public bool useBlueprintStyle = false;
     public GameObject touchLayerObject;
     public GameObject modeHintBanner;
     public TMP_Text modeHintText;
@@ -55,7 +62,7 @@ public class Map2DNavigationController : MonoBehaviour
     public float maxOrthoSize = 155f;
     public float defaultOrthoSize = 55f;
     public float routeLineWidth2D = 1.85f;
-    public float routeHeightOffset2D = 2.5f;
+    public float routeHeightOffset2D = 5.0f;
 
     public bool Is2DModeActive { get; private set; }
     public bool IsDeviceArSupported { get; private set; } = true;
@@ -65,8 +72,18 @@ public class Map2DNavigationController : MonoBehaviour
     private bool isNavigationOpen;
 
     // Saved original AR state so switching back to AR is 100% lossless
+    private struct BuildingRendererState
+    {
+        public MeshRenderer renderer;
+        public bool wasEnabled;
+        public Material origMaterial;
+    }
+
     private bool cachedMapRendererWasEnabled;
+    private Material origCampusMapMaterial;
     private bool hasCachedMapState;
+    private readonly List<BuildingRendererState> cachedBuildingStates = new List<BuildingRendererState>();
+    private bool hasCachedBuildingStates;
     private float origLineWidth = 0.2f;
     private float origPathHeightOffset = 0.25f;
     private bool hasCachedLineState;
@@ -150,9 +167,15 @@ public class Map2DNavigationController : MonoBehaviour
             recenterButton.onClick.RemoveListener(FrameCurrentRoute);
             recenterButton.onClick.AddListener(FrameCurrentRoute);
         }
+        if (mapStyleToggleButton != null)
+        {
+            mapStyleToggleButton.onClick.RemoveListener(Toggle2DMapStyle);
+            mapStyleToggleButton.onClick.AddListener(Toggle2DMapStyle);
+        }
 
         Set2DVisualsActive(false);
         RefreshModeButtonsUI();
+        RefreshMapStyleButtonUI();
     }
 
     private void Update()
@@ -361,9 +384,11 @@ public class Map2DNavigationController : MonoBehaviour
 
         // 2. Activate 2D camera, touch layer, Recenter button, and toggle pill FIRST so UI never gets stuck
         EnsureCampusMapVisibleFor2D();
+        Apply2DMapStyle();
         BoostRouteLineFor2D();
         Set2DVisualsActive(true);
         RefreshModeButtonsUI();
+        RefreshMapStyleButtonUI();
 
         // 3. Create/update map markers safely (Android URP shader-stripping proof)
         try
@@ -403,10 +428,111 @@ public class Map2DNavigationController : MonoBehaviour
         if (map2DCamera != null) map2DCamera.enabled = active;
         if (touchLayerObject != null) touchLayerObject.SetActive(active);
         if (recenterButton != null) recenterButton.gameObject.SetActive(active);
+        if (mapStyleToggleButton != null) mapStyleToggleButton.gameObject.SetActive(active);
         if (startMarkerObj != null) startMarkerObj.SetActive(active);
         if (destMarkerObj != null) destMarkerObj.SetActive(active);
         if (destPulseObj != null) destPulseObj.SetActive(active);
         if (!active && modeHintBanner != null) modeHintBanner.SetActive(false);
+    }
+
+    public void Toggle2DMapStyle()
+    {
+        useBlueprintStyle = !useBlueprintStyle;
+        if (Is2DModeActive && isNavigationOpen)
+        {
+            Apply2DMapStyle();
+            bool en = SettingsManager.UseEnglish;
+            if (!IsDeviceArSupported)
+            {
+                ShowModeHint(
+                    en ? "2D Map Mode active (ARCore not supported on this device)"
+                       : "Mod Peta 2D aktif (ARCore tidak disokong pada peranti ini)",
+                    AccentAmber);
+            }
+            else if (useBlueprintStyle)
+            {
+                ShowModeHint(
+                    en ? "Blueprint View - Drag & Pinch Zoom"
+                       : "Peta Blueprint - Seret & Zoom",
+                    AccentCyan);
+            }
+            else
+            {
+                ShowModeHint(
+                    en ? "2D Campus Map - Drag & Pinch Zoom"
+                       : "Peta Kampus 2D - Seret & Zoom",
+                    AccentCyan);
+            }
+        }
+        RefreshMapStyleButtonUI();
+    }
+
+    private void CacheBuildingStatesIfNeeded()
+    {
+        if (hasCachedBuildingStates) return;
+        if (campusBuildingsRoot == null) campusBuildingsRoot = GameObject.Find("Campus_Buildings");
+        if (campusBuildingsRoot == null) return;
+
+        cachedBuildingStates.Clear();
+        MeshRenderer[] renderers = campusBuildingsRoot.GetComponentsInChildren<MeshRenderer>(true);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            MeshRenderer mr = renderers[i];
+            if (mr == null) continue;
+            cachedBuildingStates.Add(new BuildingRendererState
+            {
+                renderer = mr,
+                wasEnabled = mr.enabled,
+                origMaterial = mr.sharedMaterial
+            });
+        }
+        hasCachedBuildingStates = true;
+    }
+
+    private void Apply2DMapStyle()
+    {
+        EnsureCampusMapVisibleFor2D();
+        CacheBuildingStatesIfNeeded();
+
+        if (useBlueprintStyle)
+        {
+            if (campusMapRenderer != null && blueprintGroundMaterial != null)
+            {
+                campusMapRenderer.sharedMaterial = blueprintGroundMaterial;
+            }
+            for (int i = 0; i < cachedBuildingStates.Count; i++)
+            {
+                BuildingRendererState st = cachedBuildingStates[i];
+                if (st.renderer == null) continue;
+                if (blueprintBuildingMaterial != null) st.renderer.sharedMaterial = blueprintBuildingMaterial;
+                st.renderer.enabled = true;
+            }
+        }
+        else
+        {
+            if (campusMapRenderer != null && origCampusMapMaterial != null)
+            {
+                campusMapRenderer.sharedMaterial = origCampusMapMaterial;
+            }
+            for (int i = 0; i < cachedBuildingStates.Count; i++)
+            {
+                BuildingRendererState st = cachedBuildingStates[i];
+                if (st.renderer == null) continue;
+                st.renderer.sharedMaterial = st.origMaterial;
+                st.renderer.enabled = st.wasEnabled;
+            }
+        }
+
+        RefreshMapStyleButtonUI();
+    }
+
+    private void RefreshMapStyleButtonUI()
+    {
+        if (mapStyleToggleLabel == null) return;
+        bool en = SettingsManager.UseEnglish;
+        mapStyleToggleLabel.text = useBlueprintStyle
+            ? (en ? "Satellite" : "Satelit")
+            : "Blueprint";
     }
 
     private void EnsureCampusMapVisibleFor2D()
@@ -416,11 +542,16 @@ public class Map2DNavigationController : MonoBehaviour
             GameObject mapObj = GameObject.Find("CampusMapPlane");
             if (mapObj != null) campusMapRenderer = mapObj.GetComponent<MeshRenderer>();
         }
+        if (campusBuildingsRoot == null)
+        {
+            campusBuildingsRoot = GameObject.Find("Campus_Buildings");
+        }
         if (campusMapRenderer == null) return;
 
         if (!hasCachedMapState)
         {
             cachedMapRendererWasEnabled = campusMapRenderer.enabled;
+            origCampusMapMaterial = campusMapRenderer.sharedMaterial;
             hasCachedMapState = true;
         }
         campusMapRenderer.enabled = true;
@@ -431,7 +562,21 @@ public class Map2DNavigationController : MonoBehaviour
         if (campusMapRenderer != null && hasCachedMapState)
         {
             campusMapRenderer.enabled = cachedMapRendererWasEnabled;
+            if (origCampusMapMaterial != null) campusMapRenderer.sharedMaterial = origCampusMapMaterial;
             hasCachedMapState = false;
+        }
+
+        if (hasCachedBuildingStates)
+        {
+            for (int i = 0; i < cachedBuildingStates.Count; i++)
+            {
+                BuildingRendererState st = cachedBuildingStates[i];
+                if (st.renderer == null) continue;
+                st.renderer.sharedMaterial = st.origMaterial;
+                st.renderer.enabled = st.wasEnabled;
+            }
+            hasCachedBuildingStates = false;
+            cachedBuildingStates.Clear();
         }
     }
 
@@ -479,15 +624,15 @@ public class Map2DNavigationController : MonoBehaviour
 
         if (startMarkerObj == null)
         {
-            startMarkerObj = CreateMarkerDisc("Map2D_StartMarker", AccentCyan, 3.2f, 3.2f, templateMat);
+            startMarkerObj = CreateMarkerDisc("Map2D_StartMarker", AccentCyan, 3.2f, 5.5f, templateMat);
         }
         if (destMarkerObj == null)
         {
-            destMarkerObj = CreateMarkerDisc("Map2D_DestMarker", new Color32(239, 68, 68, 255), 3.6f, 3.4f, templateMat);
+            destMarkerObj = CreateMarkerDisc("Map2D_DestMarker", new Color32(239, 68, 68, 255), 3.6f, 5.7f, templateMat);
         }
         if (destPulseObj == null)
         {
-            destPulseObj = CreateMarkerDisc("Map2D_DestPulse", new Color32(245, 158, 11, 140), 5.0f, 3.1f, templateMat);
+            destPulseObj = CreateMarkerDisc("Map2D_DestPulse", new Color32(245, 158, 11, 140), 5.0f, 5.3f, templateMat);
         }
     }
 
@@ -546,15 +691,15 @@ public class Map2DNavigationController : MonoBehaviour
 
         if (startMarkerObj != null)
         {
-            startMarkerObj.transform.position = new Vector3(startPos.x, 3.2f, startPos.z);
+            startMarkerObj.transform.position = new Vector3(startPos.x, 5.5f, startPos.z);
         }
         if (destMarkerObj != null)
         {
-            destMarkerObj.transform.position = new Vector3(destPos.x, 3.4f, destPos.z);
+            destMarkerObj.transform.position = new Vector3(destPos.x, 5.7f, destPos.z);
         }
         if (destPulseObj != null)
         {
-            destPulseObj.transform.position = new Vector3(destPos.x, 3.05f, destPos.z);
+            destPulseObj.transform.position = new Vector3(destPos.x, 5.3f, destPos.z);
             float pulse = 4.2f + Mathf.PingPong(Time.unscaledTime * 3.8f, 3.4f);
             destPulseObj.transform.localScale = new Vector3(pulse, 0.15f, pulse);
         }
@@ -652,9 +797,9 @@ public class Map2DNavigationController : MonoBehaviour
     {
         if (campusMapRenderer == null) return new Vector3(pos.x, cameraHeight, pos.z);
         Bounds b = campusMapRenderer.bounds;
-        float pad = 25f;
-        float cx = Mathf.Clamp(pos.x, b.min.x - pad, b.max.x + pad);
-        float cz = Mathf.Clamp(pos.z, b.min.z - pad, b.max.z + pad);
+        float topInsetZ = b.size.z * 0.15f;
+        float cx = Mathf.Clamp(pos.x, b.min.x, b.max.x);
+        float cz = Mathf.Clamp(pos.z, b.min.z, b.max.z - topInsetZ);
         return new Vector3(cx, cameraHeight, cz);
     }
 
@@ -670,6 +815,7 @@ public class Map2DNavigationController : MonoBehaviour
 
     private void HandleLanguageChanged(bool _)
     {
+        RefreshMapStyleButtonUI();
         if (Is2DModeActive && isNavigationOpen)
         {
             bool en = SettingsManager.UseEnglish;
@@ -679,6 +825,13 @@ public class Map2DNavigationController : MonoBehaviour
                     en ? "2D Map Mode active (ARCore not supported on this device)"
                        : "Mod Peta 2D aktif (ARCore tidak disokong pada peranti ini)",
                     AccentAmber);
+            }
+            else if (useBlueprintStyle)
+            {
+                ShowModeHint(
+                    en ? "Blueprint View - Drag & Pinch Zoom"
+                       : "Peta Blueprint - Seret & Zoom",
+                    AccentCyan);
             }
             else
             {
