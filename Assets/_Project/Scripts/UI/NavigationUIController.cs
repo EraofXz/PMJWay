@@ -14,6 +14,7 @@ public class NavigationUIController : MonoBehaviour
     [Header("Navigation Managers")]
     public SimplePathPreview pathPreview;
     public PathArrowSpawner arrowSpawner;
+    public Map2DNavigationController map2DController;
 
     [Header("Optional Walking Test / AR Origin")]
     [Tooltip("Assign Main Camera here so distance & arrows follow your live position.")]
@@ -1231,7 +1232,10 @@ public class NavigationUIController : MonoBehaviour
 
     private void BeginActiveNavigation()
     {
-        SetArCameraActive(true);
+        if (map2DController == null)
+        {
+            map2DController = FindAnyObjectByType<Map2DNavigationController>(FindObjectsInactive.Include);
+        }
 
         if (mainMenuPanel != null)
         {
@@ -1246,6 +1250,17 @@ public class NavigationUIController : MonoBehaviour
         isNavigating = true;
         hasAnnouncedArrival = false;
         lastVoiceTurnBucket = string.Empty;
+
+        // Delegate AR vs 2D Map activation to Map2DNavigationController so non-ARCore devices
+        // smoothly open 2D Campus Map Mode without triggering a black screen or ARCore error.
+        if (map2DController != null)
+        {
+            map2DController.OnNavigationStarted();
+        }
+        else
+        {
+            SetArCameraActive(true);
+        }
 
         if (voiceGuidance != null && pathPreview != null)
         {
@@ -1265,6 +1280,10 @@ public class NavigationUIController : MonoBehaviour
         lastVoiceTurnBucket = string.Empty;
         startedFromOutdoorGps = false;
 
+        if (map2DController != null)
+        {
+            map2DController.OnNavigationStopped();
+        }
         SetArCameraActive(false);
 
         if (voiceGuidance != null)
@@ -1342,6 +1361,11 @@ public class NavigationUIController : MonoBehaviour
         }
 
         ApplyRouteTargets(selectedStart, selectedDest, liveUserTransform);
+
+        if (map2DController != null)
+        {
+            map2DController.OnRouteUpdated();
+        }
     }
 
     private void UpdateDestinationHeaderAndDetails(Transform selectedDest)
