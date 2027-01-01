@@ -542,12 +542,15 @@ public static class OnboardingFlowCreator
         sLe.flexibleHeight = 0f;
         ctrl.permSubtitleText = sub;
 
-        // 3 Permission Rows Card (flexibly fills available vertical room!)
+        // 3 Permission Rows Card (compact fixed height so rows never stretch giant on tall phones!)
+        GameObject topSpacer = CreateObj("Spacer_Top", step.transform);
+        topSpacer.AddComponent<LayoutElement>().flexibleHeight = 0.5f;
+
         GameObject card = CreateObj("Card_Permissions", step.transform);
         LayoutElement cLe = card.AddComponent<LayoutElement>();
-        cLe.minHeight = 420f;
-        cLe.preferredHeight = 560f;
-        cLe.flexibleHeight = 1f;
+        cLe.minHeight = 470f;
+        cLe.preferredHeight = 500f;
+        cLe.flexibleHeight = 0f;
         Image cBg = card.AddComponent<Image>();
         cBg.sprite = cardSprite;
         cBg.type = Image.Type.Sliced;
@@ -563,18 +566,26 @@ public static class OnboardingFlowCreator
         cBorder.AddComponent<LayoutElement>().ignoreLayout = true;
 
         VerticalLayoutGroup vl = card.AddComponent<VerticalLayoutGroup>();
-        vl.padding = new RectOffset(28, 28, 28, 28);
-        vl.spacing = 22f;
+        vl.padding = new RectOffset(24, 24, 24, 24);
+        vl.spacing = 18f;
         vl.childControlWidth = true;
         vl.childControlHeight = true;
         vl.childForceExpandWidth = true;
-        vl.childForceExpandHeight = true;
+        vl.childForceExpandHeight = false;
 
-        BuildPermissionRow(card.transform, "Row_Camera", "CAM", AccentCyan, "Kamera AR", "Untuk anak panah panduan arah", chipSprite, out ctrl.camTitleText, out ctrl.camDescText);
-        BuildPermissionRow(card.transform, "Row_Mic", "MIC", AccentCyan, "Mikrofon", "Untuk carian bilik dengan suara", chipSprite, out ctrl.micTitleText, out ctrl.micDescText);
-        BuildPermissionRow(card.transform, "Row_Offline", "OFF", AccentAmber, "Storan Offline", "Simpan peta & jadual tanpa data", chipSprite, out ctrl.offlineTitleText, out ctrl.offlineDescText);
+        Sprite camIcon = LoadUiIcon("Assets/_Project/UI/UI_Icon_Camera.png");
+        Sprite micIcon = LoadUiIcon("Assets/_Project/UI/UI_Icon_Mic.png");
+        Sprite pinIcon = LoadUiIcon("Assets/_Project/UI/UI_Icon_Pin.png");
+        Sprite chkIcon = LoadUiIcon("Assets/_Project/UI/UI_Icon_Check.png");
+
+        BuildPermissionRow(card.transform, "Row_Camera", camIcon, "CAM", AccentCyan, "Kamera AR", "Untuk anak panah panduan arah", chipSprite, chkIcon, out ctrl.camTitleText, out ctrl.camDescText);
+        BuildPermissionRow(card.transform, "Row_Mic", micIcon, "MIC", AccentCyan, "Mikrofon", "Untuk carian bilik dengan suara", chipSprite, chkIcon, out ctrl.micTitleText, out ctrl.micDescText);
+        BuildPermissionRow(card.transform, "Row_Offline", pinIcon, "OFF", AccentAmber, "Storan Offline", "Simpan peta & jadual tanpa data", chipSprite, chkIcon, out ctrl.offlineTitleText, out ctrl.offlineDescText);
 
         cBorder.transform.SetAsLastSibling();
+
+        GameObject botSpacer = CreateObj("Spacer_Bottom", step.transform);
+        botSpacer.AddComponent<LayoutElement>().flexibleHeight = 1f;
 
         // T&C Toggle Row
         GameObject agreeRow = CreateObj("Row_TacAgree", step.transform);
@@ -643,9 +654,28 @@ public static class OnboardingFlowCreator
         return step;
     }
 
-    private static void BuildPermissionRow(Transform parent, string name, string badgeTxt, Color badgeCol, string title, string desc, Sprite chipSprite, out TMP_Text titleOut, out TMP_Text descOut)
+    private static Sprite LoadUiIcon(string assetPath)
+    {
+        TextureImporter imp = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+        if (imp != null && (imp.textureType != TextureImporterType.Sprite || !imp.alphaIsTransparency))
+        {
+            imp.textureType = TextureImporterType.Sprite;
+            imp.spriteImportMode = SpriteImportMode.Single;
+            imp.alphaIsTransparency = true;
+            imp.mipmapEnabled = false;
+            imp.SaveAndReimport();
+        }
+        return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+    }
+
+    private static void BuildPermissionRow(Transform parent, string name, Sprite iconSprite, string fallbackBadgeTxt, Color badgeCol, string title, string desc, Sprite chipSprite, Sprite checkIcon, out TMP_Text titleOut, out TMP_Text descOut)
     {
         GameObject row = CreateObj(name, parent);
+        LayoutElement rowLe = row.AddComponent<LayoutElement>();
+        rowLe.minHeight = 128f;
+        rowLe.preferredHeight = 138f;
+        rowLe.flexibleHeight = 0f;
+
         Image rBg = row.AddComponent<Image>();
         rBg.sprite = chipSprite;
         rBg.type = Image.Type.Sliced;
@@ -660,45 +690,144 @@ public static class OnboardingFlowCreator
         hl.childForceExpandWidth = false;
         hl.childForceExpandHeight = false;
 
-        // Icon badge
+        // Icon badge (crisp vector icon instead of text)
         GameObject iconObj = CreateObj("Badge", row.transform);
         LayoutElement iLe = iconObj.AddComponent<LayoutElement>();
-        iLe.preferredWidth = 96f;
-        iLe.preferredHeight = 96f;
+        iLe.preferredWidth = 88f;
+        iLe.preferredHeight = 88f;
         Image iBg = iconObj.AddComponent<Image>();
         iBg.sprite = chipSprite;
         iBg.type = Image.Type.Sliced;
         iBg.color = new Color(badgeCol.r, badgeCol.g, badgeCol.b, 0.18f);
-        TMP_Text iLbl = CreateText("Txt", iconObj.transform, badgeTxt, 26f, FontStyles.Bold, badgeCol, TextAlignmentOptions.Center);
-        StretchFull(iLbl.GetComponent<RectTransform>());
+
+        if (iconSprite != null)
+        {
+            GameObject glyph = CreateObj("Icon", iconObj.transform);
+            RectTransform gRt = glyph.GetComponent<RectTransform>();
+            gRt.anchorMin = gRt.anchorMax = new Vector2(0.5f, 0.5f);
+            gRt.sizeDelta = new Vector2(46f, 46f);
+            Image gImg = glyph.AddComponent<Image>();
+            gImg.sprite = iconSprite;
+            gImg.preserveAspect = true;
+            gImg.color = badgeCol;
+            gImg.raycastTarget = false;
+        }
+        else
+        {
+            TMP_Text iLbl = CreateText("Txt", iconObj.transform, fallbackBadgeTxt, 24f, FontStyles.Bold, badgeCol, TextAlignmentOptions.Center);
+            StretchFull(iLbl.GetComponent<RectTransform>());
+        }
 
         // Text column
         GameObject col = CreateObj("InfoCol", row.transform);
         col.AddComponent<LayoutElement>().flexibleWidth = 1f;
         VerticalLayoutGroup cvl = col.AddComponent<VerticalLayoutGroup>();
-        cvl.spacing = 6f;
+        cvl.spacing = 4f;
         cvl.childControlWidth = true;
         cvl.childControlHeight = true;
         cvl.childForceExpandWidth = true;
         cvl.childForceExpandHeight = false;
 
-        titleOut = CreateText("Title", col.transform, title, 38f, FontStyles.Bold, TextPrimary, TextAlignmentOptions.MidlineLeft);
-        titleOut.gameObject.AddComponent<LayoutElement>().preferredHeight = 48f;
-        descOut = CreateText("Desc", col.transform, desc, 28f, FontStyles.Normal, TextMuted, TextAlignmentOptions.MidlineLeft);
+        titleOut = CreateText("Title", col.transform, title, 36f, FontStyles.Bold, TextPrimary, TextAlignmentOptions.MidlineLeft);
+        titleOut.gameObject.AddComponent<LayoutElement>().preferredHeight = 44f;
+        descOut = CreateText("Desc", col.transform, desc, 26f, FontStyles.Normal, TextMuted, TextAlignmentOptions.MidlineLeft);
         descOut.textWrappingMode = TextWrappingModes.Normal;
-        descOut.gameObject.AddComponent<LayoutElement>().preferredHeight = 42f;
+        descOut.gameObject.AddComponent<LayoutElement>().preferredHeight = 36f;
 
-        // Green check dot
+        // Green checkmark icon badge
         GameObject chk = CreateObj("CheckDot", row.transform);
         LayoutElement cLe = chk.AddComponent<LayoutElement>();
-        cLe.preferredWidth = 58f;
-        cLe.preferredHeight = 58f;
+        cLe.preferredWidth = 54f;
+        cLe.preferredHeight = 54f;
         Image cBg = chk.AddComponent<Image>();
         cBg.sprite = chipSprite;
         cBg.type = Image.Type.Sliced;
         cBg.color = new Color(0.20f, 0.83f, 0.60f, 0.22f);
-        TMP_Text cTxt = CreateText("OK", chk.transform, "OK", 22f, FontStyles.Bold, AccentGreen, TextAlignmentOptions.Center);
-        StretchFull(cTxt.GetComponent<RectTransform>());
+
+        if (checkIcon != null)
+        {
+            GameObject cGlyph = CreateObj("Icon_Check", chk.transform);
+            RectTransform cgRt = cGlyph.GetComponent<RectTransform>();
+            cgRt.anchorMin = cgRt.anchorMax = new Vector2(0.5f, 0.5f);
+            cgRt.sizeDelta = new Vector2(30f, 30f);
+            Image cgImg = cGlyph.AddComponent<Image>();
+            cgImg.sprite = checkIcon;
+            cgImg.preserveAspect = true;
+            cgImg.color = AccentGreen;
+            cgImg.raycastTarget = false;
+        }
+        else
+        {
+            TMP_Text cTxt = CreateText("OK", chk.transform, "OK", 22f, FontStyles.Bold, AccentGreen, TextAlignmentOptions.Center);
+            StretchFull(cTxt.GetComponent<RectTransform>());
+        }
+    }
+
+    private static Transform EnsureProfileScrollable(Transform profile)
+    {
+        Transform existingContent = profile.Find("Scroll_Profile/Viewport/Content");
+        if (existingContent != null) return existingContent;
+
+        // Collect all current direct children of Panel_Profile before wrapping
+        List<Transform> existingChildren = new List<Transform>();
+        for (int i = 0; i < profile.childCount; i++)
+        {
+            existingChildren.Add(profile.GetChild(i));
+        }
+
+        // Copy padding/spacing from Panel_Profile's VerticalLayoutGroup if present, then remove it from root
+        RectOffset pad = new RectOffset(48, 48, 72, 240);
+        float spacing = 22f;
+        VerticalLayoutGroup oldVlg = profile.GetComponent<VerticalLayoutGroup>();
+        if (oldVlg != null)
+        {
+            pad = new RectOffset(oldVlg.padding.left, oldVlg.padding.right, oldVlg.padding.top, Mathf.Max(oldVlg.padding.bottom, 240));
+            spacing = oldVlg.spacing;
+            Undo.DestroyObjectImmediate(oldVlg);
+        }
+
+        GameObject scrollObj = CreateObj("Scroll_Profile", profile);
+        Undo.RegisterCreatedObjectUndo(scrollObj, "Create Scroll_Profile");
+        StretchFull(scrollObj.GetComponent<RectTransform>());
+        Image scImg = scrollObj.AddComponent<Image>();
+        scImg.color = new Color(0f, 0f, 0f, 0f);
+        ScrollRect sr = scrollObj.AddComponent<ScrollRect>();
+        sr.horizontal = false;
+        sr.vertical = true;
+        sr.movementType = ScrollRect.MovementType.Elastic;
+        sr.scrollSensitivity = 28f;
+
+        GameObject viewport = CreateObj("Viewport", scrollObj.transform);
+        StretchFull(viewport.GetComponent<RectTransform>());
+        viewport.AddComponent<RectMask2D>();
+        sr.viewport = viewport.GetComponent<RectTransform>();
+
+        GameObject content = CreateObj("Content", viewport.transform);
+        RectTransform cRt = content.GetComponent<RectTransform>();
+        cRt.anchorMin = new Vector2(0f, 1f);
+        cRt.anchorMax = new Vector2(1f, 1f);
+        cRt.pivot = new Vector2(0.5f, 1f);
+        cRt.anchoredPosition = Vector2.zero;
+        cRt.sizeDelta = Vector2.zero;
+
+        VerticalLayoutGroup cvl = content.AddComponent<VerticalLayoutGroup>();
+        cvl.padding = pad;
+        cvl.spacing = spacing;
+        cvl.childControlWidth = true;
+        cvl.childControlHeight = true;
+        cvl.childForceExpandWidth = true;
+        cvl.childForceExpandHeight = false;
+
+        ContentSizeFitter csf = content.AddComponent<ContentSizeFitter>();
+        csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        sr.content = cRt;
+
+        for (int i = 0; i < existingChildren.Count; i++)
+        {
+            Undo.SetTransformParent(existingChildren[i], content.transform, "Move Profile child into Scroll_Profile");
+        }
+
+        return content.transform;
     }
 
     private static bool AddProfileMyClassCard(Transform canvasRoot, Sprite cardSprite, Sprite borderSprite, Sprite pillSprite, OnboardingFlowController ctrl)
@@ -706,8 +835,7 @@ public static class OnboardingFlowCreator
         Transform profile = canvasRoot.Find("Panel_Profile");
         if (profile == null) return false;
 
-        Transform parentTarget = profile.Find("Scroll_Profile/Viewport/Content");
-        if (parentTarget == null) parentTarget = profile;
+        Transform parentTarget = EnsureProfileScrollable(profile);
 
         Transform existing = parentTarget.Find("Card_MyClass");
         if (existing != null) Undo.DestroyObjectImmediate(existing.gameObject);
