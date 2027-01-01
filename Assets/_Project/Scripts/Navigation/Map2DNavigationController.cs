@@ -27,6 +27,7 @@ public class Map2DNavigationController : MonoBehaviour
     public NavigationUIController navigationUI;
     public SimplePathPreview pathPreview;
     public Camera map2DCamera;
+    public Camera arMainCamera;
     public MeshRenderer campusMapRenderer;
     public ARSession arSession;
     public ARCameraManager arCameraManager;
@@ -97,6 +98,8 @@ public class Map2DNavigationController : MonoBehaviour
         if (pathPreview == null) pathPreview = FindAnyObjectByType<SimplePathPreview>(FindObjectsInactive.Include);
         if (arSession == null) arSession = FindAnyObjectByType<ARSession>(FindObjectsInactive.Include);
         if (arCameraManager == null) arCameraManager = FindAnyObjectByType<ARCameraManager>(FindObjectsInactive.Include);
+        if (arMainCamera == null && arCameraManager != null) arMainCamera = arCameraManager.GetComponent<Camera>();
+        if (arMainCamera == null) arMainCamera = Camera.main;
 
         if (campusMapRenderer == null)
         {
@@ -228,6 +231,7 @@ public class Map2DNavigationController : MonoBehaviour
     {
         isNavigationOpen = false;
         Set2DVisualsActive(false);
+        if (arMainCamera != null) arMainCamera.enabled = true;
         RestoreRouteLineDefaults();
         RestoreCampusMapState();
     }
@@ -328,6 +332,7 @@ public class Map2DNavigationController : MonoBehaviour
         RestoreRouteLineDefaults();
         RestoreCampusMapState();
 
+        if (arMainCamera != null) arMainCamera.enabled = true;
         if (arSession != null)
         {
             arSession.matchFrameRateRequested = false;
@@ -344,19 +349,36 @@ public class Map2DNavigationController : MonoBehaviour
 
     private void Enter2DMode(bool showUnsupportedBanner)
     {
-        // Pause AR hardware in 2D mode so non-ARCore devices never show a black screen or install popup
+        // 1. Pause AR hardware & disable AR Main Camera so Camera_Map2D cleanly owns the URP viewport
         if (arSession != null) arSession.enabled = false;
         if (arCameraManager != null) arCameraManager.enabled = false;
+        if (arMainCamera == null && arCameraManager != null) arMainCamera = arCameraManager.GetComponent<Camera>();
+        if (arMainCamera != null && arMainCamera != map2DCamera) arMainCamera.enabled = false;
         MobileFrameRateBootstrap.ApplyHighRefreshRate();
 
         if (arTrackingBanner != null) arTrackingBanner.SetActive(false);
         if (onTrackPill != null) onTrackPill.SetActive(false);
 
+        // 2. Activate 2D camera, touch layer, Recenter button, and toggle pill FIRST so UI never gets stuck
         EnsureCampusMapVisibleFor2D();
         BoostRouteLineFor2D();
-        EnsureMapMarkersExist();
         Set2DVisualsActive(true);
-        UpdateMarkersPositionAndPulse();
+        RefreshModeButtonsUI();
+
+        // 3. Create/update map markers safely (Android URP shader-stripping proof)
+        try
+        {
+            EnsureMapMarkersExist();
+            if (startMarkerObj != null) startMarkerObj.SetActive(true);
+            if (destMarkerObj != null) destMarkerObj.SetActive(true);
+            if (destPulseObj != null) destPulseObj.SetActive(true);
+            UpdateMarkersPositionAndPulse();
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogWarning($"[PMJWay Map2D] Marker creation warning: {ex.Message}");
+        }
+
         FrameCurrentRoute();
 
         bool en = SettingsManager.UseEnglish;
@@ -374,8 +396,6 @@ public class Map2DNavigationController : MonoBehaviour
                    : "Peta Kampus 2D - Seret & Zoom",
                 AccentCyan);
         }
-
-        RefreshModeButtonsUI();
     }
 
     private void Set2DVisualsActive(bool active)
@@ -450,21 +470,28 @@ public class Map2DNavigationController : MonoBehaviour
 
     private void EnsureMapMarkersExist()
     {
+        Material templateMat = null;
+        if (pathPreview != null)
+        {
+            LineRenderer lr = pathPreview.GetComponent<LineRenderer>();
+            if (lr != null && lr.sharedMaterial != null) templateMat = lr.sharedMaterial;
+        }
+
         if (startMarkerObj == null)
         {
-            startMarkerObj = CreateMarkerDisc("Map2D_StartMarker", AccentCyan, 3.2f, 3.2f);
+            startMarkerObj = CreateMarkerDisc("Map2D_StartMarker", AccentCyan, 3.2f, 3.2f, templateMat);
         }
         if (destMarkerObj == null)
         {
-            destMarkerObj = CreateMarkerDisc("Map2D_DestMarker", new Color32(239, 68, 68, 255), 3.6f, 3.4f);
+            destMarkerObj = CreateMarkerDisc("Map2D_DestMarker", new Color32(239, 68, 68, 255), 3.6f, 3.4f, templateMat);
         }
         if (destPulseObj == null)
         {
-            destPulseObj = CreateMarkerDisc("Map2D_DestPulse", new Color32(245, 158, 11, 140), 5.0f, 3.1f);
+            destPulseObj = CreateMarkerDisc("Map2D_DestPulse", new Color32(245, 158, 11, 140), 5.0f, 3.1f, templateMat);
         }
     }
 
-    private static GameObject CreateMarkerDisc(string name, Color color, float diameter, float yPos)
+    private static GameObject CreateMarkerDisc(string name, Color color, float diameter, float yPos, Material templateMat)
     {
         GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         obj.name = name;
@@ -477,10 +504,29 @@ public class Map2DNavigationController : MonoBehaviour
         Renderer r = obj.GetComponent<Renderer>();
         if (r != null)
         {
-            Shader unlit = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Unlit/Color") ?? Shader.Find("Standard");
-            Material mat = new Material(unlit);
-            mat.color = color;
-            r.sharedMaterial = mat;
+            Material mat = null;
+            if (templateMat != null)
+            {
+                mat = new Material(templateMat);
+            }
+            else
+            {
+                Shader fallbackShader = Shader.Find("Universal Render Pipeline/Unlit")
+                                        ?? Shader.Find("Sprites/Default")
+                                        ?? Shader.Find("Unlit/Color");
+                if (fallbackShader != null)
+                {
+                    mat = new Material(fallbackShader);
+                }
+            }
+
+            if (mat != null)
+            {
+                if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", color);
+                if (mat.HasProperty("_Color")) mat.SetColor("_Color", color);
+                mat.color = color;
+                r.sharedMaterial = mat;
+            }
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             r.receiveShadows = false;
         }
